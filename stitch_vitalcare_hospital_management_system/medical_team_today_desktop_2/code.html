@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedTeam Vital - Today</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-container-lowest": "#ffffff",
+                "inverse-on-surface": "#ebf1ff",
+                "background": "#f9f9ff",
+                "surface": "#f9f9ff",
+                "on-tertiary-container": "#d2d3d5",
+                "surface-bright": "#f9f9ff",
+                "on-background": "#101c2d",
+                "outline-variant": "#c3c6d6",
+                "on-primary": "#ffffff",
+                "surface-container-high": "#dee9ff",
+                "primary-fixed-dim": "#b2c5ff",
+                "surface-dim": "#cedbf2",
+                "on-error": "#ffffff",
+                "inverse-primary": "#b2c5ff",
+                "inverse-surface": "#253143",
+                "outline": "#737685",
+                "on-tertiary-fixed": "#191c1e",
+                "on-tertiary": "#ffffff",
+                "surface-container": "#e7eeff",
+                "secondary-container": "#dfe0e0",
+                "surface-container-highest": "#d7e3fb",
+                "error": "#ba1a1a",
+                "primary": "#003d9b",
+                "secondary-fixed": "#e2e2e2",
+                "on-tertiary-fixed-variant": "#444749",
+                "surface-variant": "#d7e3fb",
+                "tertiary-fixed": "#e1e2e4",
+                "on-primary-fixed": "#001848",
+                "tertiary": "#414446",
+                "surface-container-low": "#f0f3ff",
+                "on-surface-variant": "#434654",
+                "secondary": "#5d5f5f",
+                "error-container": "#ffdad6",
+                "secondary-fixed-dim": "#c6c6c7",
+                "primary-container": "#0052cc",
+                "on-primary-container": "#c4d2ff",
+                "on-secondary-container": "#616363",
+                "on-secondary-fixed": "#1a1c1c",
+                "surface-tint": "#0c56d0",
+                "on-primary-fixed-variant": "#0040a2",
+                "tertiary-container": "#595b5d",
+                "on-secondary-fixed-variant": "#454747",
+                "on-error-container": "#93000a",
+                "tertiary-fixed-dim": "#c5c6c8",
+                "on-surface": "#101c2d",
+                "on-secondary": "#ffffff",
+                "primary-fixed": "#dae2ff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "sm": "8px",
+                "xs": "4px",
+                "unit": "4px",
+                "md": "16px",
+                "lg": "24px",
+                "container-margin": "16px",
+                "xl": "40px",
+                "gutter": "16px"
+        },
+        "fontFamily": {
+                "body-md": ["Inter"],
+                "body-lg": ["Inter"],
+                "label-md": ["Inter"],
+                "h1": ["Inter"],
+                "label-sm": ["Inter"],
+                "h3": ["Inter"],
+                "h2": ["Inter"],
+                "body-sm": ["Inter"]
+        },
+        "fontSize": {
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+</style>
+</head>
+<body class="bg-surface text-on-surface antialiased flex h-screen overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Desktop) -->
+<nav class="bg-white dark:bg-slate-950 h-screen w-64 hidden lg:flex flex-col fixed left-0 top-0 border-r border-slate-100 dark:border-slate-800 z-50">
+<div class="px-6 py-8 flex flex-col items-center border-b border-slate-100 dark:border-slate-800 mb-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-on-primary-container text-2xl" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+</div>
+<h2 class="text-lg font-black text-blue-700 dark:text-blue-500 tracking-tight">Clinical Center</h2>
+<p class="font-sans text-[13px] font-medium text-slate-500 mt-1">Vitals &amp; Diagnostics</p>
+</div>
+<div class="flex flex-col py-6 space-y-1 px-4 flex-1 overflow-y-auto">
+<a class="bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-r-4 border-blue-700 font-semibold font-sans text-[13px] flex items-center px-4 py-3 rounded-l-lg hover:translate-x-1 transition-transform duration-200 cursor-pointer select-none" href="#">
+<span class="material-symbols-outlined mr-3 text-xl">today</span>
+        Today
+      </a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 font-sans text-[13px] font-medium flex items-center px-4 py-3 rounded-lg hover:translate-x-1 transition-transform duration-200 cursor-pointer select-none border-r-4 border-transparent" href="#">
+<span class="material-symbols-outlined mr-3 text-xl">biotech</span>
+        Lab Requests
+      </a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 font-sans text-[13px] font-medium flex items-center px-4 py-3 rounded-lg hover:translate-x-1 transition-transform duration-200 cursor-pointer select-none border-r-4 border-transparent" href="#">
+<span class="material-symbols-outlined mr-3 text-xl">person_search</span>
+        Patient Directory
+      </a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 font-sans text-[13px] font-medium flex items-center px-4 py-3 rounded-lg hover:translate-x-1 transition-transform duration-200 cursor-pointer select-none border-r-4 border-transparent" href="#">
+<span class="material-symbols-outlined mr-3 text-xl">inventory_2</span>
+        Inventory
+      </a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 font-sans text-[13px] font-medium flex items-center px-4 py-3 rounded-lg hover:translate-x-1 transition-transform duration-200 cursor-pointer select-none border-r-4 border-transparent" href="#">
+<span class="material-symbols-outlined mr-3 text-xl">analytics</span>
+        Clinical Reports
+      </a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-w-0 lg:ml-64 relative">
+<!-- TopAppBar -->
+<header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md docked full-width top-0 sticky z-40 border-b border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(0,82,204,0.08)] flex justify-between items-center h-16 px-4 md:px-8 w-full">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle -->
+<button class="lg:hidden text-slate-500 hover:bg-slate-50 rounded-lg p-2 transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-xl font-bold tracking-tighter text-blue-700 dark:text-blue-500 lg:hidden">MedTeam Vital</h1>
+</div>
+<div class="flex items-center gap-2 md:gap-4">
+<!-- Search Bar Container (on right) -->
+<div class="hidden md:flex relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-600 transition-colors">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-full font-sans text-sm font-medium tracking-tight text-blue-700 dark:text-blue-400 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all w-64" placeholder="Search..." type="text"/>
+</div>
+<!-- Trailing Icons -->
+<button class="text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-2 transition-all duration-200 active:scale-95 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-2 transition-all duration-200 active:scale-95 hidden sm:block">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<!-- Profile Avatar -->
+<div class="ml-2 w-8 h-8 rounded-full overflow-hidden border-2 border-white dark:border-slate-800 shadow-sm">
+<img alt="Medical Staff Profile Avatar" class="w-full h-full object-cover" data-alt="professional headshot of female doctor in scrubs with stethoscope, bright natural lighting, soft focus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHJDvb5Jl_4gQnM_L4MmKpx8evYADjbFVkfu5-xv9uQ-bVb6mG5n1rLxt04N0qxEM-KUq0EheQo5qbHM9OMEiNqDMqp9zOvqJbSaMmzir3IZhdPmWfWXakoaNWXEbaXKJNI7ba9vj4mLYugGQV4mvyMcL5VOdVihd9h1pebOX3e-O6Iq03qSCdBhBsgzkmQuDbWDSFi25UxFPk9CGncaroA8gq0aTOQLionokG9UltU3ML0BVFs-jCXFsMhw9kDRj10ePwNj2W6IU"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Main Content -->
+<main class="flex-1 overflow-y-auto p-4 md:p-8 pb-32 lg:pb-12 scroll-smooth">
+<div class="max-w-6xl mx-auto flex flex-col gap-lg">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-4">
+<div>
+<h1 class="font-h1 text-h1 text-on-surface mb-1">Today's Schedule</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Review and manage incoming laboratory requests.</p>
+</div>
+<p class="font-label-md text-label-md text-primary bg-primary-container/20 px-3 py-1.5 rounded-md self-start md:self-auto">
+            12 Active Requests
+          </p>
+</div>
+<!-- Search & Filter Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_12px_rgba(0,61,155,0.03)] flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
+<!-- Search Input -->
+<div class="relative w-full lg:max-w-md group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md text-on-surface placeholder:text-outline" placeholder="Search by patient name or phone..." type="text"/>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap items-center gap-sm w-full lg:w-auto">
+<button class="font-label-sm text-label-sm px-4 py-2 rounded-full border border-primary bg-primary text-on-primary transition-colors">
+              All Requests
+            </button>
+<button class="font-label-sm text-label-sm px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-colors">
+              Pending
+            </button>
+<button class="font-label-sm text-label-sm px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-colors">
+              In Progress
+            </button>
+<button class="font-label-sm text-label-sm px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-colors">
+              Completed
+            </button>
+</div>
+</div>
+<!-- Request List (Cards) -->
+<div class="flex flex-col gap-md">
+<!-- Card 1: Pending (Using Tertiary for semantic pending within strict theme rules) -->
+<div class="bg-surface-container-lowest rounded-xl p-md md:p-lg border border-outline-variant shadow-[0_4px_12px_rgba(0,61,155,0.03)] hover:shadow-[0_8px_24px_rgba(0,61,155,0.06)] transition-shadow group flex flex-col md:flex-row gap-4 md:items-center justify-between">
+<div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center">
+<!-- Patient Info -->
+<div class="col-span-1 md:col-span-4 flex flex-col gap-1">
+<h3 class="font-h3 text-h3 text-on-surface group-hover:text-primary transition-colors">Eleanor Vance</h3>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">stethoscope</span>
+<span>Dr. Aris Thorne</span>
+</div>
+</div>
+<!-- Tests Requested -->
+<div class="col-span-1 md:col-span-5 flex flex-col gap-1">
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Requested Tests</p>
+<p class="font-body-md text-body-md text-on-surface leading-tight">Comprehensive Metabolic Panel, Lipid Panel, TSH</p>
+</div>
+<!-- Status Badge -->
+<div class="col-span-1 md:col-span-3 flex md:justify-end">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+                  Pending
+                </div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex-shrink-0 w-full md:w-auto mt-2 md:mt-0 pt-4 md:pt-0 border-t border-surface-container md:border-none">
+<button class="w-full md:w-auto px-6 py-3 rounded-lg bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[20px]">science</span>
+                Start Test
+              </button>
+</div>
+</div>
+<!-- Card 2: In Progress (Using Primary for active state) -->
+<div class="bg-surface-container-lowest rounded-xl p-md md:p-lg border border-primary/20 shadow-[0_4px_12px_rgba(0,61,155,0.05)] ring-1 ring-primary/10 flex flex-col md:flex-row gap-4 md:items-center justify-between">
+<div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center">
+<!-- Patient Info -->
+<div class="col-span-1 md:col-span-4 flex flex-col gap-1">
+<h3 class="font-h3 text-h3 text-on-surface">Marcus Chen</h3>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">stethoscope</span>
+<span>Dr. Sarah Jenkins</span>
+</div>
+</div>
+<!-- Tests Requested -->
+<div class="col-span-1 md:col-span-5 flex flex-col gap-1">
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Requested Tests</p>
+<p class="font-body-md text-body-md text-on-surface leading-tight">Complete Blood Count (CBC), Urinalysis</p>
+</div>
+<!-- Status Badge -->
+<div class="col-span-1 md:col-span-3 flex md:justify-end">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] animate-spin" style="animation-duration: 3s;">sync</span>
+                  In Progress
+                </div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex-shrink-0 w-full md:w-auto mt-2 md:mt-0 pt-4 md:pt-0 border-t border-surface-container md:border-none">
+<button class="w-full md:w-auto px-6 py-3 rounded-lg bg-surface-container text-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+                Resume Test
+              </button>
+</div>
+</div>
+<!-- Card 3: Completed (Using Secondary for done state) -->
+<div class="bg-surface-container-lowest/60 rounded-xl p-md md:p-lg border border-outline-variant/50 flex flex-col md:flex-row gap-4 md:items-center justify-between opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center">
+<!-- Patient Info -->
+<div class="col-span-1 md:col-span-4 flex flex-col gap-1">
+<h3 class="font-h3 text-h3 text-on-surface">Sophia Martinez</h3>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">stethoscope</span>
+<span>Dr. Aris Thorne</span>
+</div>
+</div>
+<!-- Tests Requested -->
+<div class="col-span-1 md:col-span-5 flex flex-col gap-1">
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Requested Tests</p>
+<p class="font-body-md text-body-md text-on-surface leading-tight text-on-surface-variant line-through decoration-outline-variant/50">Hemoglobin A1c, Vitamin D</p>
+</div>
+<!-- Status Badge -->
+<div class="col-span-1 md:col-span-3 flex md:justify-end">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  Completed
+                </div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex-shrink-0 w-full md:w-auto mt-2 md:mt-0 pt-4 md:pt-0 border-t border-surface-container md:border-none md:min-w-[140px] flex justify-end">
+<button aria-label="View Results" class="p-2 text-outline hover:text-primary transition-colors rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="bg-white/98 dark:bg-slate-900/98 docked full-width bottom-0 lg:hidden fixed left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-20 border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,82,204,0.05)]">
+<a class="flex flex-col items-center justify-center bg-blue-100/50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-200 rounded-2xl px-5 py-2 touch-none transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 1;">today</span>
+<span class="text-[10px] font-bold uppercase tracking-widest Inter">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-100 dark:active:bg-slate-800 touch-none transition-all duration-300 rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">biotech</span>
+<span class="text-[10px] font-bold uppercase tracking-widest Inter">Lab</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-100 dark:active:bg-slate-800 touch-none transition-all duration-300 rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">groups</span>
+<span class="text-[10px] font-bold uppercase tracking-widest Inter">Patients</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-100 dark:active:bg-slate-800 touch-none transition-all duration-300 rounded-xl px-4 py-2" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">notifications</span>
+<span class="text-[10px] font-bold uppercase tracking-widest Inter">Alerts</span>
+</a>
+</nav>
+</body></html>

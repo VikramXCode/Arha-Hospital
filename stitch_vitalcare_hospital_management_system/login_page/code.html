@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CuraMed HMS - Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "text-heading": "#172B4D",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191b23",
+                        "secondary-fixed-dim": "#c5c6c8",
+                        "background": "#faf8ff",
+                        "on-background": "#191b23",
+                        "on-secondary-fixed-variant": "#444749",
+                        "text-body": "#42526E",
+                        "primary": "#003d9b",
+                        "surface-tint": "#0c56d0",
+                        "status-success": "#36B37E",
+                        "surface-variant": "#e1e2ec",
+                        "primary-container": "#0052cc",
+                        "on-tertiary-fixed": "#380d00",
+                        "status-error": "#FF5630",
+                        "status-pending": "#FFAB00",
+                        "tertiary-container": "#a33500",
+                        "inverse-primary": "#b2c5ff",
+                        "secondary-container": "#dee0e2",
+                        "surface-container-high": "#e7e7f2",
+                        "tertiary": "#7b2600",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "surface-container-highest": "#e1e2ec",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "primary-fixed": "#dae2ff",
+                        "on-tertiary": "#ffffff",
+                        "bg-main": "#F4F5F7",
+                        "primary-deep": "#0747A6",
+                        "outline": "#737685",
+                        "on-error-container": "#93000a",
+                        "text-caption": "#6B778C",
+                        "inverse-surface": "#2e3038",
+                        "outline-variant": "#c3c6d6",
+                        "tertiary-fixed": "#ffdbcf",
+                        "primary-tint": "#DEEBFF",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-container": "#c4d2ff",
+                        "surface": "#faf8ff",
+                        "surface-container": "#ededf8",
+                        "border-gray": "#DFE1E6",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#434654",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "on-secondary-container": "#606365",
+                        "inverse-on-surface": "#f0f0fb",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001848",
+                        "on-tertiary-container": "#ffc6b2",
+                        "surface-container-low": "#f3f3fd",
+                        "secondary": "#5c5f60",
+                        "on-tertiary-fixed-variant": "#812800",
+                        "secondary-fixed": "#e1e2e4",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d9d9e4",
+                        "on-secondary-fixed": "#191c1e",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "sm": "0.25rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "lg": "32px",
+                        "xl": "48px",
+                        "sidebar-width": "260px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "button": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h1": ["Inter"],
+                        "h3": ["Inter"]
+                    },
+                    "fontSize": {
+                        "button": ["14px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-text-body antialiased">
+<div class="flex min-h-screen w-full">
+<!-- Left Side: Hero Image -->
+<div class="hidden lg:flex w-1/2 relative bg-primary-deep flex-col justify-end overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="modern clean hospital interior hallway with soft bright natural lighting and professional medical equipment, blue tones" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBgoSU77dCHCDHqcqhS9FAAiMD3PInULywjL0bvELunIbm5iBDWK5KIDqgUN3cy55pqLEpP0uYrNrEAZcA65p7jmT1Qi-pm7d0UU8LhdK0fujQb8nWuBwtFjtNCzruNA_Wzl59atbe63n10CueHMyFqTWLMf-58MhQ_WMaMQFTz-YMj0GGxiNxOEtMt4SnCuXj4Tv1MTMXp20ipcajTttBE7vVvRhKZ-DZ166ximH_vbVaisCBtYmbviRXHUDAG-AJ2ysQ_PRninWE');">
+</div>
+<!-- Gradient Overlay for text readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-primary-deep/90 via-primary-deep/40 to-transparent"></div>
+<div class="relative z-10 p-16 text-on-primary max-w-2xl">
+<h2 class="text-h1 font-h1 text-on-primary mb-sm leading-tight">Delivering Better Healthcare Together</h2>
+<p class="text-body-lg text-primary-tint opacity-90">Experience seamless hospital management with CuraMed's advanced digital platform, designed to optimize operations and enhance patient care.</p>
+</div>
+</div>
+<!-- Right Side: Login Form -->
+<div class="flex flex-col justify-center w-full lg:w-1/2 p-8 sm:p-16 lg:p-24 bg-surface-container-lowest relative">
+<div class="w-full max-w-[420px] mx-auto">
+<!-- Branding -->
+<div class="flex items-center gap-3 mb-xl">
+<div class="flex items-center justify-center w-12 h-12 rounded bg-primary text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[28px]" data-icon="health_and_safety">health_and_safety</span>
+</div>
+<span class="text-h2 font-h2 text-text-heading tracking-tight">CuraMed HMS</span>
+</div>
+<!-- Welcome Text -->
+<div class="mb-lg">
+<h1 class="text-h1 font-h1 text-text-heading mb-xs">Welcome Back</h1>
+<p class="text-body-lg text-text-body">Log in to access your dashboard.</p>
+</div>
+<!-- Form -->
+<form class="space-y-sm">
+<!-- Phone/Username Input -->
+<div class="space-y-base">
+<label class="block text-body-sm font-medium text-text-heading" for="username">Phone or Username</label>
+<div class="relative">
+<input class="w-full h-12 px-4 py-3 rounded border border-border-gray bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-text-heading placeholder:text-text-caption text-body-sm shadow-sm" id="username" placeholder="Enter your phone or username" type="text"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-base">
+<div class="flex items-center justify-between">
+<label class="block text-body-sm font-medium text-text-heading" for="password">Password</label>
+<a class="text-body-sm font-medium text-primary hover:text-primary-deep transition-colors" href="#">Forgot password?</a>
+</div>
+<div class="relative flex items-center">
+<input class="w-full h-12 pl-4 pr-12 py-3 rounded border border-border-gray bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-text-heading placeholder:text-text-caption text-body-sm shadow-sm" id="password" placeholder="Enter your password" type="password"/>
+<button class="absolute right-3 text-text-caption hover:text-text-heading transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center py-xs">
+<input class="w-4 h-4 rounded-sm border-border-gray text-primary focus:ring-primary/20 bg-surface-container-lowest cursor-pointer" id="remember" type="checkbox"/>
+<label class="ml-2 text-body-sm text-text-body cursor-pointer select-none" for="remember">Keep me logged in</label>
+</div>
+<!-- Submit Button -->
+<button class="w-full h-12 bg-primary hover:bg-primary-deep text-on-primary rounded font-button text-button transition-colors shadow-[0_4px_12px_rgba(0,82,204,0.2)] mt-md" type="submit">
+                        Sign In
+                    </button>
+</form>
+<!-- Footer/Support -->
+<div class="mt-xl text-center">
+<p class="text-body-sm text-text-caption">
+                        Need help accessing your account? <br/>
+<a class="font-medium text-primary hover:text-primary-deep transition-colors" href="#">Contact IT Support</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+</body></html>

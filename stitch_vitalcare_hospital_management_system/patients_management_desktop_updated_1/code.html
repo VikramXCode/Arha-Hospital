@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-secondary-fixed": "#1a1c1c",
+                "surface-container-lowest": "#ffffff",
+                "outline": "#737685",
+                "inverse-surface": "#253143",
+                "on-secondary-fixed-variant": "#454747",
+                "surface-bright": "#f9f9ff",
+                "on-tertiary-fixed": "#191c1e",
+                "secondary-fixed-dim": "#c6c6c7",
+                "primary-fixed-dim": "#b2c5ff",
+                "tertiary": "#414446",
+                "on-primary-container": "#c4d2ff",
+                "on-tertiary-container": "#d2d3d5",
+                "primary-container": "#0052cc",
+                "on-background": "#101c2d",
+                "surface-container-low": "#f0f3ff",
+                "surface-container-highest": "#d7e3fb",
+                "on-primary": "#ffffff",
+                "surface-dim": "#cedbf2",
+                "tertiary-fixed-dim": "#c5c6c8",
+                "tertiary-fixed": "#e1e2e4",
+                "on-error": "#ffffff",
+                "secondary-fixed": "#e2e2e2",
+                "inverse-primary": "#b2c5ff",
+                "background": "#f9f9ff",
+                "inverse-on-surface": "#ebf1ff",
+                "surface": "#f9f9ff",
+                "on-surface-variant": "#434654",
+                "on-tertiary-fixed-variant": "#444749",
+                "on-error-container": "#93000a",
+                "on-surface": "#101c2d",
+                "error": "#ba1a1a",
+                "secondary": "#5d5f5f",
+                "primary-fixed": "#dae2ff",
+                "outline-variant": "#c3c6d6",
+                "surface-container": "#e7eeff",
+                "error-container": "#ffdad6",
+                "on-secondary-container": "#616363",
+                "tertiary-container": "#595b5d",
+                "surface-tint": "#0c56d0",
+                "primary": "#003d9b",
+                "on-primary-fixed": "#001848",
+                "on-primary-fixed-variant": "#0040a2",
+                "on-tertiary": "#ffffff",
+                "surface-container-high": "#dee9ff",
+                "secondary-container": "#dfe0e0",
+                "surface-variant": "#d7e3fb",
+                "on-secondary": "#ffffff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "gutter": "16px",
+                "sm": "8px",
+                "container-margin": "16px",
+                "md": "16px",
+                "lg": "24px",
+                "unit": "4px",
+                "xl": "40px",
+                "xs": "4px"
+        },
+        "fontFamily": {
+                "h2": ["Inter"],
+                "h1": ["Inter"],
+                "body-sm": ["Inter"],
+                "body-lg": ["Inter"],
+                "h3": ["Inter"],
+                "label-md": ["Inter"],
+                "body-md": ["Inter"],
+                "label-sm": ["Inter"]
+        },
+        "fontSize": {
+                "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }]
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-[#f8f9fc] group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e6ecf4] px-10 py-3">
+<div class="flex items-center gap-4 text-[#0c131d]">
+<div class="size-4">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4C25.7818 14.2173 33.7827 22.2182 44 24C33.7827 25.7818 25.7818 33.7827 24 44C22.2182 33.7827 14.2173 25.7818 4 24C14.2173 22.2182 22.2182 14.2173 24 4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-[#0c131d] text-lg font-bold leading-tight tracking-[-0.015em]">Patient Manager</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#456aa1] flex border-none bg-[#e6ecf4] items-center justify-center pl-4 rounded-l-lg border-r-0" data-icon="MagnifyingGlass" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined text-[24px]">magnification_large</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c131d] focus:outline-0 focus:ring-0 border-none bg-[#e6ecf4] focus:border-none h-full placeholder:text-[#456aa1] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search" value=""/>
+</div>
+</label>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="close-up portrait of a smiling female healthcare professional in a brightly lit clinic setting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuASASBbpOnQOu4KJm7qQbd57_-FOExDYlp8t7QfkPNdVmvIIl5_6e1gBQY8oxIi-Amf9bYoCJVueQg6R8Sz3dVo8MOr6pQZqFC-s84AcGDNtb_3PrPIGN4hmgV8guSQsY91S9sHjaeets6V1OSYQWkn7nI0n6_YRpRQaADEHNs6oQl4YTvvHWW285uZPuu7r_wpT8oQK89uIR2ll2nI-kcigfAZfGm46Gn5axF4Gi8Ubnm0p2tSO23FzkMKJk0qU1IrITVH7GzsSz4");'></div>
+</div>
+</header>
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<div class="flex min-w-72 flex-col gap-3">
+<p class="text-[#0c131d] tracking-light text-[32px] font-bold leading-tight">Patients List</p>
+<p class="text-[#456aa1] text-sm font-normal leading-normal">Today's Schedule</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-[#e6ecf4] text-[#0c131d] text-sm font-medium leading-normal">
+<span class="truncate">Add Patient</span>
+</button>
+</div>
+<div class="pb-3">
+<div class="flex border-b border-[#cdd8ea] px-4 gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-[#0052cc] text-[#0c131d] pb-[13px] pt-4" href="#">
+<p class="text-[#0c131d] text-sm font-bold leading-normal tracking-[0.015em]">All</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#456aa1] pb-[13px] pt-4" href="#">
+<p class="text-[#456aa1] text-sm font-bold leading-normal tracking-[0.015em]">Checked In</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#456aa1] pb-[13px] pt-4" href="#">
+<p class="text-[#456aa1] text-sm font-bold leading-normal tracking-[0.015em]">Pending</p>
+</a>
+</div>
+</div>
+<div class="flex gap-4 bg-[#f8f9fc] px-4 py-3 justify-between">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-[70px] w-fit" data-alt="portrait of a middle-aged south asian man looking relaxed in soft indoor lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCDGqBEGD_3xeH2FPXVYnIwtmDHXCOoqTYkH37EcqVEFILAVubCQAqwT6D5wCA5gNozQ2EGA4WUob3j-H6rh5vjQ6YmrTGOboVedBFDK5LULV9wUhlIC7znQewR1Uo8HW4a6bam7kvZvXvjoRU2yCIix6RBDK8NruEOtvpFRxRnkrFk7-PJHpafKup4IiDOUO4l-CwMf4ifjHwLR7sOnjX7bgV_aO3kciHMVhSQp_kmCc9gyS4FPgp3CHfU2-cag7tZ-3XivaesG_Y");'></div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-[#0c131d] text-base font-medium leading-normal">Anil Sharma</p>
+<p class="text-[#456aa1] text-sm font-normal leading-normal">Assigned Doctor: Dr. Sarah Chen</p>
+<p class="text-[#456aa1] text-sm font-normal leading-normal">Appt Time: 11:30 AM</p>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex size-7 items-center justify-center"><div class="size-3 rounded-full bg-[#07883b]"></div></div>
+</div>
+</div>
+<div class="flex gap-4 bg-[#f8f9fc] px-4 py-3 justify-between">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-[70px] w-fit" data-alt="portrait of a young south asian man with short hair in a casual setting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAVasa4fWjCbQinTpQO5Ab__Qmpd3v9s1U9d_yRsjIbkx6MgTP2xqy_lwXoRzqtdxpC19pn-0SJEZyce9lEbjkqINzXYw9DLsnNqLrU5STxbWxheeyPecvgsvm1KCvmKP_BBegnHyKt8QC2HVKsz75ocewCwdUZCApDk5C-cKY4UW_fLKOODb3XllKqNBApYqtFhBnDcCdGJCV3qsnm6WBLflZDvc-3dIfgtMHJtGj9VZI0vGTJxoU7f2YDBcJitpBjTt4ZXhqTDIY");'></div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-[#0c131d] text-base font-medium leading-normal">Arjun Kapoor</p>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex size-7 items-center justify-center"><div class="size-3 rounded-full bg-[#eab308]"></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

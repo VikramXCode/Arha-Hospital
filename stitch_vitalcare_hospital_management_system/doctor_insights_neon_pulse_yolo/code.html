@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neon Pulse - Doctor Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#7d0023",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "on-secondary-fixed-variant": "#304f00",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "background": "#0b1326",
+                        "primary-fixed": "#acedff",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "on-surface-variant": "#bcc9cd",
+                        "on-primary-fixed": "#001f26",
+                        "tertiary-fixed": "#ffdadb",
+                        "on-secondary-container": "#2c4900",
+                        "surface-dim": "#0b1326",
+                        "surface-variant": "#2d3449",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#00687a",
+                        "on-tertiary-fixed": "#40000d",
+                        "inverse-on-surface": "#283044",
+                        "on-primary": "#003640",
+                        "surface-container-low": "#131b2e",
+                        "surface-container-lowest": "#060e20",
+                        "primary": "#4cd7f6",
+                        "on-tertiary": "#67001b",
+                        "secondary-container": "#7ac100",
+                        "on-error": "#690005",
+                        "primary-container": "#06b6d4",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#31394d",
+                        "surface": "#0b1326",
+                        "surface-container": "#171f33",
+                        "surface-container-high": "#222a3d",
+                        "outline": "#869397",
+                        "inverse-surface": "#dae2fd",
+                        "on-secondary": "#1f3700",
+                        "secondary": "#94de2d",
+                        "tertiary-container": "#ff7f8b",
+                        "on-secondary-fixed": "#102000",
+                        "on-background": "#dae2fd",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "on-surface": "#dae2fd",
+                        "error-container": "#93000a",
+                        "tertiary": "#ffb2b7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "container-max": "1440px",
+                        "gutter": "20px",
+                        "md": "16px",
+                        "xl": "40px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Space Grotesk"],
+                        "mono-metric": ["Space Grotesk"],
+                        "h2": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "h3": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"],
+                        "h1": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "mono-metric": ["42px", {"lineHeight": "1", "letterSpacing": "-0.05em", "fontWeight": "500"}],
+                        "h2": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .neon-border-cyan { border-color: #4cd7f6; box-shadow: 0 0 10px rgba(76, 215, 246, 0.4); }
+        .neon-border-lime { border-color: #94de2d; box-shadow: 0 0 10px rgba(148, 222, 45, 0.4); }
+        .neon-border-pink { border-color: #ff7f8b; box-shadow: 0 0 15px rgba(255, 127, 139, 0.6); }
+        .glow-text-cyan { text-shadow: 0 0 8px rgba(76, 215, 246, 0.8); }
+        .glow-text-lime { text-shadow: 0 0 8px rgba(148, 222, 45, 0.8); }
+        .pulse-pink { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(0.98); } }
+        .cyber-grid { background-image: radial-gradient(rgba(76, 215, 246, 0.1) 1px, transparent 1px); background-size: 20px 20px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary/30 cyber-grid min-h-screen pb-24">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-slate-900/80 backdrop-blur-xl border-b border-slate-800 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary">
+<img alt="Dr. Smith Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a professional male doctor with glasses and a white coat in a high-tech medical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC21mgHW7Wxph7kKZUY_P_Y2gitPkSIb6xzzvTyC7c9LYtXjcZRjMHVwOHLcEN8Kg1KTq2wAZ9WuuG-E6BDKGHGHsM0TTFU3QOROnrM7UPR7ngBhcqWtkOFX504iRhoZyM55IIh98DF810YF6rEuyhfdIE3iZdyUVuzbhOqxz1p3zZTcMDQc9GgubZ2M-u8oiRoTv5XJ-hQiv_BUJ_DSHIuLfnkm2rxZTyv8BQXl-_tKr-0M151YhCCPlE0I5kOfzwezrY1wP0ZoHU"/>
+</div>
+<h1 class="font-['Space_Grotesk'] tracking-tighter uppercase font-black text-xl text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.6)]">NEON_PULSE_MED</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative text-cyan-400 hover:text-cyan-300 transition-all duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-pink-500 rounded-full shadow-[0_0_5px_#ec4899]"></span>
+</button>
+<button class="material-symbols-outlined text-slate-400 hover:text-cyan-400 transition-all" data-icon="search">search</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-container-max mx-auto space-y-xl">
+<!-- Critical Alerts Section -->
+<section>
+<div class="pulse-pink bg-error-container/20 border-2 border-tertiary-container rounded-xl p-md flex items-center justify-between shadow-[0_0_25px_rgba(255,127,139,0.3)]">
+<div class="flex items-center gap-4">
+<div class="bg-tertiary-container text-on-tertiary-container p-sm rounded-lg">
+<span class="material-symbols-outlined font-bold" data-icon="warning">warning</span>
+</div>
+<div>
+<h2 class="font-h3 text-tertiary-container uppercase tracking-tight">System Critical</h2>
+<p class="text-on-surface-variant font-label-caps">3 PATIENTS REPORTING SEVERE DISCOMFORT</p>
+</div>
+</div>
+<button class="bg-tertiary-container text-white px-lg py-2 rounded font-label-caps hover:bg-tertiary transition-colors">INITIATE TRIAGE</button>
+</div>
+</section>
+<!-- Summary Insights Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Today's Metric -->
+<div class="bg-surface-container border border-outline-variant p-lg rounded-xl relative overflow-hidden group hover:border-secondary transition-all duration-300">
+<div class="absolute top-0 right-0 p-md opacity-20 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="today">today</span>
+</div>
+<p class="font-label-caps text-outline mb-sm">CYCLE: TODAY</p>
+<h3 class="font-mono-metric text-secondary glow-text-lime">42</h3>
+<p class="text-on-surface-variant text-sm mt-xs">PATIENT INTERACTIONS</p>
+<div class="mt-md h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4 shadow-[0_0_8px_#94de2d]"></div>
+</div>
+</div>
+<!-- Weekly Metric -->
+<div class="bg-surface-container border border-outline-variant p-lg rounded-xl relative overflow-hidden group hover:border-secondary transition-all duration-300">
+<div class="absolute top-0 right-0 p-md opacity-20 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="date_range">date_range</span>
+</div>
+<p class="font-label-caps text-outline mb-sm">CYCLE: WEEKLY</p>
+<h3 class="font-mono-metric text-secondary glow-text-lime">284</h3>
+<p class="text-on-surface-variant text-sm mt-xs">HEALTH CHECKS</p>
+<div class="mt-md h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1/2 shadow-[0_0_8px_#94de2d]"></div>
+</div>
+</div>
+<!-- Monthly Metric -->
+<div class="bg-surface-container border border-outline-variant p-lg rounded-xl relative overflow-hidden group hover:border-secondary transition-all duration-300">
+<div class="absolute top-0 right-0 p-md opacity-20 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="calendar_month">calendar_month</span>
+</div>
+<p class="font-label-caps text-outline mb-sm">CYCLE: MONTHLY</p>
+<h3 class="font-mono-metric text-secondary glow-text-lime">1.2K</h3>
+<p class="text-on-surface-variant text-sm mt-xs">SUCCESSFUL RECOVERIES</p>
+<div class="mt-md h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-11/12 shadow-[0_0_8px_#94de2d]"></div>
+</div>
+</div>
+</section>
+<!-- Life Signal Visualizer -->
+<section class="bg-surface-container-low border border-slate-800 rounded-xl p-lg shadow-2xl">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h2 class="font-h2 text-primary glow-text-cyan uppercase">Life Signal Visualizer</h2>
+<p class="text-outline font-label-caps">REAL-TIME FEEDBACK FLUCTUATIONS</p>
+</div>
+<div class="flex gap-2">
+<span class="w-3 h-3 rounded-full bg-primary shadow-[0_0_10px_#4cd7f6]"></span>
+<span class="w-3 h-3 rounded-full bg-secondary shadow-[0_0_10px_#94de2d]"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary-container shadow-[0_0_10px_#ff7f8b]"></span>
+</div>
+</div>
+<div class="h-48 w-full relative">
+<svg class="w-full h-full preserve-3d" viewbox="0 0 1000 200">
+<path class="drop-shadow-[0_0_8px_#4cd7f6]" d="M0,100 L100,100 L120,20 L150,180 L180,100 L300,100 L320,40 L350,160 L380,100 L500,100 L520,10 L550,190 L580,100 L700,100 L720,50 L750,150 L780,100 L900,100 L1000,100" fill="none" stroke="#4cd7f6" stroke-width="3"></path>
+<path class="drop-shadow-[0_0_5px_#94de2d]" d="M0,120 L150,120 L170,80 L200,140 L230,120 L400,120 L420,70 L450,160 L480,120 L650,120 L670,90 L700,140 L730,120 L900,120 L1000,120" fill="none" stroke="#94de2d" stroke-opacity="0.5" stroke-width="2"></path>
+</svg>
+<div class="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent"></div>
+</div>
+<div class="grid grid-cols-4 gap-4 mt-lg border-t border-slate-800 pt-lg">
+<div class="text-center">
+<p class="text-outline font-label-caps">STABILITY</p>
+<p class="font-h3 text-on-surface">98.2%</p>
+</div>
+<div class="text-center">
+<p class="text-outline font-label-caps">RESPONSE</p>
+<p class="font-h3 text-on-surface">12ms</p>
+</div>
+<div class="text-center">
+<p class="text-outline font-label-caps">LOAD</p>
+<p class="font-h3 text-on-surface">LOW</p>
+</div>
+<div class="text-center">
+<p class="text-outline font-label-caps">UPTIME</p>
+<p class="font-h3 text-on-surface">99.9%</p>
+</div>
+</div>
+</section>
+<!-- Cyber Feedback List -->
+<section class="space-y-md">
+<div class="flex justify-between items-center">
+<h2 class="font-h3 text-on-surface uppercase tracking-widest">Recent Logs</h2>
+<button class="text-primary font-label-caps border border-primary/30 px-md py-1 hover:bg-primary/10">VIEW_ALL_PROTOCOLS</button>
+</div>
+<div class="space-y-sm">
+<!-- List Item 1 -->
+<div class="flex items-center gap-lg bg-surface-container-high/40 p-md border-l-4 border-primary hover:bg-surface-container-high transition-colors group">
+<img alt="Sarah J." class="w-12 h-12 rounded bg-slate-700 grayscale group-hover:grayscale-0 transition-all" data-alt="Modern portrait of a young woman with a neutral expression against a dark textured wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS4z6GZtX9KFRwUpdiPpQk_TZOxKPbY-PZmHX_1n--GWI2w-uUwFjBnX4hjTvUFcEMUBUju6qMADeqlWEsUdJVlUST5I-8TJPPa-Kcye_stH5D_4JKjnMzc9tyClJ5tRLfX_KLkvSEgF1i_dQvEJBci8-yIV0goGxibyoErjIiHJuDG1z6A_b3-aWo5CqzCZjOd3MnDPHFIIPtrvcJssSAUqK62uvhhoJCQystZpkf_fb1iL29mxVZQzpGyhUy9asFmNuQemMbUao"/>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-body-lg font-bold text-on-surface">SARAH J. <span class="text-outline font-light text-sm ml-2">PID: 8821</span></h4>
+<div class="flex gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 italic">"The automated recovery diagnostics were incredibly precise. Feeling back to 100%."</p>
+</div>
+<div class="text-right">
+<p class="text-outline font-label-caps text-[10px]">TIMESTAMP</p>
+<p class="text-primary font-mono-metric text-lg">08:42</p>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="flex items-center gap-lg bg-surface-container-high/40 p-md border-l-4 border-secondary hover:bg-surface-container-high transition-colors group">
+<img alt="Mark R." class="w-12 h-12 rounded bg-slate-700 grayscale group-hover:grayscale-0 transition-all" data-alt="Headshot of a middle-aged man with a short beard and serious expression in soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7nrrOBy_rD3rj3xaQjyRTCX--HO5CbYMk5-LtCSvTHNjCnEmoy0mlKsqHDfaIoydjcX0RDy2j65T2AwcUcMaoSU-TolytMi1SyhsQK_JkvoY1DKXBj41spaI4U4IpBXEu--u9auwANe1708fz6vLZiIe7Jh4v1o5vNg6a9pT_HGUMZS5iu5uObfnbr185myM_lAV-xsUGhplt6d3VapeluiJv-5_A4ZkoaJFuT-eUoCR_xj9QTewiZFTDbNPTcTvpGoS2OT4ftfs"/>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-body-lg font-bold text-on-surface">MARK R. <span class="text-outline font-light text-sm ml-2">PID: 9012</span></h4>
+<div class="flex gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 italic">"Steady progress on the neuro-rehab track. Minor lag in visual response."</p>
+</div>
+<div class="text-right">
+<p class="text-outline font-label-caps text-[10px]">TIMESTAMP</p>
+<p class="text-primary font-mono-metric text-lg">10:15</p>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="flex items-center gap-lg bg-surface-container-high/40 p-md border-l-4 border-tertiary-container hover:bg-surface-container-high transition-colors group">
+<img alt="Elena V." class="w-12 h-12 rounded bg-slate-700 grayscale group-hover:grayscale-0 transition-all" data-alt="Portrait of a woman with a thoughtful expression and soft lighting across her face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0JnOZrpHERfDraonTiSbwsRjHkUVt2zXYy12YdNfRL9FmaDeRIx7BDMsaNr52npfLIBUDlhIfxlbEOsBLhDsuyKRtsMd8LISsZxcKNU9smOwEO3w_W8jaFckzFgtG4QxJA2okgoE34kfJDeEb99jivg1pCSb6Vwlwmi2xrTKXr0CF39o9-zl7Hgx55yBZCRzJzi-ctcjWsoy3FwAiYSMBKt2OUMjy67zC0OUOdZTThJjZ0p3xWT2Rk9MfnfGgpCHheKKKtXAha-4"/>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h4 class="font-body-lg font-bold text-on-surface">ELENA V. <span class="text-outline font-light text-sm ml-2">PID: 7741</span></h4>
+<div class="flex gap-1 text-tertiary-container">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 italic text-error">"Pain levels spiked during the nocturnal cycle. Requesting dosage recalibration."</p>
+</div>
+<div class="text-right">
+<p class="text-outline font-label-caps text-[10px]">TIMESTAMP</p>
+<p class="text-primary font-mono-metric text-lg">11:02</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-20 pb-safe bg-slate-950/90 backdrop-blur-lg border-t border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.8)] rounded-t-lg">
+<a class="flex flex-col items-center justify-center text-cyan-400 drop-shadow-[0_0_10px_rgba(6,182,212,1)] border-t-2 border-cyan-400 pt-1" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase tracking-widest font-medium">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 pt-1 hover:text-cyan-200 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="monitoring">monitoring</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase tracking-widest font-medium">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 pt-1 hover:text-cyan-200 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="rate_review">rate_review</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase tracking-widest font-medium">Feedback</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 pt-1 hover:text-cyan-200 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase tracking-widest font-medium">Settings</span>
+</a>
+</nav>
+</body></html>

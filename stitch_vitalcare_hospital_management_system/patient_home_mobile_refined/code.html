@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedCore - Patient Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#dfe0e0",
+                      "background": "#f9f9ff",
+                      "surface": "#f9f9ff",
+                      "on-error": "#ffffff",
+                      "tertiary-container": "#595b5d",
+                      "on-secondary-fixed-variant": "#454747",
+                      "surface-container-low": "#f0f3ff",
+                      "tertiary-fixed-dim": "#c5c6c8",
+                      "on-background": "#101c2d",
+                      "inverse-primary": "#b2c5ff",
+                      "surface-container-highest": "#d7e3fb",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#dae2ff",
+                      "surface-tint": "#0c56d0",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "on-primary-fixed-variant": "#0040a2",
+                      "surface-dim": "#cedbf2",
+                      "surface-container-high": "#dee9ff",
+                      "on-tertiary-container": "#d2d3d5",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#e2e2e2",
+                      "surface-variant": "#d7e3fb",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "secondary": "#5d5f5f",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "on-primary-container": "#c4d2ff",
+                      "outline-variant": "#c3c6d6",
+                      "surface-bright": "#f9f9ff",
+                      "on-surface": "#101c2d",
+                      "tertiary": "#414446",
+                      "on-surface-variant": "#434654",
+                      "tertiary-fixed": "#e1e2e4",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "on-primary-fixed": "#001848",
+                      "primary": "#003d9b",
+                      "inverse-on-surface": "#ebf1ff",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#e7eeff",
+                      "on-secondary-container": "#616363",
+                      "outline": "#737685",
+                      "inverse-surface": "#253143",
+                      "primary-container": "#0052cc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "sm": "8px",
+                      "container-margin": "16px",
+                      "xl": "40px",
+                      "unit": "4px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "h1": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "h3": ["Inter"],
+                      "h2": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                      "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                      "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                      "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                      "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                      "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                      "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-16 pb-20 antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,82,204,0.05)]">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]" data-weight="fill" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-blue-700 dark:text-blue-500 font-['Inter']">MedCore</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined text-blue-700 dark:text-blue-400">notifications</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col gap-lg px-container-margin py-lg w-full max-w-md mx-auto">
+<!-- Welcome Section -->
+<section class="flex flex-col gap-unit">
+<h2 class="font-h2 text-h2 text-on-background">Good afternoon, Alex.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Here is your care update for today.</p>
+</section>
+<!-- Smart Status Banner -->
+<section class="bg-surface-container rounded-xl p-md flex items-start gap-md border border-outline-variant/50 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary rounded-l-xl"></div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<div class="flex flex-col gap-xs pt-1">
+<h3 class="font-h3 text-h3 text-on-surface">Your turn is coming soon</h3>
+<div class="flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Only 3 patients remaining</p>
+</div>
+</div>
+</section>
+<!-- Active Appointment Card (Bento Style) -->
+<section class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_16px_rgba(0,82,204,0.04)] flex flex-col gap-md relative">
+<!-- Header Row -->
+<div class="flex justify-between items-center">
+<div class="bg-surface-variant text-on-surface flex items-center gap-sm px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-[16px]">event_available</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wide">Appointment Today</span>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<!-- Doctor Profile -->
+<div class="flex items-center gap-md mt-sm">
+<img alt="Dr. Ravi Profile" class="w-14 h-14 rounded-full object-cover border border-surface-variant" data-alt="Close-up portrait of a professional male doctor with short dark hair, wearing a white clinical coat and a warm, reassuring smile against a soft gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC70PA-FLv1g7EQCUSE693CFrf1tqjCwImfG7-Noz9wFne3f4UjePvIR_3Ol7PVBk-DwHF9B4ya7QvbWEpq9yRRDNYcNUCC7C7MmW_5BOsol99moq5WeekPPcMhZGULd5Mn6yZp_7YyZ8LnDi8gAK0n10XGylTi6V7y_0e4q9LxI732sduQ_Dh7qEaJ-tRFDYL_9SxkxF_9b3H_17tylfA5NbYfLQ0D9xpm5QtBGHikUhrqW2ESon_Nr4w92iOQ_luGALawpaTdXoA"/>
+<div class="flex flex-col">
+<h3 class="font-h2 text-h2 text-on-surface">Dr. Ravi</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cardiology Specialist</p>
+</div>
+</div>
+<!-- Time Block -->
+<div class="bg-surface rounded-lg p-md flex justify-between items-center border border-outline-variant/50 mt-sm">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" data-weight="fill" style="font-variation-settings: 'FILL' 1;">schedule</span>
+</div>
+<span class="font-h1 text-h1 text-primary">2:00 PM</span>
+</div>
+</div>
+<!-- Clinical Instruction -->
+<div class="flex items-start gap-sm bg-surface-container-low rounded-lg p-sm border-l-2 border-l-primary mt-unit">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Please arrive 10 minutes before your appointment time.</p>
+</div>
+<!-- Actions -->
+<div class="flex gap-sm mt-sm">
+<button class="flex-1 bg-surface-container text-primary font-label-md text-label-md rounded-lg py-3 px-4 text-center hover:bg-surface-container-high transition-colors active:scale-95 duration-150 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+                    Reschedule
+                </button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md rounded-lg py-3 px-4 text-center shadow-sm active:scale-95 transition-transform duration-150 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">directions</span>
+                    Directions
+                </button>
+</div>
+</section>
+<!-- Current Medication Preview -->
+<section class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_16px_rgba(0,82,204,0.04)] flex flex-col gap-md">
+<div class="flex justify-between items-center">
+<h3 class="font-h3 text-h3 text-on-surface">Current Medication</h3>
+<span class="material-symbols-outlined text-on-surface-variant">medication</span>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="bg-surface rounded-lg p-sm border border-outline-variant/50 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">prescriptions</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Paracetamol 500mg</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Morning &amp; Night • After Food</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-surface-container text-primary font-label-md text-label-md rounded-lg py-3 px-4 text-center hover:bg-surface-container-high transition-colors active:scale-95 duration-150 border border-outline-variant/30 flex items-center justify-center gap-sm mt-sm">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+        View Full Prescription
+    </button>
+</section>
+<!-- Feedback Section -->
+<section class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_16px_rgba(0,82,204,0.04)] flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">psychology</span>
+<h3 class="font-h3 text-h3 text-on-surface">How are you feeling so far?</h3>
+</div>
+<div class="flex gap-sm w-full">
+<button class="flex-1 bg-surface-container-low hover:bg-surface-container rounded-lg py-3 px-2 border border-outline-variant/50 transition-colors flex flex-col items-center gap-1 active:scale-95 group">
+<span class="material-symbols-outlined text-green-600 group-hover:scale-110 transition-transform">sentiment_satisfied</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Better</span>
+</button>
+<button class="flex-1 bg-surface-container-low hover:bg-surface-container rounded-lg py-3 px-2 border border-outline-variant/50 transition-colors flex flex-col items-center gap-1 active:scale-95 group">
+<span class="material-symbols-outlined text-yellow-600 group-hover:scale-110 transition-transform">sentiment_neutral</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Same</span>
+</button>
+<button class="flex-1 bg-surface-container-low hover:bg-surface-container rounded-lg py-3 px-2 border border-outline-variant/50 transition-colors flex flex-col items-center gap-1 active:scale-95 group">
+<span class="material-symbols-outlined text-red-600 group-hover:scale-110 transition-transform">sentiment_dissatisfied</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Worse</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_16px_rgba(0,82,204,0.08)] rounded-t-2xl font-['Inter'] text-[11px] font-medium">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-xl px-4 py-1 active:scale-95 transition-transform duration-150 gap-1 w-16" href="#">
+<span class="material-symbols-outlined text-[24px]" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span>Home</span>
+</a>
+<!-- Appointments (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150 gap-1 w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">calendar_today</span>
+<span>Appointments</span>
+</a>
+<!-- Reports (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150 gap-1 w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">description</span>
+<span>Reports</span>
+</a>
+<!-- Profile (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150 gap-1 w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</body></html>

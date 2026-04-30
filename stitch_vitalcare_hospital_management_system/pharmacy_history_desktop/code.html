@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pharmacy History - RxHistory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#d2d3d5",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#e1e2e4",
+                        "tertiary": "#414446",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "secondary-container": "#dfe0e0",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-primary-fixed": "#001848",
+                        "on-primary-container": "#c4d2ff",
+                        "tertiary-container": "#595b5d",
+                        "primary": "#003d9b",
+                        "primary-fixed": "#dae2ff",
+                        "background": "#f9f9ff",
+                        "outline-variant": "#c3c6d6",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-container-highest": "#d7e3fb",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#0c56d0",
+                        "primary-container": "#0052cc",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "secondary": "#5d5f5f",
+                        "on-surface": "#101c2d",
+                        "inverse-surface": "#253143",
+                        "inverse-primary": "#b2c5ff",
+                        "on-background": "#101c2d",
+                        "surface-variant": "#d7e3fb",
+                        "surface-bright": "#f9f9ff",
+                        "on-surface-variant": "#434654",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#dee9ff",
+                        "surface-dim": "#cedbf2",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary": "#ffffff",
+                        "outline": "#737685",
+                        "surface": "#f9f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e7eeff",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "on-secondary-container": "#616363",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "container-margin": "16px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "xl": "40px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h2": ["Inter"],
+                        "h3": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 docked full-width top-0 sticky border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none z-40">
+<div class="flex justify-between items-center h-16 px-4 md:px-8 w-full max-w-7xl mx-auto">
+<!-- Brand -->
+<div class="flex items-center gap-gutter">
+<span class="text-xl font-extrabold text-blue-700 dark:text-blue-400 tracking-tight">RxHistory</span>
+</div>
+<!-- Search (Right aligned as per JSON spec 'on_right', but keeping it central for layout balance if needed, putting it on right here) -->
+<div class="flex-1 max-w-md mx-8 hidden md:block">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-[#F4F5F7] rounded-lg font-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search by patient name or phone number" type="text"/>
+</div>
+</div>
+<!-- Trailing Icons -->
+<div class="flex items-center gap-sm">
+<button class="p-2 text-blue-700 dark:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors rounded-full active:opacity-80 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</button>
+<button class="p-2 text-blue-700 dark:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors rounded-full active:opacity-80 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-lg md:py-xl flex flex-col md:flex-row gap-lg">
+<!-- Left Side: Search & List (Takes up more space) -->
+<div class="flex-1 flex flex-col gap-lg min-w-0">
+<!-- Filters -->
+<div class="flex items-center gap-sm overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0 hide-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 bg-primary-container text-on-primary rounded-full font-label-md shadow-[0_4px_12px_rgba(0,82,204,0.12)] transition-colors">Today</button>
+<button class="whitespace-nowrap px-4 py-2 bg-surface-container-lowest text-on-surface-variant border border-[#F4F5F7] rounded-full font-label-md hover:bg-surface-container-low transition-colors">Last 7 Days</button>
+<button class="whitespace-nowrap px-4 py-2 bg-surface-container-lowest text-on-surface-variant border border-[#F4F5F7] rounded-full font-label-md hover:bg-surface-container-low transition-colors flex items-center gap-xs">
+                    Custom <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+</button>
+</div>
+<!-- Mobile Search Bar (Visible only on small screens) -->
+<div class="block md:hidden w-full relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-[#F4F5F7] rounded-lg font-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search patients..." type="text"/>
+</div>
+<!-- List Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.04)] border border-[#F4F5F7] overflow-hidden flex flex-col">
+<!-- List Header -->
+<div class="hidden md:grid grid-cols-12 gap-4 px-md py-3 bg-surface-container-low border-b border-[#F4F5F7] font-label-sm text-on-surface-variant uppercase tracking-wider">
+<div class="col-span-4">Patient Name</div>
+<div class="col-span-3">Doctor</div>
+<div class="col-span-3">Date &amp; Time</div>
+<div class="col-span-2 text-right">Status</div>
+</div>
+<!-- List Items -->
+<div class="flex flex-col divide-y divide-[#F4F5F7]">
+<!-- Selected Row Example -->
+<div class="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 px-4 md:px-md py-4 items-center bg-surface-container-low hover:bg-surface-container-low transition-colors cursor-pointer border-l-4 border-l-primary-container">
+<div class="col-span-1 md:col-span-4 flex flex-col gap-1">
+<span class="font-label-md text-on-surface text-lg">Arun Kumar</span>
+<span class="font-body-sm text-on-surface-variant md:hidden">Dr. Ravi • Today, 2:30 PM</span>
+</div>
+<div class="col-span-1 md:col-span-3 hidden md:flex items-center gap-2 font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-outline">stethoscope</span> Dr. Ravi
+                        </div>
+<div class="col-span-1 md:col-span-3 hidden md:flex items-center gap-2 font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-outline">schedule</span> Today, 2:30 PM
+                        </div>
+<div class="col-span-1 md:col-span-2 flex justify-start md:justify-end">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span> Dispensed
+                            </span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 px-4 md:px-md py-4 items-center bg-surface-container-lowest hover:bg-surface-container-low transition-colors cursor-pointer border-l-4 border-l-transparent">
+<div class="col-span-1 md:col-span-4 flex flex-col gap-1">
+<span class="font-label-md text-on-surface text-lg group-hover:text-primary-container transition-colors">Sarah Jenkins</span>
+<span class="font-body-sm text-on-surface-variant md:hidden">Dr. Patel • Today, 1:15 PM</span>
+</div>
+<div class="col-span-1 md:col-span-3 hidden md:flex items-center gap-2 font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-outline">stethoscope</span> Dr. Patel
+                        </div>
+<div class="col-span-1 md:col-span-3 hidden md:flex items-center gap-2 font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-outline">schedule</span> Today, 1:15 PM
+                        </div>
+<div class="col-span-1 md:col-span-2 flex justify-start md:justify-end">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span> Dispensed
+                            </span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 px-4 md:px-md py-4 items-center bg-surface-container-lowest hover:bg-surface-container-low transition-colors cursor-pointer border-l-4 border-l-transparent">
+<div class="col-span-1 md:col-span-4 flex flex-col gap-1">
+<span class="font-label-md text-on-surface text-lg group-hover:text-primary-container transition-colors">Michael Chang</span>
+<span class="font-body-sm text-on-surface-variant md:hidden">Dr. Smith • Today, 11:45 AM</span>
+</div>
+<div class="col-span-1 md:col-span-3 hidden md:flex items-center gap-2 font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-outline">stethoscope</span> Dr. Smith
+                        </div>
+<div class="col-span-1 md:col-span-3 hidden md:flex items-center gap-2 font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-outline">schedule</span> Today, 11:45 AM
+                        </div>
+<div class="col-span-1 md:col-span-2 flex justify-start md:justify-end">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500 mr-1.5"></span> Processing
+                            </span>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="group grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 px-4 md:px-md py-4 items-center bg-surface-container-lowest hover:bg-surface-container-low transition-colors cursor-pointer border-l-4 border-l-transparent">
+<div class="col-span-1 md:col-span-4 flex flex-col gap-1">
+<span class="font-label-md text-on-surface text-lg group-hover:text-primary-container transition-colors">Elena Rodriguez</span>
+<span class="font-body-sm text-on-surface-variant md:hidden">Dr. Ravi • Today, 9:30 AM</span>
+</div>
+<div class="col-span-1 md:col-span-3 hidden md:flex items-center gap-2 font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-outline">stethoscope</span> Dr. Ravi
+                        </div>
+<div class="col-span-1 md:col-span-3 hidden md:flex items-center gap-2 font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-outline">schedule</span> Today, 9:30 AM
+                        </div>
+<div class="col-span-1 md:col-span-2 flex justify-start md:justify-end">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span> Dispensed
+                            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Details Panel -->
+<aside class="w-full md:w-[400px] shrink-0">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_12px_24px_rgba(0,82,204,0.08)] border border-[#F4F5F7] overflow-hidden sticky top-24">
+<!-- Panel Header -->
+<div class="p-lg border-b border-[#F4F5F7] bg-surface-container-low/50">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-h3">
+                            AK
+                        </div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span> Dispensed
+                        </span>
+</div>
+<h2 class="font-h2 text-on-surface mb-1">Arun Kumar</h2>
+<p class="font-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">fingerprint</span> Patient ID: #RX-8924
+                    </p>
+</div>
+<!-- Meta Details -->
+<div class="p-lg grid grid-cols-2 gap-4 border-b border-[#F4F5F7]">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-outline uppercase tracking-wider">Prescribing Doctor</span>
+<span class="font-body-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary-container">stethoscope</span> Dr. Ravi
+                        </span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-outline uppercase tracking-wider">Dispensed On</span>
+<span class="font-body-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary-container">schedule</span> Today, 2:30 PM
+                        </span>
+</div>
+</div>
+<!-- Medicines List -->
+<div class="p-lg">
+<h3 class="font-h3 text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">medication</span> Medicines
+                    </h3>
+<div class="flex flex-col gap-3">
+<!-- Med 1 -->
+<div class="p-md rounded-lg border border-[#F4F5F7] bg-surface-container-low/30 hover:border-primary-fixed-dim transition-colors">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-on-surface text-lg">Paracetamol 500mg</h4>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-0.5 rounded font-medium">14 tablets</span>
+</div>
+<div class="flex items-center gap-4 mt-3">
+<div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-md border border-[#F4F5F7] shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-amber-500">light_mode</span>
+<span class="font-label-sm text-on-surface-variant">Morning</span>
+</div>
+<div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-md border border-[#F4F5F7] shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-indigo-500">dark_mode</span>
+<span class="font-label-sm text-on-surface-variant">Night</span>
+</div>
+</div>
+<div class="mt-3 text-xs text-outline font-medium">Duration: 7 days</div>
+</div>
+<!-- Med 2 -->
+<div class="p-md rounded-lg border border-[#F4F5F7] bg-surface-container-low/30 hover:border-primary-fixed-dim transition-colors">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-on-surface text-lg">Amoxicillin</h4>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-0.5 rounded font-medium">10 tablets</span>
+</div>
+<div class="flex items-center gap-3 mt-3">
+<div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-md border border-[#F4F5F7] shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-emerald-500">restaurant</span>
+<span class="font-label-sm text-on-surface-variant">After Food</span>
+</div>
+</div>
+<div class="mt-3 text-xs text-outline font-medium">Duration: 5 days</div>
+</div>
+</div>
+</div>
+<!-- Action Area (Read Only focus, maybe print/download) -->
+<div class="p-md bg-surface-container-lowest border-t border-[#F4F5F7] flex gap-3">
+<button class="flex-1 py-2.5 rounded-lg border border-[#F4F5F7] font-label-md text-primary-container hover:bg-surface-container-low transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">print</span> Print
+                    </button>
+<button class="flex-1 py-2.5 rounded-lg border border-[#F4F5F7] font-label-md text-primary-container hover:bg-surface-container-low transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">download</span> PDF
+                    </button>
+</div>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,82,204,0.08)] bg-white dark:bg-slate-900 block md:hidden">
+<div class="flex justify-around items-center px-4 py-3 pb-safe">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-6 py-1 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform duration-200 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">today</span>
+<span class="font-inter text-[11px] font-semibold uppercase tracking-wider">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center text-blue-700 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-900/20 rounded-xl px-6 py-1 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform duration-200 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-inter text-[11px] font-semibold uppercase tracking-wider">History</span>
+</a>
+</div>
+</nav>
+</body></html>

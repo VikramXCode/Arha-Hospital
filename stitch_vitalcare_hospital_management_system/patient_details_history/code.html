@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediCore HMS - Patient Details</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from Style Guidance -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#380d00",
+                    "surface-variant": "#e1e2ec",
+                    "status-success": "#36B37E",
+                    "primary-container": "#0052cc",
+                    "surface-tint": "#0c56d0",
+                    "primary": "#003d9b",
+                    "tertiary-container": "#a33500",
+                    "status-pending": "#FFAB00",
+                    "status-error": "#FF5630",
+                    "text-heading": "#172B4D",
+                    "text-body": "#42526E",
+                    "secondary-fixed-dim": "#c5c6c8",
+                    "on-surface": "#191b23",
+                    "on-background": "#191b23",
+                    "background": "#faf8ff",
+                    "on-secondary-fixed-variant": "#444749",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#737685",
+                    "primary-deep": "#0747A6",
+                    "inverse-surface": "#2e3038",
+                    "text-caption": "#6B778C",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e7e7f2",
+                    "secondary-container": "#dee0e2",
+                    "inverse-primary": "#b2c5ff",
+                    "primary-fixed": "#dae2ff",
+                    "on-tertiary": "#ffffff",
+                    "bg-main": "#F4F5F7",
+                    "surface-container-highest": "#e1e2ec",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "tertiary": "#7b2600",
+                    "surface-container": "#ededf8",
+                    "border-gray": "#DFE1E6",
+                    "surface": "#faf8ff",
+                    "on-primary-container": "#c4d2ff",
+                    "on-surface-variant": "#434654",
+                    "on-error": "#ffffff",
+                    "primary-tint": "#DEEBFF",
+                    "tertiary-fixed": "#ffdbcf",
+                    "outline-variant": "#c3c6d6",
+                    "surface-bright": "#faf8ff",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#e1e2e4",
+                    "secondary": "#5c5f60",
+                    "on-tertiary-fixed-variant": "#812800",
+                    "surface-dim": "#d9d9e4",
+                    "on-secondary-fixed": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f0f0fb",
+                    "tertiary-fixed-dim": "#ffb59b",
+                    "on-secondary-container": "#606365",
+                    "surface-container-low": "#f3f3fd",
+                    "on-tertiary-container": "#ffc6b2",
+                    "on-primary-fixed": "#001848"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "lg": "32px",
+                    "base": "4px",
+                    "sidebar-width": "260px",
+                    "xs": "8px",
+                    "gutter": "24px",
+                    "xl": "48px",
+                    "sm": "16px"
+            },
+            "fontFamily": {
+                    "h3": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "h2": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "button": ["Inter"]
+            },
+            "fontSize": {
+                    "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                    "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "caption": ["12px", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                    "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                    "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                    "button": ["14px", { "lineHeight": "1", "fontWeight": "600" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Base styles to ensure consistency */
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-surface');
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom scrollbar for minimalist feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface-container');
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.secondary-fixed-dim');
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline');
+        }
+
+        /* Material Symbols Weight specific utility */
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        .icon-thin { font-variation-settings: 'wght' 200; } /* Thin line aesthetic */
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden bg-background">
+<!-- SideNavBar Component -->
+<!-- JSON: style_shell_layout, style_component_shape, style_bg_color, style_separation_logic, style_shadows_and_elevation -->
+<aside class="flex flex-col fixed left-0 top-0 h-full w-64 h-screen border-r bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none z-50">
+<!-- Header -->
+<div class="px-6 py-lg border-b border-border-gray">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded bg-primary-tint flex items-center justify-center text-primary">
+<span class="material-symbols-outlined icon-fill">local_hospital</span>
+</div>
+<div>
+<!-- JSON: style_brand_logo -->
+<h1 class="text-xl font-bold text-blue-700 dark:text-blue-400 tracking-tight">MediCore HMS</h1>
+<!-- JSON: style_typography for subtext -->
+<p class="font-['Inter'] antialiased text-sm text-text-caption">Staff Portal</p>
+</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 py-md overflow-y-auto">
+<ul class="space-y-1">
+<!-- Dashboard (Inactive) -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200 active:opacity-80 transition-all duration-150" href="#">
+<span class="material-symbols-outlined icon-thin">dashboard</span>
+<span class="font-['Inter'] antialiased text-sm">Dashboard</span>
+</a>
+</li>
+<!-- Patients (ACTIVE - Deterministic logic based on page intent) -->
+<li>
+<!-- JSON: style_active_navigation -->
+<a class="flex items-center gap-3 px-4 py-3 text-blue-700 dark:text-blue-400 font-semibold border-r-4 border-blue-700 dark:border-blue-400 bg-primary-tint/20" href="#">
+<span class="material-symbols-outlined icon-fill">group</span>
+<span class="font-['Inter'] antialiased text-sm">Patients</span>
+</a>
+</li>
+<!-- Appointments (Inactive) -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200 active:opacity-80 transition-all duration-150" href="#">
+<span class="material-symbols-outlined icon-thin">calendar_month</span>
+<span class="font-['Inter'] antialiased text-sm">Appointments</span>
+</a>
+</li>
+<!-- Medical Records (Inactive) -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200 active:opacity-80 transition-all duration-150" href="#">
+<span class="material-symbols-outlined icon-thin">history_edu</span>
+<span class="font-['Inter'] antialiased text-sm">Medical Records</span>
+</a>
+</li>
+<!-- Inventory (Inactive) -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200 active:opacity-80 transition-all duration-150" href="#">
+<span class="material-symbols-outlined icon-thin">inventory_2</span>
+<span class="font-['Inter'] antialiased text-sm">Inventory</span>
+</a>
+</li>
+<!-- Staff (Inactive) -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200 active:opacity-80 transition-all duration-150" href="#">
+<span class="material-symbols-outlined icon-thin">badge</span>
+<span class="font-['Inter'] antialiased text-sm">Staff</span>
+</a>
+</li>
+</ul>
+</nav>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col ml-64 min-w-0 bg-bg-main">
+<!-- TopNavBar Component -->
+<!-- JSON: style_shell_layout, style_component_shape, style_bg_color, style_separation_logic -->
+<header class="flex justify-between items-center px-6 sticky top-0 z-40 h-16 w-full border-b bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 flat no shadows">
+<!-- Search Bar on Left -->
+<div class="flex-1 flex items-center">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-border-gray rounded-lg font-body-sm text-body-sm text-text-heading focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-sm" placeholder="Search patients, ID, or records..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-surface-container transition-colors relative">
+<span class="material-symbols-outlined icon-thin">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-status-error border-2 border-surface-container-lowest"></span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined icon-thin">help_outline</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined icon-thin">settings</span>
+</button>
+<div class="h-6 w-px bg-border-gray mx-2"></div>
+<button class="flex items-center gap-2 pl-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-button text-button">
+                        Dr
+                    </div>
+</button>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 overflow-y-auto p-lg">
+<div class="max-w-7xl mx-auto space-y-md">
+<!-- Patient Context Header (Glassmorphism inspired, elevated cleanly) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-gray p-lg flex flex-col md:flex-row md:items-center justify-between gap-md relative overflow-hidden">
+<!-- Subtle accent bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex items-center gap-lg">
+<!-- Patient Avatar Placeholder -->
+<div class="w-16 h-16 rounded-full bg-primary-tint flex items-center justify-center text-primary-deep font-h2 text-h2 border-2 border-surface-container-lowest shadow-sm">
+                            JD
+                        </div>
+<div>
+<div class="flex items-center gap-sm mb-1">
+<h2 class="font-h1 text-h1 text-text-heading">John Doe</h2>
+<span class="bg-status-success/10 text-status-success px-2 py-0.5 rounded font-caption text-caption uppercase tracking-wider border border-status-success/20">Active</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-md gap-y-2 font-body-sm text-body-sm text-text-body">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-outline">tag</span> Pt-84729</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-outline">cake</span> 42 yrs (Male)</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-outline">water_drop</span> O+ Positive</span>
+<span class="flex items-center gap-1 text-status-error font-medium bg-error-container/30 px-2 py-0.5 rounded"><span class="material-symbols-outlined text-[16px]">warning</span> Penicillin Allergy</span>
+</div>
+</div>
+</div>
+<!-- Prominent "View Medical History" Action -->
+<div>
+<a class="bg-primary text-on-primary px-lg py-sm rounded-lg font-button text-button shadow-sm flex items-center gap-2 hover:bg-primary-deep active:scale-95 transition-all duration-150 group" href="#history-section">
+<span class="material-symbols-outlined icon-thin group-hover:scale-110 transition-transform">history</span>
+                            View Medical History
+                        </a>
+</div>
+</section>
+<!-- Main Bento Grid Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-lg">
+<!-- Left Column: Active Consultation Input (Col Span 2) -->
+<div class="xl:col-span-2 space-y-lg">
+<!-- Clinical Notes Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-gray p-lg">
+<div class="flex items-center justify-between mb-md border-b border-border-gray pb-sm">
+<h3 class="font-h3 text-h3 text-text-heading flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">edit_document</span>
+                                    Clinical Notes
+                                </h3>
+<span class="font-caption text-caption text-text-caption">Today, 10:45 AM</span>
+</div>
+<div class="space-y-sm">
+<label class="font-body-sm text-body-sm text-text-heading font-medium">Chief Complaint &amp; Observations</label>
+<textarea class="w-full min-h-[160px] border border-outline-variant rounded-lg p-md font-body-lg text-body-lg text-text-body bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-tint transition-all resize-y shadow-inner" placeholder="Enter patient symptoms, physical examination findings, and initial diagnosis..."></textarea>
+</div>
+</div>
+<!-- Medicine Entry Form Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-gray p-lg">
+<div class="flex items-center justify-between mb-md border-b border-border-gray pb-sm">
+<h3 class="font-h3 text-h3 text-text-heading flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">prescriptions</span>
+                                    Prescription
+                                </h3>
+<button class="text-primary hover:text-primary-deep font-button text-button flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                                    Add Medication
+                                </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr>
+<th class="font-caption text-caption text-text-caption pb-xs border-b border-border-gray font-medium px-2">Medicine Name</th>
+<th class="font-caption text-caption text-text-caption pb-xs border-b border-border-gray font-medium px-2 w-32">Dosage</th>
+<th class="font-caption text-caption text-text-caption pb-xs border-b border-border-gray font-medium px-2 w-40">Frequency</th>
+<th class="font-caption text-caption text-text-caption pb-xs border-b border-border-gray font-medium px-2 w-32">Duration</th>
+<th class="font-caption text-caption text-text-caption pb-xs border-b border-border-gray font-medium px-2 w-10"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="p-2 border-b border-border-gray">
+<input class="w-full bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 px-1 py-1 font-body-sm text-body-sm text-text-heading placeholder-outline-variant transition-colors" placeholder="Drug name" type="text" value="Amoxicillin 500mg"/>
+</td>
+<td class="p-2 border-b border-border-gray">
+<input class="w-full bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 px-1 py-1 font-body-sm text-body-sm text-text-body placeholder-outline-variant transition-colors" placeholder="e.g. 500mg" type="text" value="1 Tablet"/>
+</td>
+<td class="p-2 border-b border-border-gray">
+<select class="w-full bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 px-1 py-1 font-body-sm text-body-sm text-text-body text-ellipsis cursor-pointer appearance-none transition-colors">
+<option>TID (3 times a day)</option>
+<option>BID (2 times a day)</option>
+<option>OD (Once a day)</option>
+</select>
+</td>
+<td class="p-2 border-b border-border-gray">
+<input class="w-full bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 px-1 py-1 font-body-sm text-body-sm text-text-body placeholder-outline-variant transition-colors" placeholder="e.g. 5 days" type="text" value="7 Days"/>
+</td>
+<td class="p-2 border-b border-border-gray text-right">
+<button class="text-outline hover:text-status-error transition-colors opacity-0 group-hover:opacity-100 p-1 rounded-full hover:bg-error-container/50">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Empty row for new entry -->
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="p-2 border-b border-border-gray">
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-1 py-1 font-body-sm text-body-sm text-text-heading placeholder-outline-variant transition-colors" placeholder="Enter medicine..." type="text"/>
+</td>
+<td class="p-2 border-b border-border-gray">
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-1 py-1 font-body-sm text-body-sm text-text-body placeholder-outline-variant transition-colors" placeholder="Dosage" type="text"/>
+</td>
+<td class="p-2 border-b border-border-gray">
+<select class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-1 py-1 font-body-sm text-body-sm text-text-body text-ellipsis cursor-pointer appearance-none transition-colors text-text-caption">
+<option disabled="" selected="" value="">Select frequency</option>
+<option>TID (3 times a day)</option>
+<option>BID (2 times a day)</option>
+<option>OD (Once a day)</option>
+<option>PRN (As needed)</option>
+</select>
+</td>
+<td class="p-2 border-b border-border-gray">
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-1 py-1 font-body-sm text-body-sm text-text-body placeholder-outline-variant transition-colors" placeholder="Duration" type="text"/>
+</td>
+<td class="p-2 border-b border-border-gray text-right">
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Test Requests Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-gray p-lg">
+<h3 class="font-h3 text-h3 text-text-heading mb-md pb-sm border-b border-border-gray flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">biotech</span>
+                                Diagnostic Tests
+                            </h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-y-md gap-x-sm">
+<!-- Common tests -->
+<label class="flex items-start gap-2 cursor-pointer group">
+<div class="mt-0.5 flex items-center justify-center w-5 h-5 rounded border border-outline group-hover:border-primary bg-surface-container-lowest transition-colors">
+<input checked="" class="opacity-0 absolute" type="checkbox"/>
+<!-- Checked state indicator (CSS trick for custom styling without JS) -->
+<span class="material-symbols-outlined text-[16px] text-white bg-primary rounded w-full h-full flex items-center justify-center">check</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-heading group-hover:text-primary transition-colors">Complete Blood Count (CBC)</span>
+</label>
+<label class="flex items-start gap-2 cursor-pointer group">
+<div class="mt-0.5 flex items-center justify-center w-5 h-5 rounded border border-outline group-hover:border-primary bg-surface-container-lowest transition-colors">
+<input class="opacity-0 absolute" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-transparent w-full h-full flex items-center justify-center">check</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-body group-hover:text-primary transition-colors">Lipid Panel</span>
+</label>
+<label class="flex items-start gap-2 cursor-pointer group">
+<div class="mt-0.5 flex items-center justify-center w-5 h-5 rounded border border-outline group-hover:border-primary bg-surface-container-lowest transition-colors">
+<input class="opacity-0 absolute" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-transparent w-full h-full flex items-center justify-center">check</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-body group-hover:text-primary transition-colors">HbA1c</span>
+</label>
+<label class="flex items-start gap-2 cursor-pointer group">
+<div class="mt-0.5 flex items-center justify-center w-5 h-5 rounded border border-outline group-hover:border-primary bg-surface-container-lowest transition-colors">
+<input class="opacity-0 absolute" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-transparent w-full h-full flex items-center justify-center">check</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-body group-hover:text-primary transition-colors">Chest X-Ray</span>
+</label>
+<label class="flex items-start gap-2 cursor-pointer group">
+<div class="mt-0.5 flex items-center justify-center w-5 h-5 rounded border border-outline group-hover:border-primary bg-surface-container-lowest transition-colors">
+<input class="opacity-0 absolute" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-transparent w-full h-full flex items-center justify-center">check</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-body group-hover:text-primary transition-colors">Urinalysis</span>
+</label>
+</div>
+<div class="mt-sm pt-sm border-t border-border-gray border-dashed">
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-2 font-body-sm text-body-sm text-text-heading placeholder-outline-variant transition-colors" placeholder="Add other specific test requirements..." type="text"/>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex justify-end gap-sm pt-md">
+<button class="bg-surface-container-low text-primary px-lg py-sm rounded-lg font-button text-button border border-border-gray hover:bg-surface-container transition-colors">
+                                Save Draft
+                            </button>
+<button class="bg-primary text-on-primary px-xl py-sm rounded-lg font-button text-button shadow-md shadow-primary/20 hover:bg-primary-deep hover:-translate-y-0.5 transition-all active:translate-y-0 active:shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                                Complete Consultation
+                            </button>
+</div>
+</div>
+<!-- Right Column: Medical History Timeline (Col Span 1) -->
+<div class="xl:col-span-1" id="history-section">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-gray flex flex-col h-full max-h-[850px]">
+<!-- History Header -->
+<div class="p-lg pb-md border-b border-border-gray flex items-center justify-between sticky top-0 bg-surface-container-lowest rounded-t-xl z-10">
+<h3 class="font-h3 text-h3 text-text-heading flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container">history</span>
+                                    Patient History
+                                </h3>
+<button class="w-8 h-8 rounded hover:bg-surface-container text-text-body flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+<!-- Timeline Container -->
+<div class="p-lg overflow-y-auto flex-1">
+<div class="relative border-l-2 border-surface-variant ml-3 space-y-xl pb-md">
+<!-- Timeline Item 1: Appointment & Prescription -->
+<div class="relative pl-md">
+<!-- Timeline Dot -->
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-primary ring-4 ring-surface-container-lowest z-10"></div>
+<div class="mb-1">
+<span class="font-caption text-caption text-text-caption uppercase tracking-wide">Oct 12, 2023 • Follow-up</span>
+</div>
+<h4 class="font-button text-button text-text-heading mb-2">Hypertension Review</h4>
+<p class="font-body-sm text-body-sm text-text-body line-clamp-2 mb-sm">
+                                            Patient reports occasional dizziness. Blood pressure slightly elevated (135/85). Advised to reduce sodium intake.
+                                        </p>
+<!-- Embedded Prescription Card -->
+<div class="bg-surface-container-low border border-border-gray rounded-lg p-sm mt-xs hover:border-primary-tint transition-colors cursor-pointer group">
+<div class="flex items-center justify-between mb-1">
+<span class="font-caption text-caption text-text-heading font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">pill</span> Previous Prescription
+                                                </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-body group-hover:text-primary-deep transition-colors">Amlodipine 5mg - OD for 30 days</p>
+</div>
+</div>
+<!-- Timeline Item 2: Lab Results -->
+<div class="relative pl-md">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-status-success ring-4 ring-surface-container-lowest z-10"></div>
+<div class="mb-1">
+<span class="font-caption text-caption text-text-caption uppercase tracking-wide">Sep 28, 2023 • Laboratory</span>
+</div>
+<h4 class="font-button text-button text-text-heading mb-2">Annual Blood Panel</h4>
+<!-- Embedded Report Link -->
+<a class="flex items-center justify-between bg-surface-container-low border border-border-gray rounded-lg p-sm mt-xs hover:border-status-success/30 hover:bg-status-success/5 transition-all group" href="#">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-surface-container-lowest flex items-center justify-center text-status-success shadow-sm">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-text-heading font-medium group-hover:text-status-success transition-colors">CBC &amp; Lipid Profile</p>
+<p class="font-caption text-caption text-text-caption">PDF • 1.2 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-status-success">download</span>
+</a>
+</div>
+<!-- Timeline Item 3: Past Appointment -->
+<div class="relative pl-md">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-secondary-fixed-dim ring-4 ring-surface-container-lowest z-10"></div>
+<div class="mb-1">
+<span class="font-caption text-caption text-text-caption uppercase tracking-wide">Jan 15, 2023 • Initial Visit</span>
+</div>
+<h4 class="font-button text-button text-text-heading mb-2">General Consultation</h4>
+<p class="font-body-sm text-body-sm text-text-body">
+                                            Patient established care. Baseline vitals recorded. No acute concerns presented at this time. Recommended standard screening protocols.
+                                        </p>
+</div>
+<!-- Load More -->
+<div class="relative pl-md pt-sm">
+<button class="text-primary font-button text-button hover:underline flex items-center gap-1">
+                                            View older records <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom padding for scroll clearance -->
+<div class="h-xl"></div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedFlow Admin - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#dae2ff",
+                        "on-tertiary-container": "#d2d3d5",
+                        "primary-container": "#0052cc",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "inverse-surface": "#253143",
+                        "on-surface-variant": "#434654",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#101c2d",
+                        "on-secondary-fixed-variant": "#454747",
+                        "tertiary": "#414446",
+                        "tertiary-container": "#595b5d",
+                        "surface-bright": "#f9f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#0c56d0",
+                        "secondary-container": "#dfe0e0",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-dim": "#cedbf2",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary": "#003d9b",
+                        "background": "#f9f9ff",
+                        "surface": "#f9f9ff",
+                        "inverse-primary": "#b2c5ff",
+                        "on-secondary-container": "#616363",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "secondary": "#5d5f5f",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#d7e3fb",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#dee9ff",
+                        "surface-container-low": "#f0f3ff",
+                        "on-primary-fixed": "#001848",
+                        "on-background": "#101c2d",
+                        "surface-variant": "#d7e3fb",
+                        "on-primary-container": "#c4d2ff",
+                        "outline-variant": "#c3c6d6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e7eeff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "outline": "#737685",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#e1e2e4",
+                        "primary-fixed-dim": "#b2c5ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "md": "16px",
+                        "xl": "40px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "h3": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row antialiased">
+<!-- TopAppBar (Mobile) -->
+<header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm shadow-blue-900/5 font-['Inter'] antialiased text-sm font-medium border-b border-slate-200 dark:border-slate-800 flex justify-between items-center px-6 h-16 w-full sticky top-0 z-40 md:hidden">
+<div class="text-xl font-bold tracking-tight text-blue-700 dark:text-blue-400">MedFlow Admin</div>
+<div class="flex items-center gap-4 text-blue-700 dark:text-blue-400">
+<span class="material-symbols-outlined cursor-pointer hover:opacity-80 transition-opacity">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:opacity-80 transition-opacity">chat_bubble</span>
+<span class="material-symbols-outlined cursor-pointer hover:opacity-80 transition-opacity">account_circle</span>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav class="bg-white dark:bg-slate-950 font-['Inter'] text-sm tracking-wide border-r border-slate-100 dark:border-slate-800 flat no shadows flex flex-col fixed left-0 top-0 h-screen w-64 py-6 z-50 hidden md:flex transition-all duration-200 ease-in-out">
+<div class="px-6 mb-8">
+<div class="text-lg font-black text-blue-700 dark:text-blue-400">MedFlow Health</div>
+<div class="text-xs text-slate-500 mt-1">Outpatient Workflow</div>
+</div>
+<button class="mx-6 mb-8 bg-primary-container text-on-primary py-3 rounded-lg font-label-md flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            New Appointment
+        </button>
+<div class="flex flex-col gap-2 px-4 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-r-4 border-blue-700 font-bold transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span>Staff Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span>Test Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Fees Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 p-4 md:p-8 overflow-y-auto w-full max-w-7xl mx-auto flex flex-col gap-xl">
+<!-- Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-h1 text-h1 text-on-surface">Overview</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Today's Outpatient Operations</p>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-primary">Live Updates Active</p>
+</div>
+</div>
+<!-- Summary Cards Grid -->
+<section class="grid grid-cols-2 md:grid-cols-3 gap-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_16px_rgba(0,82,204,0.08)] border border-surface-variant flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">54</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Patients Today</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_16px_rgba(0,82,204,0.08)] border border-surface-variant flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-surface-tint" style="font-variation-settings: 'FILL' 1;">stethoscope</span>
+</div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">12</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Active Consults</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_16px_rgba(0,82,204,0.08)] border border-surface-variant flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">science</span>
+</div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">8</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Tests Processing</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_16px_rgba(0,82,204,0.08)] border border-surface-variant flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+</div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">5</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Ready for Billing</p>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_16px_rgba(0,82,204,0.08)] border border-surface-variant flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-surface-tint" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">32</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Completed Today</p>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_16px_rgba(0,82,204,0.08)] border border-surface-variant flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">badge</span>
+</div>
+<div>
+<p class="font-h2 text-h2 text-on-surface">15</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Active Staff</p>
+</div>
+</div>
+</section>
+<!-- Main Content Area: Flow & Alerts -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+<!-- Patient Flow Pipeline -->
+<section class="lg:col-span-2 flex flex-col gap-md">
+<h2 class="font-h3 text-h3 text-on-surface">Patient Flow</h2>
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,82,204,0.08)] border border-surface-variant overflow-hidden">
+<div class="flex flex-col">
+<!-- Stage 1 -->
+<div class="flex items-center justify-between p-4 border-b border-surface-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">how_to_reg</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Registered</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Waiting for triage</p>
+</div>
+</div>
+<span class="bg-surface-container-high text-on-surface font-label-md px-3 py-1 rounded-full">14</span>
+</div>
+<!-- Stage 2 -->
+<div class="flex items-center justify-between p-4 border-b border-surface-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined">clinical_notes</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Consulting</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">With physician</p>
+</div>
+</div>
+<span class="bg-primary-container text-on-primary font-label-md px-3 py-1 rounded-full">12</span>
+</div>
+<!-- Stage 3 -->
+<div class="flex items-center justify-between p-4 border-b border-surface-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">biotech</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Testing</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lab or Radiology</p>
+</div>
+</div>
+<span class="bg-surface-container-high text-on-surface font-label-md px-3 py-1 rounded-full">8</span>
+</div>
+<!-- Stage 4 -->
+<div class="flex items-center justify-between p-4 border-b border-surface-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">medication</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Pharmacy</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prescription pickup</p>
+</div>
+</div>
+<span class="bg-surface-container-high text-on-surface font-label-md px-3 py-1 rounded-full">6</span>
+</div>
+<!-- Stage 5 -->
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Completed</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Discharged</p>
+</div>
+</div>
+<span class="bg-secondary-fixed text-secondary font-label-md px-3 py-1 rounded-full">32</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Alerts & Activity -->
+<section class="flex flex-col gap-md">
+<h2 class="font-h3 text-h3 text-on-surface">Alerts</h2>
+<div class="flex flex-col gap-3">
+<!-- Alert 1 -->
+<div class="bg-error-container/30 border border-error-container rounded-xl p-3 flex gap-3 items-start">
+<span class="material-symbols-outlined text-error mt-0.5">warning</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Pharmacy Wait Time</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Average wait exceeds 25 mins. Additional counter needed.</p>
+</div>
+</div>
+<!-- Alert 2 -->
+<div class="bg-surface-container-highest border border-outline-variant rounded-xl p-3 flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary mt-0.5">info</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Dr. Smith Delayed</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Running 15 mins behind schedule in Room 4.</p>
+</div>
+</div>
+</div>
+<h2 class="font-h3 text-h3 text-on-surface mt-4">Recent Activity</h2>
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,82,204,0.08)] border border-surface-variant p-4">
+<ul class="flex flex-col gap-4">
+<li class="flex gap-3 relative">
+<div class="w-2 h-2 rounded-full bg-primary mt-1.5 z-10 relative"></div>
+<div class="absolute left-[3px] top-3 bottom-[-20px] w-px bg-surface-variant"></div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">Patient #4822 discharged</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">2 mins ago</p>
+</div>
+</li>
+<li class="flex gap-3 relative">
+<div class="w-2 h-2 rounded-full bg-surface-tint mt-1.5 z-10 relative"></div>
+<div class="absolute left-[3px] top-3 bottom-[-20px] w-px bg-surface-variant"></div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">Lab results ready for Patient #4815</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">12 mins ago</p>
+</div>
+</li>
+<li class="flex gap-3 relative">
+<div class="w-2 h-2 rounded-full bg-tertiary mt-1.5 z-10 relative"></div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">Dr. Allen started consultation</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">18 mins ago</p>
+</div>
+</li>
+</ul>
+</div>
+</section>
+</div>
+</main>
+</body></html>

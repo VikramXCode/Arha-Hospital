@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Dashboard - MedCore</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#dfe0e0",
+                        "background": "#f9f9ff",
+                        "surface": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#595b5d",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-container-low": "#f0f3ff",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-background": "#101c2d",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-container-highest": "#d7e3fb",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#dae2ff",
+                        "surface-tint": "#0c56d0",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "surface-dim": "#cedbf2",
+                        "surface-container-high": "#dee9ff",
+                        "on-tertiary-container": "#d2d3d5",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-variant": "#d7e3fb",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary": "#5d5f5f",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-primary-container": "#c4d2ff",
+                        "outline-variant": "#c3c6d6",
+                        "surface-bright": "#f9f9ff",
+                        "on-surface": "#101c2d",
+                        "tertiary": "#414446",
+                        "on-surface-variant": "#434654",
+                        "tertiary-fixed": "#e1e2e4",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-primary-fixed": "#001848",
+                        "primary": "#003d9b",
+                        "inverse-on-surface": "#ebf1ff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#e7eeff",
+                        "on-secondary-container": "#616363",
+                        "outline": "#737685",
+                        "inverse-surface": "#253143",
+                        "primary-container": "#0052cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "xl": "40px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased pt-16 md:pt-20 pb-24 md:pb-8 flex flex-col min-h-screen">
+<!-- TopAppBar (Desktop / Tablet) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-white dark:bg-slate-950 font-['Inter'] font-semibold text-slate-900 dark:text-slate-100 shadow-[0_4px_12px_rgba(0,82,204,0.05)] border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2">
+<span class="text-xl font-bold tracking-tight text-blue-700 dark:text-blue-500">MedCore</span>
+</div>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-blue-700 dark:text-blue-400 font-bold active:opacity-70 transition-opacity" href="#">Home</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors px-3 py-2 rounded-md" href="#">Appointments</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors px-3 py-2 rounded-md" href="#">Reports</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors px-3 py-2 rounded-md" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-blue-700 dark:text-blue-400 p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="hidden md:flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Patient Avatar" class="w-full h-full object-cover" data-alt="close up portrait of a young man smiling warmly against a bright studio background with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzKmYPp8_pZ2O79eliHuQHO_QqeifNIj8dH8rXfSVUYMSZMglwYlhnIhGpVDwbU1uK2H3NYW8SbHs29bY9G2jjpHV-d1y-Ar7wXmts3_X-koa6kreEbH4TjaWZM0Zw_J4L3L3rNSEd2bX800w6c4nVtTs0DJifdAEsNTAPEgwNFUMJFminu7rGjl95irHV38dQgSPYJNrnkYAkwc7MjyFZYqP7jdfLRoWlFRFwR5BIfHYktE_IbDWReyH2B8EV6FxwPX1yyub0Zg8"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-4xl mx-auto px-gutter md:px-lg mt-lg flex flex-col items-center justify-center">
+<!-- Welcome Header -->
+<div class="w-full text-center mb-xl">
+<h1 class="font-h1 text-h1 text-on-background mb-unit">Welcome back, Alex</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Here is the status of your upcoming visit.</p>
+</div>
+<!-- Appointment Card Bento -->
+<div class="w-full max-w-2xl bg-surface-container-lowest rounded-[24px] shadow-[0_4px_16px_rgba(0,82,204,0.06)] border border-[#F4F5F7] overflow-hidden flex flex-col md:flex-row relative">
+<!-- Timeline / Status Ribbon -->
+<div class="w-full md:w-32 bg-primary-container p-lg flex md:flex-col items-center justify-center md:justify-start gap-sm text-on-primary text-center">
+<span class="material-symbols-outlined text-[32px] md:mb-sm" style="font-variation-settings: 'FILL' 1;">event_available</span>
+<div>
+<div class="font-label-md text-label-md uppercase tracking-wider opacity-90">Today</div>
+<div class="font-h2 text-h2 font-bold mt-xs">2:00</div>
+<div class="font-label-sm text-label-sm opacity-80">PM</div>
+</div>
+</div>
+<!-- Card Body -->
+<div class="flex-grow p-xl flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-md">
+<div>
+<h2 class="font-h2 text-h2 text-on-background mb-xs">Dr. Ravi</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-unit">
+<span class="material-symbols-outlined text-[16px]">stethoscope</span>
+                                General Cardiology
+                            </p>
+</div>
+<span class="px-3 py-1 bg-surface-container-low text-primary font-label-sm text-label-sm rounded-full">Appointment Today</span>
+</div>
+<div class="bg-surface-container p-md rounded-lg mb-lg border border-primary-fixed flex items-start gap-md">
+<span class="material-symbols-outlined text-primary mt-1">info</span>
+<div>
+<p class="font-body-md text-body-md text-on-background font-medium mb-unit">Arrival Instructions</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Please arrive 10 minutes before your appointment time to complete any necessary preliminary checks.</p>
+</div>
+</div>
+<!-- Smart Status Tracker -->
+<div class="mb-xl relative">
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-md text-label-md text-on-background flex items-center gap-xs">
+<span class="material-symbols-outlined text-surface-tint text-[18px]">pace</span>
+                                Live Queue Status
+                            </span>
+<span class="font-label-md text-label-md text-primary">3 patients ahead</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2 bg-secondary-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 75%;"></div>
+</div>
+<p class="mt-sm font-body-sm text-body-sm text-on-surface-variant text-center italic">Your turn is coming soon</p>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-md justify-end mt-auto pt-md border-t border-[#F4F5F7]">
+<button class="px-lg py-3 bg-[#F4F5F7] text-primary font-label-md text-label-md rounded-lg hover:bg-secondary-fixed transition-colors flex items-center justify-center gap-sm h-[48px]">
+<span class="material-symbols-outlined text-[20px]">calendar_clock</span>
+                        Reschedule Appointment
+                    </button>
+<button class="px-lg py-3 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary transition-colors flex items-center justify-center gap-sm shadow-[0_4px_12px_rgba(0,82,204,0.15)] h-[48px]">
+<span class="material-symbols-outlined text-[20px]">directions_walk</span>
+                        Check-In Now
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-t-2xl border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_16px_rgba(0,82,204,0.08)]">
+<a class="flex flex-col items-center justify-center text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-xl px-4 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] text-[11px] font-medium mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-['Inter'] text-[11px] font-medium mt-1">Appointments</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-['Inter'] text-[11px] font-medium mt-1">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-blue-600 dark:hover:text-blue-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[11px] font-medium mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

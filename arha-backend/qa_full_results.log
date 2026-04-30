@@ -1,0 +1,180 @@
+\n=== Seed roles and test data ===
+
+> arha-backend@1.0.0 seed:roles
+> ts-node src/scripts/seedRoles.ts
+
+Role seeding complete
+┌─────────┬────────────────┬────────────────────────────────────────┬──────────────┬──────────────┐
+│ (index) │ role           │ userId                                 │ phone        │ password     │
+├─────────┼────────────────┼────────────────────────────────────────┼──────────────┼──────────────┤
+│ 0       │ 'ADMIN'        │ 'a479a570-af20-4db7-8d12-410244db22f7' │ '9000000001' │ 'Admin@123'  │
+│ 1       │ 'DOCTOR'       │ 'f26397b0-45b7-40f8-b95a-f4c70a676528' │ '9000000002' │ 'Doctor@123' │
+│ 2       │ 'NURSE'        │ 'e1053a44-ba76-487e-a8f5-7eb72f7f4cec' │ '9000000003' │ 'Nurse@123'  │
+│ 3       │ 'RECEPTIONIST' │ '045c682c-1e08-42d9-aaeb-57fb6c5408ce' │ '9000000004' │ 'Recep@123'  │
+└─────────┴────────────────┴────────────────────────────────────────┴──────────────┴──────────────┘
+{
+  "users": [
+    {
+      "role": "ADMIN",
+      "userId": "a479a570-af20-4db7-8d12-410244db22f7",
+      "phone": "9000000001",
+      "password": "Admin@123",
+      "name": "Admin QA"
+    },
+    {
+      "role": "DOCTOR",
+      "userId": "f26397b0-45b7-40f8-b95a-f4c70a676528",
+      "phone": "9000000002",
+      "password": "Doctor@123",
+      "name": "Doctor QA"
+    },
+    {
+      "role": "NURSE",
+      "userId": "e1053a44-ba76-487e-a8f5-7eb72f7f4cec",
+      "phone": "9000000003",
+      "password": "Nurse@123",
+      "name": "Nurse QA"
+    },
+    {
+      "role": "RECEPTIONIST",
+      "userId": "045c682c-1e08-42d9-aaeb-57fb6c5408ce",
+      "phone": "9000000004",
+      "password": "Recep@123",
+      "name": "Reception QA"
+    }
+  ]
+}
+
+> arha-backend@1.0.0 seed:test-data
+> ts-node src/scripts/seedTestData.ts
+
+Test data seeding complete
+{
+  "hospitalId": "00000000-0000-4000-8000-000000000001",
+  "doctorUserId": "f26397b0-45b7-40f8-b95a-f4c70a676528",
+  "doctorProfileId": "6dce7da9-eec7-46fc-aebf-1e5d5c91f7cc",
+  "samplePatientId": "035830df-e951-4eb6-98b6-e7b453c5a708",
+  "samplePatientCode": "ARHA-QA-001",
+  "patientUserId": "f058dc83-fd7d-4a84-9caa-90da24762d6f",
+  "patientLogin": {
+    "phone": "9000000005",
+    "password": "Patient@123"
+  }
+}
+\n=== PATIENT auth flow (OTP + signup + login) ===
+===== health =====
+METHOD:GET
+URL:http://localhost:3000/health
+CODE:200
+BODY:{"status":"ok","uptime":77,"database":"connected"}
+===== check-phone =====
+METHOD:POST
+URL:http://localhost:3000/auth/check-phone
+CODE:200
+BODY:{"success":true,"data":{"exists":false}}
+===== send-otp =====
+METHOD:POST
+URL:http://localhost:3000/auth/send-otp
+CODE:200
+BODY:{"success":true,"message":"OTP sent successfully"}
+===== verify-otp =====
+METHOD:POST
+URL:http://localhost:3000/auth/verify-otp
+CODE:200
+BODY:{"success":true,"message":"OTP verified successfully"}
+===== signup =====
+METHOD:POST
+URL:http://localhost:3000/auth/signup
+CODE:200
+BODY:{"success":true,"message":"Signup successful"}
+{"success":true,"user":{"id":"f8e3eee3-016e-4b25-bc16-6630d3ed3906","name":"Lifecycle Patient","phone":"7777265137","role":"PATIENT"}}
+HTTP_STATUS:200
+\n=== Create patient and requested appointment ===
+===== patient-create =====
+METHOD:POST
+URL:http://localhost:3000/patients
+CODE:200
+BODY:{"success":true,"data":{"patientId":"df26777c-11e0-4a71-ad9e-a167c463a38e","patientCode":"ARHA-1777265142475","name":"Flow Patient","relation":"SELF"}}
+===== appointment-create =====
+METHOD:POST
+URL:http://localhost:3000/appointments
+CODE:201
+BODY:{"success":true,"data":{"appointmentId":"23e623db-d01d-4bcc-a696-b1d431ce0523","status":"REQUESTED","patientId":"df26777c-11e0-4a71-ad9e-a167c463a38e","hospitalId":"00000000-0000-4000-8000-000000000001","preferredTime":"MORNING","date":"2030-01-01T09:00:00.000Z"}}
+\n=== Login staff roles ===
+{"success":true,"user":{"id":"045c682c-1e08-42d9-aaeb-57fb6c5408ce","name":"Reception QA","phone":"9000000004","role":"RECEPTIONIST"}}
+HTTP_STATUS:200{"success":true,"user":{"id":"e1053a44-ba76-487e-a8f5-7eb72f7f4cec","name":"Nurse QA","phone":"9000000003","role":"NURSE"}}
+HTTP_STATUS:200{"success":true,"user":{"id":"f26397b0-45b7-40f8-b95a-f4c70a676528","name":"Doctor QA","phone":"9000000002","role":"DOCTOR"}}
+HTTP_STATUS:200{"success":true,"user":{"id":"a479a570-af20-4db7-8d12-410244db22f7","name":"Admin QA","phone":"9000000001","role":"ADMIN"}}
+HTTP_STATUS:200\n=== Full lifecycle execution ===
+===== confirm-by-receptionist =====
+METHOD:POST
+URL:http://localhost:3000/appointments/23e623db-d01d-4bcc-a696-b1d431ce0523/confirm
+CODE:200
+BODY:{"success":true,"data":{"id":"23e623db-d01d-4bcc-a696-b1d431ce0523","patientId":"df26777c-11e0-4a71-ad9e-a167c463a38e","hospitalId":"00000000-0000-4000-8000-000000000001","doctorId":"6dce7da9-eec7-46fc-aebf-1e5d5c91f7cc","date":"2030-01-01T09:00:00.000Z","startTime":"2030-01-01T09:00:00.000Z","preferredTime":"MORNING","description":null,"status":"CONFIRMED","bookingSource":"WEBSITE","bookedByUserId":"f8e3eee3-016e-4b25-bc16-6630d3ed3906","bookedByName":"Lifecycle Patient","bookedByPhone":"7777265137","arrivalTime":null,"isPresent":false,"isLate":false,"isReturnPatient":false,"priorityOverride":null,"isNoShow":false,"isReportReady":false,"cancelledByUserId":null,"cancelReason":null,"cancelledAt":null,"rejectReason":null,"createdAt":"2026-04-27T04:45:43.715Z","updatedAt":"2026-04-27T04:45:46.968Z"}}
+===== arrive-by-nurse =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/23e623db-d01d-4bcc-a696-b1d431ce0523/arrive
+CODE:200
+BODY:{"success":true,"data":{"id":"23e623db-d01d-4bcc-a696-b1d431ce0523","patientId":"df26777c-11e0-4a71-ad9e-a167c463a38e","hospitalId":"00000000-0000-4000-8000-000000000001","doctorId":"6dce7da9-eec7-46fc-aebf-1e5d5c91f7cc","date":"2030-01-01T09:00:00.000Z","startTime":"2030-01-01T09:00:00.000Z","preferredTime":"MORNING","description":null,"status":"ARRIVED","bookingSource":"WEBSITE","bookedByUserId":"f8e3eee3-016e-4b25-bc16-6630d3ed3906","bookedByName":"Lifecycle Patient","bookedByPhone":"7777265137","arrivalTime":"2026-04-27T04:45:47.940Z","isPresent":true,"isLate":false,"isReturnPatient":false,"priorityOverride":null,"isNoShow":false,"isReportReady":false,"cancelledByUserId":null,"cancelReason":null,"cancelledAt":null,"rejectReason":null,"createdAt":"2026-04-27T04:45:43.715Z","updatedAt":"2026-04-27T04:45:47.942Z"}}
+===== start-by-nurse =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/23e623db-d01d-4bcc-a696-b1d431ce0523/start
+CODE:200
+BODY:{"success":true,"data":{"id":"23e623db-d01d-4bcc-a696-b1d431ce0523","patientId":"df26777c-11e0-4a71-ad9e-a167c463a38e","hospitalId":"00000000-0000-4000-8000-000000000001","doctorId":"6dce7da9-eec7-46fc-aebf-1e5d5c91f7cc","date":"2030-01-01T09:00:00.000Z","startTime":"2030-01-01T09:00:00.000Z","preferredTime":"MORNING","description":null,"status":"IN_PROGRESS","bookingSource":"WEBSITE","bookedByUserId":"f8e3eee3-016e-4b25-bc16-6630d3ed3906","bookedByName":"Lifecycle Patient","bookedByPhone":"7777265137","arrivalTime":"2026-04-27T04:45:47.940Z","isPresent":true,"isLate":false,"isReturnPatient":false,"priorityOverride":null,"isNoShow":false,"isReportReady":false,"cancelledByUserId":null,"cancelReason":null,"cancelledAt":null,"rejectReason":null,"createdAt":"2026-04-27T04:45:43.715Z","updatedAt":"2026-04-27T04:45:48.867Z"}}
+===== hold-by-doctor =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/23e623db-d01d-4bcc-a696-b1d431ce0523/hold
+CODE:200
+BODY:{"success":true,"data":{"id":"23e623db-d01d-4bcc-a696-b1d431ce0523","patientId":"df26777c-11e0-4a71-ad9e-a167c463a38e","hospitalId":"00000000-0000-4000-8000-000000000001","doctorId":"6dce7da9-eec7-46fc-aebf-1e5d5c91f7cc","date":"2030-01-01T09:00:00.000Z","startTime":"2030-01-01T09:00:00.000Z","preferredTime":"MORNING","description":null,"status":"ON_HOLD","bookingSource":"WEBSITE","bookedByUserId":"f8e3eee3-016e-4b25-bc16-6630d3ed3906","bookedByName":"Lifecycle Patient","bookedByPhone":"7777265137","arrivalTime":"2026-04-27T04:45:47.940Z","isPresent":false,"isLate":false,"isReturnPatient":false,"priorityOverride":null,"isNoShow":false,"isReportReady":false,"cancelledByUserId":null,"cancelReason":null,"cancelledAt":null,"rejectReason":null,"createdAt":"2026-04-27T04:45:43.715Z","updatedAt":"2026-04-27T04:45:49.787Z"}}
+===== arrive-return-by-nurse =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/23e623db-d01d-4bcc-a696-b1d431ce0523/arrive
+CODE:200
+BODY:{"success":true,"data":{"id":"23e623db-d01d-4bcc-a696-b1d431ce0523","patientId":"df26777c-11e0-4a71-ad9e-a167c463a38e","hospitalId":"00000000-0000-4000-8000-000000000001","doctorId":"6dce7da9-eec7-46fc-aebf-1e5d5c91f7cc","date":"2030-01-01T09:00:00.000Z","startTime":"2030-01-01T09:00:00.000Z","preferredTime":"MORNING","description":null,"status":"ARRIVED","bookingSource":"WEBSITE","bookedByUserId":"f8e3eee3-016e-4b25-bc16-6630d3ed3906","bookedByName":"Lifecycle Patient","bookedByPhone":"7777265137","arrivalTime":"2026-04-27T04:45:50.743Z","isPresent":true,"isLate":false,"isReturnPatient":true,"priorityOverride":null,"isNoShow":false,"isReportReady":false,"cancelledByUserId":null,"cancelReason":null,"cancelledAt":null,"rejectReason":null,"createdAt":"2026-04-27T04:45:43.715Z","updatedAt":"2026-04-27T04:45:50.744Z"}}
+===== resume-by-doctor =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/23e623db-d01d-4bcc-a696-b1d431ce0523/resume
+CODE:200
+BODY:{"success":true,"data":{"id":"23e623db-d01d-4bcc-a696-b1d431ce0523","patientId":"df26777c-11e0-4a71-ad9e-a167c463a38e","hospitalId":"00000000-0000-4000-8000-000000000001","doctorId":"6dce7da9-eec7-46fc-aebf-1e5d5c91f7cc","date":"2030-01-01T09:00:00.000Z","startTime":"2030-01-01T09:00:00.000Z","preferredTime":"MORNING","description":null,"status":"IN_PROGRESS","bookingSource":"WEBSITE","bookedByUserId":"f8e3eee3-016e-4b25-bc16-6630d3ed3906","bookedByName":"Lifecycle Patient","bookedByPhone":"7777265137","arrivalTime":"2026-04-27T04:45:50.743Z","isPresent":true,"isLate":false,"isReturnPatient":true,"priorityOverride":null,"isNoShow":false,"isReportReady":false,"cancelledByUserId":null,"cancelReason":null,"cancelledAt":null,"rejectReason":null,"createdAt":"2026-04-27T04:45:43.715Z","updatedAt":"2026-04-27T04:45:51.665Z"}}
+===== report-ready-by-doctor =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/23e623db-d01d-4bcc-a696-b1d431ce0523/report-ready
+CODE:200
+BODY:{"success":true,"data":{"id":"23e623db-d01d-4bcc-a696-b1d431ce0523","patientId":"df26777c-11e0-4a71-ad9e-a167c463a38e","hospitalId":"00000000-0000-4000-8000-000000000001","doctorId":"6dce7da9-eec7-46fc-aebf-1e5d5c91f7cc","date":"2030-01-01T09:00:00.000Z","startTime":"2030-01-01T09:00:00.000Z","preferredTime":"MORNING","description":null,"status":"IN_PROGRESS","bookingSource":"WEBSITE","bookedByUserId":"f8e3eee3-016e-4b25-bc16-6630d3ed3906","bookedByName":"Lifecycle Patient","bookedByPhone":"7777265137","arrivalTime":"2026-04-27T04:45:50.743Z","isPresent":true,"isLate":false,"isReturnPatient":true,"priorityOverride":null,"isNoShow":false,"isReportReady":true,"cancelledByUserId":null,"cancelReason":null,"cancelledAt":null,"rejectReason":null,"createdAt":"2026-04-27T04:45:43.715Z","updatedAt":"2026-04-27T04:45:52.673Z"}}
+===== complete-by-doctor =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/23e623db-d01d-4bcc-a696-b1d431ce0523/complete
+CODE:200
+BODY:{"success":true,"data":{"id":"23e623db-d01d-4bcc-a696-b1d431ce0523","patientId":"df26777c-11e0-4a71-ad9e-a167c463a38e","hospitalId":"00000000-0000-4000-8000-000000000001","doctorId":"6dce7da9-eec7-46fc-aebf-1e5d5c91f7cc","date":"2030-01-01T09:00:00.000Z","startTime":"2030-01-01T09:00:00.000Z","preferredTime":"MORNING","description":null,"status":"COMPLETED","bookingSource":"WEBSITE","bookedByUserId":"f8e3eee3-016e-4b25-bc16-6630d3ed3906","bookedByName":"Lifecycle Patient","bookedByPhone":"7777265137","arrivalTime":"2026-04-27T04:45:50.743Z","isPresent":true,"isLate":false,"isReturnPatient":true,"priorityOverride":null,"isNoShow":false,"isReportReady":true,"cancelledByUserId":null,"cancelReason":null,"cancelledAt":null,"rejectReason":null,"createdAt":"2026-04-27T04:45:43.715Z","updatedAt":"2026-04-27T04:45:53.134Z"}}
+\n=== Functional verification ===
+===== appointment-status-final =====
+METHOD:GET
+URL:http://localhost:3000/appointments/23e623db-d01d-4bcc-a696-b1d431ce0523/status
+CODE:200
+BODY:{"success":true,"data":{"status":"COMPLETED","queuePosition":1,"estimatedWaitTime":0,"isDelayed":false}}
+===== queue-view =====
+METHOD:GET
+URL:http://localhost:3000/appointments/queue?doctorId=6dce7da9-eec7-46fc-aebf-1e5d5c91f7cc&date=2030-01-01
+CODE:200
+BODY:{"success":true,"data":[]}
+===== report-daily-by-admin =====
+METHOD:GET
+URL:http://localhost:3000/reports/daily
+CODE:200
+BODY:{"success":true,"data":{"totalAppointments":0,"completed":0,"cancelled":0,"noShow":0,"avgWaitTime":0}}
+\n=== Negative tests ===
+===== missing-token-patients-my =====
+METHOD:GET
+URL:http://localhost:3000/patients/my
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== wrong-role-confirm-by-patient =====
+METHOD:POST
+URL:http://localhost:3000/appointments/23e623db-d01d-4bcc-a696-b1d431ce0523/confirm
+CODE:403
+BODY:{"success":false,"message":"Forbidden"}
+===== invalid-payload-create-appointment =====
+METHOD:POST
+URL:http://localhost:3000/appointments
+CODE:400
+BODY:{"success":false,"message":"Validation failed","errors":{"formErrors":[],"fieldErrors":{"body":["Patient ID is required","Invalid option: expected one of \"MORNING\"|\"AFTERNOON\"|\"EVENING\"","Invalid input: expected string, received undefined"]}}}

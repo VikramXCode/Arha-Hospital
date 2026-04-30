@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "background": "#f9f9ff",
+                "on-secondary": "#ffffff",
+                "secondary-fixed-dim": "#c6c6c7",
+                "error": "#ba1a1a",
+                "on-primary-container": "#c4d2ff",
+                "tertiary": "#414446",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#e7eeff",
+                "error-container": "#ffdad6",
+                "tertiary-fixed-dim": "#c5c6c8",
+                "surface-container-low": "#f0f3ff",
+                "secondary-container": "#dfe0e0",
+                "on-tertiary-fixed-variant": "#444749",
+                "on-surface": "#101c2d",
+                "surface-container-high": "#dee9ff",
+                "outline": "#737685",
+                "surface-container-highest": "#d7e3fb",
+                "on-tertiary-fixed": "#191c1e",
+                "on-primary-fixed": "#001848",
+                "surface-variant": "#d7e3fb",
+                "on-error-container": "#93000a",
+                "on-tertiary-container": "#d2d3d5",
+                "secondary-fixed": "#e2e2e2",
+                "secondary": "#5d5f5f",
+                "surface-tint": "#0c56d0",
+                "primary-fixed": "#dae2ff",
+                "primary-container": "#0052cc",
+                "on-tertiary": "#ffffff",
+                "tertiary-container": "#595b5d",
+                "inverse-on-surface": "#ebf1ff",
+                "on-secondary-fixed": "#1a1c1c",
+                "tertiary-fixed": "#e1e2e4",
+                "primary": "#003d9b",
+                "on-primary": "#ffffff",
+                "surface-dim": "#cedbf2",
+                "outline-variant": "#c3c6d6",
+                "surface": "#f9f9ff",
+                "on-secondary-fixed-variant": "#454747",
+                "on-primary-fixed-variant": "#0040a2",
+                "surface-bright": "#f9f9ff",
+                "on-error": "#ffffff",
+                "inverse-surface": "#253143",
+                "on-background": "#101c2d",
+                "inverse-primary": "#b2c5ff",
+                "on-surface-variant": "#434654",
+                "primary-fixed-dim": "#b2c5ff",
+                "on-secondary-container": "#616363"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "xl": "40px",
+                "sm": "8px",
+                "gutter": "16px",
+                "xs": "4px",
+                "md": "16px",
+                "lg": "24px",
+                "container-margin": "16px",
+                "unit": "4px"
+            },
+            "fontFamily": {
+                "body-sm": ["Inter"],
+                "body-md": ["Inter"],
+                "h3": ["Inter"],
+                "label-sm": ["Inter"],
+                "label-md": ["Inter"],
+                "h1": ["Inter"],
+                "body-lg": ["Inter"],
+                "h2": ["Inter"]
+            },
+            "fontSize": {
+                "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 border-r fixed left-0 top-0 bg-white dark:bg-slate-900 border-[#F4F5F7] dark:border-slate-800 shadow-[4px_0_12px_rgba(0,82,204,0.04)] flex flex-col py-6 z-50">
+<div class="px-6 mb-8">
+<span class="text-xl font-bold text-[#0052CC] tracking-tight">MedInsight</span>
+</div>
+<div class="px-4 mb-8">
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low">
+<img alt="Doctor Profile" class="w-10 h-10 rounded-full object-cover" data-alt="professional portrait of a male doctor in his 40s wearing a white lab coat and stethoscope with a friendly confident expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqEw8o1AgC9AEEosX12j4HHymzjcE1u8DaF4gHlLRqgcbh9S17XDbRoJBtZ63loV663b4X2hC5f-MsqDw_c0S5z93Ts3Dhm2VeN10TquLKjbB8JC-9NmhuPpfpAnVmeZIk33WXqgzy3Bo2PB-vJuWvbua1u7KrW34hZ_g-8ysT-Mwh3lmelMdwOcBqyb_wDur99MatiEyjkUppqRaSJVDTjFhftlDMJC0YY7TkUopWGee1J_t9lNq8sMnm-goqgxDpJr8bTKFN8LU"/>
+<div>
+<p class="font-label-md text-on-surface">Dr. Richardson</p>
+<p class="text-[11px] text-outline">Cardiologist</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-[#0052CC] dark:text-blue-400 border-r-4 border-[#0052CC] font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md">Patient Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-label-md">Feedback</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-md">Performance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md">Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary-container text-white py-3 rounded-xl font-label-md shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Consultation
+            </button>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-[#F4F5F7] dark:border-slate-800 flex justify-between items-center px-8">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-[#0052CC]/20 rounded-lg">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-body-sm focus:ring-0" placeholder="Search patients or reports..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-600 hover:text-[#0052CC] transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-slate-600 hover:text-[#0052CC] transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-[#F4F5F7] mx-2"></div>
+<img alt="Dr. Richardson" class="w-8 h-8 rounded-full object-cover ring-2 ring-[#0052CC]/10" data-alt="close up headshot of a professional doctor with a kind smile for profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCra_-5RUXaPbhyiKp-oYFbq-WXqkZpKv_jpmZDMmX1kCaM5GJiLlA6OKhqPihGvAdL1BVIHPfktvc6_twxlwfnoUMWjpvJyFh1ZvyctBGqvj_vf9Iy3wZbnSbu8IoRzZ3FGBnIjOHCH-UJjrFCFq1SfHJl5TeM5oUn3nIS75r7mlkznH5ysOS8pO5J-eQhDB3-x1_Agj-nnhto3lj9H5w2ZDDFVB6fDnT_Q1jW5UZcjvmXR7Vdzv7JUGQwemgj-vUnUKzggD7fW-c"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Summary Header -->
+<div class="mb-lg">
+<h1 class="font-h1 text-on-surface mb-2">Practice Overview</h1>
+<p class="font-body-md text-outline">Real-time insights for your clinical performance today.</p>
+</div>
+<!-- Bento Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+<!-- Today -->
+<div class="bg-white p-lg rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.04)] border border-[#F4F5F7] flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 bg-blue-50 text-primary rounded-lg">
+<span class="material-symbols-outlined">person_pin</span>
+</span>
+<span class="text-xs font-label-md text-green-600 bg-green-50 px-2 py-1 rounded-full">+12%</span>
+</div>
+<p class="font-label-md text-outline mb-1">Patients Today</p>
+<h2 class="font-h1 text-[#0052CC]">18</h2>
+</div>
+<div class="mt-4 pt-4 border-t border-[#F4F5F7]">
+<p class="text-[12px] text-outline">Scheduled: <span class="text-on-surface font-semibold">22</span></p>
+</div>
+</div>
+<!-- Week -->
+<div class="bg-white p-lg rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.04)] border border-[#F4F5F7] flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 bg-blue-50 text-primary rounded-lg">
+<span class="material-symbols-outlined">calendar_view_week</span>
+</span>
+<span class="text-xs font-label-md text-blue-600 bg-blue-50 px-2 py-1 rounded-full">On Track</span>
+</div>
+<p class="font-label-md text-outline mb-1">This Week</p>
+<h2 class="font-h1 text-[#0052CC]">96</h2>
+</div>
+<div class="mt-4 pt-4 border-t border-[#F4F5F7]">
+<div class="flex items-center gap-1">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 border-2 border-white"></div>
+<div class="w-6 h-6 rounded-full bg-slate-300 border-2 border-white"></div>
+<div class="w-6 h-6 rounded-full bg-slate-400 border-2 border-white"></div>
+</div>
+<p class="text-[11px] text-outline ml-2">+84 more</p>
+</div>
+</div>
+</div>
+<!-- Month -->
+<div class="bg-white p-lg rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.04)] border border-[#F4F5F7] flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="p-2 bg-blue-50 text-primary rounded-lg">
+<span class="material-symbols-outlined">analytics</span>
+</span>
+<span class="text-xs font-label-md text-red-500 bg-red-50 px-2 py-1 rounded-full">-4%</span>
+</div>
+<p class="font-label-md text-outline mb-1">This Month</p>
+<h2 class="font-h1 text-[#0052CC]">320</h2>
+</div>
+<div class="mt-4 pt-4 border-t border-[#F4F5F7]">
+<p class="text-[12px] text-outline">Target: <span class="text-on-surface font-semibold">350</span></p>
+</div>
+</div>
+</div>
+<!-- Prominent Alert -->
+<div class="mb-xl bg-error-container/40 border border-error/10 p-md rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<p class="font-body-md text-on-error-container font-semibold">3 patients reported not well</p>
+</div>
+<button class="text-error font-label-md hover:underline">View Critical List</button>
+</div>
+<!-- Two-Column Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Feedback Distribution (Left Column) -->
+<div class="lg:col-span-5 bg-white p-lg rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.04)] border border-[#F4F5F7]">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-h3 text-on-surface">Patient Outcome Summary</h3>
+<span class="material-symbols-outlined text-outline cursor-pointer">more_horiz</span>
+</div>
+<div class="space-y-8 py-4">
+<!-- Better -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-md text-on-surface">Better</span>
+<span class="font-body-sm text-green-600 font-bold">70%</span>
+</div>
+<div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-green-500 rounded-full w-[70%]"></div>
+</div>
+</div>
+<!-- Same -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-md text-on-surface">Same</span>
+<span class="font-body-sm text-yellow-600 font-bold">20%</span>
+</div>
+<div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-yellow-400 rounded-full w-[20%]"></div>
+</div>
+</div>
+<!-- Worse -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-md text-on-surface">Worse</span>
+<span class="font-body-sm text-red-600 font-bold">10%</span>
+</div>
+<div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-red-500 rounded-full w-[10%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-xl p-md bg-surface-container rounded-xl">
+<div class="flex gap-4">
+<div class="flex-1 text-center">
+<p class="text-xs text-outline mb-1">Response Rate</p>
+<p class="font-h3 text-primary">88%</p>
+</div>
+<div class="w-px bg-outline-variant h-full"></div>
+<div class="flex-1 text-center">
+<p class="text-xs text-outline mb-1">Avg. Mood</p>
+<p class="font-h3 text-primary">Stable</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Feedback List (Right Column) -->
+<div class="lg:col-span-7 bg-white rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.04)] border border-[#F4F5F7] overflow-hidden">
+<div class="p-lg border-b border-[#F4F5F7] flex justify-between items-center">
+<h3 class="font-h3 text-on-surface">Recent Patient Feedback</h3>
+<button class="text-primary font-label-md hover:bg-blue-50 px-3 py-1 rounded-lg transition-colors">See All</button>
+</div>
+<div class="divide-y divide-[#F4F5F7]">
+<!-- Entry 1 -->
+<div class="p-md hover:bg-slate-50 transition-colors flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-blue-100 text-primary flex items-center justify-center font-bold">A</div>
+<div>
+<p class="font-label-md text-on-surface">Arun Kumar</p>
+<p class="text-xs text-outline">Post-Op Recovery • 2h ago</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-700 uppercase tracking-wider">Better</span>
+<button class="p-1 hover:bg-slate-200 rounded text-outline"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="p-md hover:bg-slate-50 transition-colors flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">P</div>
+<div>
+<p class="font-label-md text-on-surface">Priya Sharma</p>
+<p class="text-xs text-outline">Chronic Hypertension • 4h ago</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-yellow-100 text-yellow-700 uppercase tracking-wider">Same</span>
+<button class="p-1 hover:bg-slate-200 rounded text-outline"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="p-md hover:bg-slate-50 transition-colors flex items-center justify-between bg-error-container/10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold">K</div>
+<div>
+<p class="font-label-md text-on-surface">Karthik Raja</p>
+<p class="text-xs text-outline">Heart Failure Clinic • 6h ago</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-700 uppercase tracking-wider">Worse</span>
+<button class="p-1 hover:bg-slate-200 rounded text-outline"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<!-- Entry 4 -->
+<div class="p-md hover:bg-slate-50 transition-colors flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">M</div>
+<div>
+<p class="font-label-md text-on-surface">Meena Iyer</p>
+<p class="text-xs text-outline">Follow-up • 8h ago</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-700 uppercase tracking-wider">Better</span>
+<button class="p-1 hover:bg-slate-200 rounded text-outline"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<!-- Entry 5 -->
+<div class="p-md hover:bg-slate-50 transition-colors flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold">S</div>
+<div>
+<p class="font-label-md text-on-surface">Suresh V.</p>
+<p class="text-xs text-outline">Post-Stent Care • 10h ago</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-700 uppercase tracking-wider">Better</span>
+<button class="p-1 hover:bg-slate-200 rounded text-outline"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Stats -->
+<footer class="mt-xl py-lg border-t border-[#F4F5F7] flex flex-col md:flex-row justify-between items-center text-outline">
+<p class="text-xs">System Status: <span class="text-green-600 font-semibold uppercase">Operational</span></p>
+<p class="text-xs">Last updated: Oct 24, 2023, 02:45 PM</p>
+</footer>
+</div>
+</main>
+</body></html>

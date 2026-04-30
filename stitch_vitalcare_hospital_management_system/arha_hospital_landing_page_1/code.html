@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arha Hospital</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#e1e2e4",
+                        "on-surface-variant": "#434654",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "secondary-fixed": "#e2e2e2",
+                        "inverse-surface": "#253143",
+                        "surface": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#dfe0e0",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-secondary": "#ffffff",
+                        "primary": "#003d9b",
+                        "outline-variant": "#c3c6d6",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#414446",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "tertiary-container": "#595b5d",
+                        "on-primary-container": "#c4d2ff",
+                        "on-secondary-container": "#616363",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "surface-container": "#e7eeff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-tertiary-container": "#d2d3d5",
+                        "on-primary-fixed": "#001848",
+                        "surface-container-high": "#dee9ff",
+                        "primary-container": "#0052cc",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "surface-dim": "#cedbf2",
+                        "on-tertiary-fixed": "#191c1e",
+                        "secondary": "#5d5f5f",
+                        "surface-container-highest": "#d7e3fb",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#101c2d",
+                        "outline": "#737685",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-tint": "#0c56d0",
+                        "surface-variant": "#d7e3fb",
+                        "primary-fixed": "#dae2ff",
+                        "on-background": "#101c2d",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "background": "#f9f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "container-margin": "16px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-white/95 backdrop-blur-sm sticky top-0 w-full z-50 border-b border-surface-container-high shadow-sm shadow-primary/5">
+<div class="max-w-7xl mx-auto px-4 md:px-8 flex justify-between items-center h-16">
+<div class="flex items-center gap-2">
+<span class="text-xl font-bold tracking-tight text-primary-container">Arha Hospital</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-primary-container font-semibold border-b-2 border-primary-container pb-1 hover:text-primary transition-colors text-label-md font-label-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#services">Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#doctors">Doctors</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#facilities">Facilities</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#contact">Contact</a>
+</div>
+<div class="hidden md:flex items-center gap-4">
+<button class="text-primary-container font-label-md text-label-md hover:bg-surface-container-low px-4 py-2 rounded-lg transition-colors">Login</button>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-primary transition-colors shadow-sm">Book Appointment</button>
+</div>
+<!-- Mobile Menu Toggle (Decorative) -->
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative bg-surface-container-lowest overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Modern Hospital Interior" class="w-full h-full object-cover opacity-20" data-alt="modern hospital reception area with clean white walls, natural sunlight pouring through large windows, and subtle blue accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDR8VO1IpObHsNVWQyhY9nXVQELorCE8b6bD9yTrcGHl1IDCEPlkbStCGPyuJ_1lASrwj0PZM2mYuv77WCdrl-i4YyS8uix6QZ8x_vj2Xe_6yCcbzv-VXksJ7JIWlPZOgDplFUsHTovP5arJ7imrElMfoIxsYSRu4Nkl_sT8ZLLITqTjoxq08WQfB9VcX5LnOsC7T3Wums2FLUNt5cZ-D9a2xQ1a8h0-V-rQAUphXTxnLfYb8gh3NI7rYn_uek85_HGRSrA_zP-fI"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-bright via-surface-bright/80 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-24 md:py-32 flex flex-col md:flex-row items-center">
+<div class="md:w-1/2 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-primary-container text-sm">health_and_safety</span>
+<span class="text-label-sm font-label-sm text-primary-container">Excellence in Healthcare</span>
+</div>
+<h1 class="text-h1 font-h1 text-on-surface">Arha Hospital - Caring for Life</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg">
+                    Providing world-class medical care with compassion and clinical precision. Your health and well-being are our highest priorities.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg hover:bg-primary transition-colors shadow-sm flex items-center justify-center gap-2">
+                        Book Appointment
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+<button class="bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md px-6 py-3 rounded-lg hover:bg-surface-container-high transition-colors flex items-center justify-center">
+                        Login / Sign Up
+                    </button>
+</div>
+</div>
+<div class="md:w-1/2 mt-12 md:mt-0 relative">
+<!-- Bento style hero image composition -->
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-4">
+<img alt="Doctor Consultation" class="rounded-xl shadow-sm object-cover h-48 w-full" data-alt="close up of a doctor in a white coat consulting with a patient in a bright, modern clinic room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3esBk85j9hTM30i3GrFXMng8YymzY05HhZbsRvZuqlGRvPjoM6YP46RljBj8zYwOi84ZWMNUwnsGymZBSuC-zjIMYvUyy1WV3pz5jH7yQViuvw0eZcoJpfu8xQ_3yl8t1VxBMAVr3YhL1mz4zIGUpPFk_SVbcQaUIPqiisTZutay3WN8eOPe2t8z7zIg6tZ8e8KLrn8j2qI6hoFbhPepFjmakJgio6ujsekP_OR4vrwEr3GhH25OoP4lrGSrofIHaugdC7inzzyA"/>
+<div class="bg-white p-4 rounded-xl shadow-sm border border-surface-container-high flex items-start gap-3">
+<div class="bg-surface-container-low p-2 rounded-lg text-primary-container">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<h3 class="text-label-md font-label-md text-on-surface">24/7 Care</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Emergency support available</p>
+</div>
+</div>
+</div>
+<div class="pt-8">
+<img alt="Medical Equipment" class="rounded-xl shadow-sm object-cover h-64 w-full" data-alt="advanced medical technology equipment in a sterile, modern blue-toned hospital room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMrGCQ1Tb-MVbvv_kyzgOyBhl5PIO0e_2gH3RhsScDQozqXXOHw0HHdGkSZURqKzCwWiJ1rkusRkoZap-ZlLIG84ffzr0E0cCS5zS44th9gZoaP-yqhGJbFuZn8_UwyW7jDE3hrZaH0eXffOuYD3oD7LQ3F9DtaLbe2Gy2XsgpuA4mmjPONCWmyFgSiPSa5lwF-U0F9-N9a0_epvHBfqoHAgDuqskEQef1AlZ_aVcaeqUCYy41zKtP9V_jV8MkQjBKPAgSajyiqxc"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-24 bg-surface" id="about">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="flex flex-col md:flex-row gap-12 items-center">
+<div class="md:w-1/2 relative">
+<div class="absolute -inset-4 bg-surface-container rounded-xl transform rotate-3"></div>
+<img alt="Doctor and Patient" class="relative rounded-xl shadow-sm z-10 w-full object-cover" data-alt="compassionate female doctor with stethoscope smiling reassuringly at an elderly patient in a well-lit clinic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgB0e3Zz-Zk4DmWvc_E1L5mMYzP2wBAW_SkSWjmrjapb8iy73Weita81zAkMeamsuITInaGh31XOqda8nK60EXEdPODwEdiPuBRLzzyh2_dXaBcxRCT2Obvp06NaGjvdQdJ-slbTC2r8zRqNwdP8A0e7E02BUOdWxQermGUAOBgD7x_i9NOmYlxWmpLMcQaetE-ULBTlUXgkSZ5hB21-R-1KCFP-MFGO0W4wUGd2JHwod-we6zOGZdbqsBgdAPmwEASdcRTDZZES4"/>
+</div>
+<div class="md:w-1/2 space-y-6">
+<h2 class="text-h2 font-h2 text-on-surface">Our Mission &amp; Vision</h2>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                        At Arha Hospital, we are dedicated to redefining healthcare through clinical excellence, advanced technology, and unwavering empathy. Our mission is to provide accessible, high-quality medical services tailored to each patient's unique needs.
+                    </p>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                        We believe in a holistic approach to healing, where modern medicine meets compassionate care. Our team of specialist doctors and dedicated support staff work tirelessly to ensure a safe, supportive, and effective recovery journey for every individual who walks through our doors.
+                    </p>
+<ul class="space-y-3 pt-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-body-md font-body-md text-on-surface">Patient-centric care model</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-body-md font-body-md text-on-surface">State-of-the-art medical technology</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-body-md font-body-md text-on-surface">Experienced specialist practitioners</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-24 bg-surface-bright" id="services">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+<h2 class="text-h2 font-h2 text-on-surface">Core Medical Services</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Comprehensive healthcare solutions designed for precise diagnosis and effective treatment.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Service Card 1 -->
+<div class="bg-white p-6 rounded-xl shadow-sm border border-surface-container hover:shadow-md transition-shadow group">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary-container group-hover:text-on-primary" style="font-variation-settings: 'FILL' 1;">stethoscope</span>
+</div>
+<h3 class="text-h3 font-h3 text-on-surface mb-2">General Consultation</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Comprehensive health assessments and primary care for all age groups.</p>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-white p-6 rounded-xl shadow-sm border border-surface-container hover:shadow-md transition-shadow group">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary-container group-hover:text-on-primary" style="font-variation-settings: 'FILL' 1;">radiology</span>
+</div>
+<h3 class="text-h3 font-h3 text-on-surface mb-2">Advanced X-Ray</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Digital imaging services providing rapid and accurate diagnostic results.</p>
+</div>
+<!-- Service Card 3 -->
+<div class="bg-white p-6 rounded-xl shadow-sm border border-surface-container hover:shadow-md transition-shadow group">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary-container group-hover:text-on-primary" style="font-variation-settings: 'FILL' 1;">bloodtype</span>
+</div>
+<h3 class="text-h3 font-h3 text-on-surface mb-2">BP / Sugar Test</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Routine monitoring and diagnostic testing for chronic condition management.</p>
+</div>
+<!-- Service Card 4 -->
+<div class="bg-white p-6 rounded-xl shadow-sm border border-surface-container hover:shadow-md transition-shadow group">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary-container group-hover:text-on-primary" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</div>
+<h3 class="text-h3 font-h3 text-on-surface mb-2">Emergency Care</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">24/7 urgent medical response team ready for critical situations.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Doctors Section -->
+<section class="py-24 bg-surface" id="doctors">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+<h2 class="text-h2 font-h2 text-on-surface">Our Medical Specialists</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Meet our team of experienced and compassionate healthcare professionals.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Doctor 1 -->
+<div class="bg-white rounded-xl shadow-sm border border-surface-container overflow-hidden">
+<img alt="Dr. James Wilson" class="w-full h-64 object-cover object-top" data-alt="professional portrait of a male doctor in his 40s wearing a white coat and glasses, soft clinic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTdel4yapZP-PMrSZWMOHmapYksUf9UnXu7rzcP7MeCP77wH-m7n15TRr-PYoS_0vuxASETvf48NNNN-lZQnXcAitXRWi70uCm237QeL9XUKl10a591oC_1bCF1EUR3dwrp4HURUsyiUjEkbT0tty-rxjVfT6LrSv0iUA6mu1Cy7jAujaEwv0nVVETC3VRDBWGstKMnlTI7FIHkwVRRmWu_ITUcak1NgWysU-MHht7zqhZeCN-0pyiYUK3nvTgvdQkkff_7asVrdU"/>
+<div class="p-6">
+<h3 class="text-h3 font-h3 text-on-surface mb-1">Dr. James Wilson</h3>
+<p class="text-label-md font-label-md text-primary-container mb-4">Chief Cardiologist</p>
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm">school</span>
+<span class="text-body-sm font-body-sm">MD, FACC - 15+ Yrs Exp</span>
+</div>
+<button class="w-full py-2 bg-surface-container-low text-primary-container font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors">View Profile</button>
+</div>
+</div>
+<!-- Doctor 2 -->
+<div class="bg-white rounded-xl shadow-sm border border-surface-container overflow-hidden">
+<img alt="Dr. Sarah Chen" class="w-full h-64 object-cover object-top" data-alt="friendly female pediatrician with dark hair in scrubs and white coat, standing in a bright hospital corridor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIcAFiD_ladir1ABria-Z2aYxWbKE56PnE99N2JRTmWsXSg4kNrLx8A3TZ8g1Um8xu8ciSUo5ZoRlvsODAoWyGZdy8xt6Y-0VEovYf0yne7Rl_uLkgplqMl7NT0x4oCD-h4EgK2eeJqkSYI4ZhBNFQTRo3uQ7DGovmfAs1z3D1WHCkkL8_TLAWzjAzD4o7x8AGdjMzD8PCrKcO-KgSTchb_rCXpBc_4wG4Yt0zQ6LDMCFbpUba6EuyI2GSFu9NIefvsOT6PLXDYK8"/>
+<div class="p-6">
+<h3 class="text-h3 font-h3 text-on-surface mb-1">Dr. Sarah Chen</h3>
+<p class="text-label-md font-label-md text-primary-container mb-4">Senior Pediatrician</p>
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm">school</span>
+<span class="text-body-sm font-body-sm">MD, FAAP - 12+ Yrs Exp</span>
+</div>
+<button class="w-full py-2 bg-surface-container-low text-primary-container font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors">View Profile</button>
+</div>
+</div>
+<!-- Doctor 3 -->
+<div class="bg-white rounded-xl shadow-sm border border-surface-container overflow-hidden">
+<img alt="Dr. Robert Hayes" class="w-full h-64 object-cover object-top" data-alt="confident mature male surgeon with grey hair in blue scrubs, arms crossed in a modern hospital setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoBVSqn6RFEHxLqk9A9Tv0NrsaG373YCplwOBv7uHyRjQG6FneBOxS6uPPP9VoTNJTM1N6GzSMAW62yoGbCTDlijsyrdIpqW_uoQswcGrEGm8MRFUpeG64u00rEzY20EtNavFrS6cr9xMCXvXvAEEiWu4pnFB0Io48DPOb2O6ueVfheLe3r0Ez3qhsJQTbzxIsLtHP-yCXQFVhErb4o9C43W20V0Xv-LL05HRnh7X_gtpemH0ybrpES2cg8JcEktAYK-kPgMVneBw"/>
+<div class="p-6">
+<h3 class="text-h3 font-h3 text-on-surface mb-1">Dr. Robert Hayes</h3>
+<p class="text-label-md font-label-md text-primary-container mb-4">Orthopedic Surgeon</p>
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-sm">school</span>
+<span class="text-body-sm font-body-sm">MD, MS Ortho - 20+ Yrs Exp</span>
+</div>
+<button class="w-full py-2 bg-surface-container-low text-primary-container font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors">View Profile</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Facilities Section -->
+<section class="py-24 bg-surface-bright" id="facilities">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+<h2 class="text-h2 font-h2 text-on-surface">State-of-the-art Facilities</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Equipped with the latest medical technology for precise diagnosis and optimal care.</p>
+</div>
+<!-- Bento Grid Layout for Facilities -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 h-[600px]">
+<!-- Large Feature -->
+<div class="md:col-span-8 md:row-span-2 relative rounded-xl overflow-hidden group">
+<img alt="Clinical Laboratory" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="modern clinical laboratory with rows of advanced automated testing machines, clean white and blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxs39sE_URdOyJMUnUce25aRJGWHSczzcm3bu688MxdjGrJvr6NaFbLoPTJ6gafav7RQVJnidkD-l2gce76yeNzj7M4L-bIS6elGjylH-K9fTtP6fWg4ZX00QUtkiu0NjmU_0sApjSM5zQegbN5GYQIVXD57A_ad1CVBZebY4ij2-cB6-iWfJLnSnXosVVNBRxxXeZtoUNsSvSL5b9RlHPDAkboAgWqjZNfux1WKIyDJiwUgDQWx5ag3fDF0QtEX7YApjGS0yC2lY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h3 class="text-h3 font-h3 text-white mb-2">Diagnostic Laboratory</h3>
+<p class="text-body-sm font-body-sm text-surface-container-highest">Fully automated 24/7 pathology lab ensuring rapid, accurate results.</p>
+</div>
+</div>
+<!-- Top Right -->
+<div class="md:col-span-4 relative rounded-xl overflow-hidden group">
+<img alt="Radiology Dept" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="advanced MRI or CT scan machine in a pristine, softly lit radiology room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwAQjPVw8eDtpOwTdfwPOZI1Xw27gM2OtmhQUQNBYfBJ3SMOIEWXjheHN6BIhAYICfCqP1EjFWMDNYv5KJ8kaxT_DP3UmzdSrzA1Oa2kBXULelFROgj7SDYc-TH40qu3bGOZFysLBuiSzGIJT_Au6I5Ot0n4sxG3aw_fMizh2UV31BBD5DltlTZ_2gx3QuAd4Lik4m5NC0oRwWIb_SHicyWcTrmz8gLwofWakbT3PhBrO--Smo8m6Vr8f0re9-Ctq3fBc-H6zs3tU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h3 class="text-h3 font-h3 text-white mb-1">Radiology Suite</h3>
+<p class="text-body-sm font-body-sm text-surface-container-highest">Advanced digital imaging.</p>
+</div>
+</div>
+<!-- Bottom Right -->
+<div class="md:col-span-4 relative rounded-xl overflow-hidden group">
+<img alt="Pharmacy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-row="modern pharmacy interior with neatly organized medicine shelves and a clean white dispensing counter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD72GFBt30zaXjZgf0JF1b4fQ2LfGkUmA3O-j8ruaMyPST5JjnQyjE_VX_ln6_YeLi7K88HChMfHsyNKoc4e-oFVUsaBNajNzjyuhA4rx5gsXssIHsBI8E-ZxCpIqjsEndvmLQodKgsXX8yOreCEwhnuW8mjzSGtC1E9Ga_WlYiqiQSmBq3A2BdP8HbDX6z8rXWln4zgL-Kkfh8UDbzZAXgeDw6rg50gI3SY4T9NpliWNNTWWUPzzIYMDScbSysAMojO2pYfWe01kw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h3 class="text-h3 font-h3 text-white mb-1">24/7 Pharmacy</h3>
+<p class="text-body-sm font-body-sm text-surface-container-highest">Comprehensive medication access.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 bg-surface" id="contact">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="bg-white rounded-xl shadow-sm border border-surface-container overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<div class="p-8 md:p-12 space-y-8">
+<div>
+<h2 class="text-h2 font-h2 text-on-surface mb-2">Get in Touch</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">We're here to help. Contact us for appointments or emergency support.</p>
+</div>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 bg-surface-container-low rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">call</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface mb-1">Emergency / Reception</h4>
+<p class="text-body-md font-body-md text-primary-container font-semibold">+1 (555) 123-4567</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 bg-surface-container-low rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface mb-1">Email Support</h4>
+<p class="text-body-md font-body-md text-on-surface-variant">care@arhahospital.com</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 bg-surface-container-low rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface mb-1">Hospital Address</h4>
+<p class="text-body-md font-body-md text-on-surface-variant">123 Health Avenue, Medical District<br/>New York, NY 10001</p>
+</div>
+</div>
+</div>
+</div>
+<div class="h-64 md:h-auto bg-surface-container relative">
+<!-- Simulated Map Image -->
+<img alt="Map Location" class="w-full h-full object-cover" data-alt="aerial top down view of a stylized city map showing street grids and blocks" data-location="New York" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmgcd2XEIaKBJKn_-zgnHn-TfJp-5VLk3kewteYe8vgUvE3n0FcrOpIrT2wuIl7fCHTeB1BeXznGcHPqRAkL8xhnrCPKe8-5GZ3TVCUHjffc5sBtsFaII0jKM5YDA_Byel79MpiRfeIsKo5TrclrCgtmHGAmqyKlOWnXIYUIWwMrGUolimeEhnd_V_ZgG4PlzrIUZDyk2kXlA2xhYmXUB2xlfGjuKYLZo7i_UClGNYaCOrg84qEai2VPeI6ZKEXRQeVL5buJMZDtQ"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-white p-3 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-primary-container text-3xl" style="font-variation-settings: 'FILL' 1;">pin_drop</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest mt-auto border-t border-surface-container">
+<div class="max-w-7xl mx-auto px-4 py-12">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+<!-- Brand Col -->
+<div class="space-y-4">
+<span class="font-bold text-lg text-on-surface">Arha Hospital</span>
+<p class="font-['Inter'] text-sm leading-relaxed text-on-surface-variant">Clinical precision and patient-centric care. Your trusted partner in health and wellness journeys.</p>
+</div>
+<!-- Links Col 1 -->
+<div class="space-y-4">
+<h4 class="text-label-md font-label-md text-on-surface">Quick Links</h4>
+<ul class="space-y-2">
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#">Home</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#about">About Us</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#doctors">Our Doctors</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#">Patient Portal</a></li>
+</ul>
+</div>
+<!-- Links Col 2 -->
+<div class="space-y-4">
+<h4 class="text-label-md font-label-md text-on-surface">Our Services</h4>
+<ul class="space-y-2">
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#">General Consultation</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#">Emergency Care</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#">Diagnostic Labs</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#">Pharmacy</a></li>
+</ul>
+</div>
+<!-- Legal Col -->
+<div class="space-y-4">
+<h4 class="text-label-md font-label-md text-on-surface">Legal</h4>
+<ul class="space-y-2">
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#">Terms of Service</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#">Careers</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 text-body-sm font-body-sm hover:text-blue-700 dark:hover:text-blue-300 transition-colors focus:ring-2 focus:ring-blue-500 outline-none" href="#contact">Contact Us</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-surface-container text-center">
+<p class="font-['Inter'] text-sm leading-relaxed text-on-surface-variant">© 2026 Arha Hospital. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</body></html>

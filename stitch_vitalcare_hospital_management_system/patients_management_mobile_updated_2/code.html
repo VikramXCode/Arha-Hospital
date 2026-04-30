@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patients Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Mobile tap highlight removal for cleaner touch experience */
+        .tap-highlight-transparent {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#737685",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#003d9b",
+                        "surface-container-highest": "#d7e3fb",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e7eeff",
+                        "secondary-container": "#dfe0e0",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "secondary-fixed": "#e2e2e2",
+                        "tertiary-fixed": "#e1e2e4",
+                        "on-primary-fixed": "#001848",
+                        "surface-variant": "#d7e3fb",
+                        "inverse-on-surface": "#ebf1ff",
+                        "background": "#f9f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "surface": "#f9f9ff",
+                        "on-tertiary-container": "#d2d3d5",
+                        "surface-container-high": "#dee9ff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c6d6",
+                        "on-background": "#101c2d",
+                        "inverse-surface": "#253143",
+                        "surface-dim": "#cedbf2",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-secondary-container": "#616363",
+                        "on-primary-container": "#c4d2ff",
+                        "tertiary-container": "#595b5d",
+                        "surface-tint": "#0c56d0",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dae2ff",
+                        "on-surface": "#101c2d",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "surface-container-low": "#f0f3ff",
+                        "tertiary": "#414446",
+                        "secondary": "#5d5f5f",
+                        "on-surface-variant": "#434654",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "primary-container": "#0052cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "container-margin": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h3": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased select-none md:select-auto">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed flex justify-between items-center px-6 py-3 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-blue-700 dark:text-blue-400 font-inter text-sm antialiased docked full-width top-0 z-40 border-b border-slate-100 dark:border-slate-800 shadow-sm transition-colors md:hidden">
+<div class="flex items-center gap-sm text-xl font-bold text-blue-700 dark:text-blue-500 tracking-tight">
+<span>MedCenter</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center justify-center p-xs rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-200 text-slate-500 dark:text-slate-400 hover:text-blue-600">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high overflow-hidden hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-200 border border-outline-variant">
+<img alt="Receptionist Avatar" class="w-full h-full object-cover" data-alt="professional headshot of female medical receptionist in light blue scrubs smiling warmly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDggvJUAltnHyLI1f8lCqKr667gq6JJvUPNfiRGEbUtAVQw366vvYW_oQVsJtloe0TA6g3TW9-k2MUrCY73OlcHXFZaa8EdIac1YBebTaOk5i9e4uLmDwqk9-2hQkFhN6bZe17Klm4XYtx2-qMB6e2BWBzVx_ZiXycocpIYcZnZDXsZcqcJ3Sz8a8PDBd0Dbq9EjfG_ulu6FBG-1YaTXuLNw1dmtUIr-CgrLMtADUILZA4fhfOUsSMupPrHI5ABQf6fN7NvJ4vRcq0"/>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-[64px] pb-[90px] px-container-margin min-h-screen flex flex-col gap-lg md:max-w-md md:mx-auto">
+<!-- Header & Search -->
+<header class="flex flex-col gap-sm pt-sm">
+<h1 class="font-h2 text-h2 text-on-background">Patients Queue</h1>
+<div class="relative w-full mt-sm">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant z-10" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg py-sm pl-[40px] pr-sm border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary shadow-sm outline-none transition-all placeholder:text-outline h-[48px]" placeholder="Search by phone number..." type="text"/>
+</div><button class="mt-sm w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-sm rounded-lg flex items-center justify-center gap-xs h-[48px] border border-primary/20 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+  Create New Patient
+</button>
+</header>
+<!-- Filters / Quick Links -->
+<div class="flex gap-sm overflow-x-auto pb-xs scrollbar-hide -mx-container-margin px-container-margin">
+<button class="whitespace-nowrap px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md">All (12)</button>
+<button class="whitespace-nowrap px-md py-xs rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md border border-outline-variant">Waiting (5)</button>
+<button class="whitespace-nowrap px-md py-xs rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md border border-outline-variant">With Doctor (3)</button>
+</div>
+<!-- Patient Cards Container -->
+<section class="flex flex-col gap-md">
+<!-- Card 1: Arjun Kapoor -->
+<article class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_16px_rgba(0,82,204,0.04)] flex flex-col gap-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-h3 text-h3 text-on-background">Arjun Kapoor</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: #AC-8924 • Male, 34y</p>
+</div>
+<span class="font-label-sm text-label-sm text-error bg-error-container px-sm py-[2px] rounded-full">Pending</span>
+</div>
+<div class="mt-sm pt-sm border-t border-secondary-fixed flex gap-sm">
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg flex items-center justify-center gap-xs h-[48px] active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                        Assign Doctor
+                    </button>
+<button class="flex-1 bg-surface-container-high text-on-surface font-label-md text-label-md py-sm rounded-lg flex items-center justify-center gap-xs h-[48px] border border-outline-variant active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                        Details
+                    </button>
+</div>
+</article>
+<!-- Card 2: Priya Sharma -->
+<article class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_16px_rgba(0,82,204,0.04)] flex flex-col gap-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-h3 text-h3 text-on-background">Priya Sharma</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: #AC-8910 • Female, 52y</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-primary-container bg-primary-container px-sm py-[2px] rounded-full">Waiting</span>
+</div>
+<div class="mt-sm pt-sm border-t border-secondary-fixed flex gap-sm">
+<button class="flex-1 bg-surface-container text-primary font-label-md text-label-md py-sm rounded-lg flex items-center justify-center gap-xs h-[48px] active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+                        Edit Token
+                    </button>
+<button class="flex-1 bg-surface-container-high text-on-surface font-label-md text-label-md py-sm rounded-lg flex items-center justify-center gap-xs h-[48px] border border-outline-variant active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                        Details
+                    </button>
+</div>
+</article>
+<!-- Card 3: Rahul Verma -->
+<article class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_16px_rgba(0,82,204,0.04)] flex flex-col gap-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-h3 text-h3 text-on-background">Rahul Verma</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: #AC-8933 • Male, 28y</p>
+</div>
+</div>
+<div class="mt-sm pt-sm border-t border-secondary-fixed flex gap-sm">
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg flex items-center justify-center gap-xs h-[48px] active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                        Create Token
+                    </button>
+<button class="flex-1 bg-surface-container-high text-on-surface font-label-md text-label-md py-sm rounded-lg flex items-center justify-center gap-xs h-[48px] border border-outline-variant active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                        Details
+                    </button>
+</div>
+</article>
+</section>
+</main>
+<!-- Floating Action Button (Create Patient) -->
+<button class="fixed bottom-[88px] right-container-margin w-14 h-14 bg-primary text-on-primary rounded-full shadow-[0_8px_24px_rgba(0,82,204,0.2)] flex items-center justify-center active:scale-90 transition-transform z-40 md:hidden">
+<span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg docked full-width rounded-t-2xl shadow-[0_-4px_16px_rgba(0,82,204,0.08)] tap-highlight-transparent md:hidden border-none pt-xs pb-sm">
+<!-- Inactive: Home -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-inter text-[10px] font-semibold w-[64px] h-[48px] active:bg-slate-100 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span>Home</span>
+</a>
+<!-- Active: Patients (Matches Page Intent) -->
+<a class="flex flex-col items-center justify-center text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-xl px-4 py-1 font-inter text-[10px] font-semibold w-[64px] h-[48px] transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Patients</span>
+</a>
+<!-- Inactive: Live -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-inter text-[10px] font-semibold w-[64px] h-[48px] active:bg-slate-100 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="monitor_heart">monitor_heart</span>
+<span>Live</span>
+</a>
+<!-- Inactive: Billing -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-inter text-[10px] font-semibold w-[64px] h-[48px] active:bg-slate-100 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="payments">payments</span>
+<span>Billing</span>
+</a>
+</nav>
+</body></html>

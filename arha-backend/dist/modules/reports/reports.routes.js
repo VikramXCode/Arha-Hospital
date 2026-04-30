@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const role_middleware_1 = require("../../middlewares/role.middleware");
+const validate_request_middleware_1 = require("../../middlewares/validate-request.middleware");
+const role_1 = require("../../types/role");
+const reports_controller_1 = require("./reports.controller");
+const reports_schemas_1 = require("./reports.schemas");
+const router = (0, express_1.Router)();
+router.get("/daily", auth_middleware_1.authMiddleware, (0, role_middleware_1.authorizeRoles)(role_1.Role.ADMIN, role_1.Role.RECEPTIONIST), (0, validate_request_middleware_1.validateRequest)(reports_schemas_1.dailyReportSchema), reports_controller_1.getDailyReportController);
+exports.default = router;

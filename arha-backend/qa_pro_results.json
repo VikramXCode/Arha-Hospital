@@ -1,0 +1,163 @@
+[
+  {
+    "name": "lifecycle: confirm appointment",
+    "category": "functional",
+    "passed": true,
+    "expected": "HTTP 200",
+    "actual": "HTTP 200 {\"success\":true,\"data\":{\"id\":\"c8ab9483-51d9-471a-ae90-29d62d29d2fc\",\"patientId\":\"6f0875a3-4bda-43d9-8e2a-5f1d05a1d93c\",\"hospitalId\":\"00000000-0000-4000-8000-000000000001\",\"doctorId"
+  },
+  {
+    "name": "lifecycle: arrive appointment",
+    "category": "functional",
+    "passed": true,
+    "expected": "HTTP 200",
+    "actual": "HTTP 200 {\"success\":true,\"data\":{\"id\":\"c8ab9483-51d9-471a-ae90-29d62d29d2fc\",\"patientId\":\"6f0875a3-4bda-43d9-8e2a-5f1d05a1d93c\",\"hospitalId\":\"00000000-0000-4000-8000-000000000001\",\"doctorId"
+  },
+  {
+    "name": "lifecycle: start appointment",
+    "category": "functional",
+    "passed": true,
+    "expected": "HTTP 200",
+    "actual": "HTTP 200 {\"success\":true,\"data\":{\"id\":\"c8ab9483-51d9-471a-ae90-29d62d29d2fc\",\"patientId\":\"6f0875a3-4bda-43d9-8e2a-5f1d05a1d93c\",\"hospitalId\":\"00000000-0000-4000-8000-000000000001\",\"doctorId"
+  },
+  {
+    "name": "lifecycle: hold appointment",
+    "category": "functional",
+    "passed": true,
+    "expected": "HTTP 200",
+    "actual": "HTTP 200 {\"success\":true,\"data\":{\"id\":\"c8ab9483-51d9-471a-ae90-29d62d29d2fc\",\"patientId\":\"6f0875a3-4bda-43d9-8e2a-5f1d05a1d93c\",\"hospitalId\":\"00000000-0000-4000-8000-000000000001\",\"doctorId"
+  },
+  {
+    "name": "lifecycle: arrive return patient",
+    "category": "functional",
+    "passed": true,
+    "expected": "HTTP 200",
+    "actual": "HTTP 200 {\"success\":true,\"data\":{\"id\":\"c8ab9483-51d9-471a-ae90-29d62d29d2fc\",\"patientId\":\"6f0875a3-4bda-43d9-8e2a-5f1d05a1d93c\",\"hospitalId\":\"00000000-0000-4000-8000-000000000001\",\"doctorId"
+  },
+  {
+    "name": "lifecycle: resume appointment",
+    "category": "functional",
+    "passed": true,
+    "expected": "HTTP 200",
+    "actual": "HTTP 200 {\"success\":true,\"data\":{\"id\":\"c8ab9483-51d9-471a-ae90-29d62d29d2fc\",\"patientId\":\"6f0875a3-4bda-43d9-8e2a-5f1d05a1d93c\",\"hospitalId\":\"00000000-0000-4000-8000-000000000001\",\"doctorId"
+  },
+  {
+    "name": "lifecycle: report ready",
+    "category": "functional",
+    "passed": true,
+    "expected": "HTTP 200",
+    "actual": "HTTP 200 {\"success\":true,\"data\":{\"id\":\"c8ab9483-51d9-471a-ae90-29d62d29d2fc\",\"patientId\":\"6f0875a3-4bda-43d9-8e2a-5f1d05a1d93c\",\"hospitalId\":\"00000000-0000-4000-8000-000000000001\",\"doctorId"
+  },
+  {
+    "name": "lifecycle: complete appointment",
+    "category": "functional",
+    "passed": true,
+    "expected": "HTTP 200",
+    "actual": "HTTP 200 {\"success\":true,\"data\":{\"id\":\"c8ab9483-51d9-471a-ae90-29d62d29d2fc\",\"patientId\":\"6f0875a3-4bda-43d9-8e2a-5f1d05a1d93c\",\"hospitalId\":\"00000000-0000-4000-8000-000000000001\",\"doctorId"
+  },
+  {
+    "name": "lifecycle: final state completed",
+    "category": "functional",
+    "passed": true,
+    "expected": "HTTP 200 and status COMPLETED",
+    "actual": "HTTP 200 and status COMPLETED"
+  },
+  {
+    "name": "security: missing token blocked",
+    "category": "security",
+    "passed": true,
+    "expected": "HTTP 401",
+    "actual": "HTTP 401 Token missing"
+  },
+  {
+    "name": "security: wrong role blocked",
+    "category": "security",
+    "passed": true,
+    "expected": "HTTP 403",
+    "actual": "HTTP 403 Forbidden"
+  },
+  {
+    "name": "concurrency: mixed transition race",
+    "category": "concurrency",
+    "passed": true,
+    "expected": "confirm=200 start=400 complete=400 priority=200",
+    "actual": "confirm=200, start=400, complete=400, priority=200"
+  },
+  {
+    "name": "concurrency: final state valid after race",
+    "category": "concurrency",
+    "passed": true,
+    "expected": "HTTP 200 and valid status enum",
+    "actual": "HTTP 200 status=CONFIRMED"
+  },
+  {
+    "name": "concurrency: duplicate confirm race guarded",
+    "category": "concurrency",
+    "passed": true,
+    "expected": "exactly one 200 and one 400/409",
+    "actual": "statuses=[200, 409]"
+  },
+  {
+    "name": "db: duplicate confirm writes single confirm audit",
+    "category": "db",
+    "passed": true,
+    "expected": "confirm audit count = 1",
+    "actual": "confirm audit count = 1"
+  },
+  {
+    "name": "db: race appointment status consistent",
+    "category": "db",
+    "passed": true,
+    "expected": "status exists and is valid enum",
+    "actual": "status=CONFIRMED"
+  },
+  {
+    "name": "db: no completed appointments without doctor",
+    "category": "db",
+    "passed": true,
+    "expected": "count = 0",
+    "actual": "count = 0"
+  },
+  {
+    "name": "edge: resume without hold",
+    "category": "edge",
+    "passed": true,
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 Appointment already in progress"
+  },
+  {
+    "name": "edge: complete without start",
+    "category": "edge",
+    "passed": true,
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 Invalid status transition"
+  },
+  {
+    "name": "edge: confirm twice first success",
+    "category": "edge",
+    "passed": true,
+    "expected": "HTTP 200",
+    "actual": "HTTP 200 {\"success\":true,\"data\":{\"id\":\"562a3fb9-0e87-4517-b663-110b9c7edeb8\",\"patientId\":\"6f0875a3-4bda-43d9-8e2a-5f1d05a1d93c\",\"hospitalId\":\"00000000-0000-4000-8000-000000000001\",\"doctorId"
+  },
+  {
+    "name": "edge: confirm twice second rejected",
+    "category": "edge",
+    "passed": true,
+    "expected": "HTTP 400 or 409",
+    "actual": "HTTP 409 Already confirmed or invalid state"
+  },
+  {
+    "name": "edge: invalid appointment input",
+    "category": "edge",
+    "passed": true,
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 Validation failed"
+  },
+  {
+    "name": "edge: confirm missing params",
+    "category": "edge",
+    "passed": true,
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 Validation failed"
+  }
+]

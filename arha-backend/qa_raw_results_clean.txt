@@ -1,0 +1,106 @@
+===== health =====
+CODE:200
+BODY:{"status":"ok","uptime":74,"database":"connected"}
+===== auth-check-phone-new =====
+CODE:200
+BODY:{"success":true,"data":{"exists":false}}
+===== auth-check-phone-invalid =====
+CODE:400
+BODY:{"success":false,"message":"Validation failed","errors":{"formErrors":[],"fieldErrors":{"body":["Invalid phone number"]}}}
+===== auth-send-otp =====
+CODE:200
+BODY:{"success":true,"message":"OTP sent successfully"}
+===== auth-send-otp-invalid =====
+CODE:400
+BODY:{"success":false,"message":"Validation failed","errors":{"formErrors":[],"fieldErrors":{"body":["Invalid phone number"]}}}
+===== auth-verify-otp-invalid =====
+CODE:400
+BODY:{"success":false,"message":"Invalid OTP"}
+===== auth-verify-otp-valid =====
+CODE:200
+BODY:{"success":true,"message":"OTP verified successfully"}
+===== auth-signup-valid =====
+CODE:200
+BODY:{"success":true,"message":"Signup successful"}
+===== auth-login-valid =====
+CODE:200
+BODY:{"success":true,"user":{"id":"fe6951e6-6d8a-4adb-9aed-d75dfc37a429","name":"QA User 2","phone":"7000000002","role":"PATIENT"}}
+===== patients-my-missing-token =====
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== patients-create-valid =====
+CODE:200
+BODY:{"success":true,"data":{"patientId":"a8c9c7f6-a35b-4863-a3f1-9b0a176a1970","patientCode":"ARHA-1777264302005","name":"Patient One","relation":"SELF"}}
+===== patients-create-invalid =====
+CODE:400
+BODY:{"success":false,"message":"Validation failed","errors":{"formErrors":[],"fieldErrors":{"body":["Name is required"]}}}
+===== patients-get-my =====
+CODE:200
+BODY:{"success":true,"data":[{"patientId":"a8c9c7f6-a35b-4863-a3f1-9b0a176a1970","patientCode":"ARHA-1777264302005","name":"Patient One","role":"OWNER","relation":"SELF","isOwner":true,"isSelf":true}]}
+EXTRACTED_PATIENT_ID:a8c9c7f6-a35b-4863-a3f1-9b0a176a1970
+===== patients-share-invalid-phone =====
+CODE:400
+BODY:{"success":false,"message":"Validation failed","errors":{"formErrors":[],"fieldErrors":{"body":["Invalid phone number"]}}}
+===== patients-share-user-not-found =====
+CODE:400
+BODY:{"success":false,"message":"User not found"}
+===== appointments-queue-missing-token =====
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== appointments-queue-auth =====
+CODE:200
+BODY:{"success":true,"data":[]}
+===== appointments-queue-missing-query =====
+CODE:400
+BODY:{"success":false,"message":"Doctor ID and date are required"}
+===== appointments-doctor-summary-wrong-role =====
+CODE:403
+BODY:{"success":false,"message":"Forbidden"}
+===== appointments-status-not-found =====
+CODE:400
+BODY:{"success":false,"message":"Appointment not found"}
+===== appointments-confirm-wrong-role =====
+CODE:403
+BODY:{"success":false,"message":"Forbidden"}
+===== appointments-arrive-not-found =====
+CODE:400
+BODY:{"success":false,"message":"Appointment not found"}
+===== health-baseline-2 =====
+CODE:200
+BODY:{"status":"ok","uptime":115,"database":"connected"}
+===== auth-check-phone-existing =====
+CODE:200
+BODY:{"success":true,"data":{"exists":true,"hasPassword":true,"name":"QA User 2"}}
+===== auth-send-otp-rate-test =====
+CODE:200
+BODY:{"success":true,"message":"OTP sent successfully"}
+===== auth-verify-otp-invalid-format =====
+CODE:400
+BODY:{"success":false,"message":"Validation failed","errors":{"formErrors":[],"fieldErrors":{"body":["Invalid OTP"]}}}
+===== auth-login-wrong-password =====
+CODE:400
+BODY:{"success":false,"message":"Invalid credentials"}
+===== appointments-start-wrong-role =====
+CODE:403
+BODY:{"success":false,"message":"Forbidden"}
+===== appointments-hold-wrong-role =====
+CODE:403
+BODY:{"success":false,"message":"Forbidden"}
+===== appointments-report-ready-wrong-role =====
+CODE:403
+BODY:{"success":false,"message":"Forbidden"}
+===== appointments-resume-wrong-role =====
+CODE:403
+BODY:{"success":false,"message":"Forbidden"}
+===== appointments-complete-wrong-role =====
+CODE:403
+BODY:{"success":false,"message":"Forbidden"}
+===== appointments-priority-wrong-role =====
+CODE:403
+BODY:{"success":false,"message":"Forbidden"}
+===== reports-daily-wrong-role =====
+CODE:403
+BODY:{"success":false,"message":"Forbidden"}
+===== reports-daily-missing-token =====
+CODE:401
+BODY:{"success":false,"message":"Token missing"}

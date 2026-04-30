@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Prescription</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#414446",
+                        "surface-container-highest": "#d7e3fb",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#0052cc",
+                        "on-surface": "#101c2d",
+                        "surface-dim": "#cedbf2",
+                        "primary": "#003d9b",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "inverse-surface": "#253143",
+                        "outline": "#737685",
+                        "on-surface-variant": "#434654",
+                        "inverse-on-surface": "#ebf1ff",
+                        "background": "#f9f9ff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "secondary": "#5d5f5f",
+                        "outline-variant": "#c3c6d6",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-secondary-container": "#616363",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#c4d2ff",
+                        "surface-bright": "#f9f9ff",
+                        "primary-fixed": "#dae2ff",
+                        "tertiary-container": "#595b5d",
+                        "on-background": "#101c2d",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#e1e2e4",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-tint": "#0c56d0",
+                        "surface-container-high": "#dee9ff",
+                        "surface-container": "#e7eeff",
+                        "secondary-container": "#dfe0e0",
+                        "on-primary-fixed": "#001848",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-variant": "#d7e3fb",
+                        "on-tertiary-container": "#d2d3d5",
+                        "surface": "#f9f9ff",
+                        "on-primary-fixed-variant": "#0040a2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "40px",
+                        "sm": "8px",
+                        "unit": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "container-margin": "16px",
+                        "lg": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Inter"],
+                        "h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low min-h-screen text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar Shell Component -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-white dark:bg-slate-900 border-b border-[#F4F5F7] dark:border-slate-800 shadow-[0_4px_12px_rgba(0,82,204,0.08)]">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-slate-100 overflow-hidden flex-shrink-0">
+<img alt="Patient Profile Photo" class="w-full h-full object-cover" data-alt="Close up portrait of a young professional woman with a soft smile, natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ6t6yrss1JUmPT__U-srlhG39h0i__eVswlWwseRMTtvbDqXBT6HMDiBNFm900BS16ls17wJ-Adgcsb2c7gX-88wcGCtnZ5JpLEXiEn-xiaMbpVl1ek1BSdiiRQyvIO0VAXzme8xJMoNDk_6c36tEMCEJ-PuXIlre0s6HITYb0ONzfLl6CXP9PhTcn8fHcOUARu_zT8CAYr2Y6k0Y69bxx7yYIzZUQOHSIRtq6y2PBaNuz-5-L8fBKlO7h5xNWmYLqsICBI4zzCM"/>
+</div>
+<span class="font-inter antialiased font-semibold text-lg font-bold text-[#0052CC] dark:text-blue-400 tracking-tight">CareConnect</span>
+</div>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 duration-200 ease-in-out p-sm rounded-full flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<!-- BottomNavBar suppressed as this is a detailed read-only view -->
+<main class="pt-[88px] pb-xl px-container-margin max-w-2xl mx-auto flex flex-col gap-lg">
+<!-- Page Header -->
+<section class="flex flex-col gap-unit">
+<h1 class="font-h1 text-h1 text-on-surface">Your Prescription</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Follow the instructions given by your doctor</p>
+</section>
+<!-- Prescription List -->
+<section class="flex flex-col gap-md">
+<!-- Medication Card 1 -->
+<article class="bg-surface-container-lowest rounded-xl p-md flex flex-col gap-md border border-outline-variant relative overflow-hidden group shadow-[0_4px_12px_rgba(0,82,204,0.04)] hover:shadow-[0_8px_24px_rgba(0,82,204,0.08)] transition-shadow duration-300">
+<!-- Accent Sidebar -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<!-- Card Header -->
+<div class="flex justify-between items-start pl-sm">
+<div class="flex flex-col gap-unit">
+<h3 class="font-h2 text-h2 text-on-surface">Amoxicillin</h3>
+<span class="font-body-md text-body-md text-secondary">500mg Capsule</span>
+</div>
+<div class="bg-surface text-primary flex items-center justify-center w-12 h-12 rounded-full border border-surface-variant flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]" data-icon="pill">pill</span>
+</div>
+</div>
+<!-- Card Details -->
+<div class="flex flex-col gap-sm pl-sm pt-sm border-t border-surface-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="schedule">schedule</span>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container text-on-surface-variant font-label-md text-label-md px-2 py-1 rounded-md border border-outline-variant/50">Morning</span>
+<span class="bg-surface-container text-on-surface-variant font-label-md text-label-md px-2 py-1 rounded-md border border-outline-variant/50">Night</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="restaurant">restaurant</span>
+<span class="font-body-md text-body-md text-on-surface-variant">After Food</span>
+</div>
+</div>
+</article>
+<!-- Medication Card 2 -->
+<article class="bg-surface-container-lowest rounded-xl p-md flex flex-col gap-md border border-outline-variant relative overflow-hidden group shadow-[0_4px_12px_rgba(0,82,204,0.04)] hover:shadow-[0_8px_24px_rgba(0,82,204,0.08)] transition-shadow duration-300">
+<!-- Accent Sidebar (Tertiary for As Needed) -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary"></div>
+<!-- Card Header -->
+<div class="flex justify-between items-start pl-sm">
+<div class="flex flex-col gap-unit">
+<h3 class="font-h2 text-h2 text-on-surface">Paracetamol</h3>
+<span class="font-body-md text-body-md text-secondary">650mg Tablet</span>
+</div>
+<div class="bg-surface text-tertiary flex items-center justify-center w-12 h-12 rounded-full border border-surface-variant flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]" data-icon="prescriptions">prescriptions</span>
+</div>
+</div>
+<!-- Card Details -->
+<div class="flex flex-col gap-sm pl-sm pt-sm border-t border-surface-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="schedule">schedule</span>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-variant text-on-surface font-label-md text-label-md px-2 py-1 rounded-md">As needed for pain</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="water_drop">water_drop</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Take with plenty of water</span>
+</div>
+<!-- Warning Note -->
+<div class="flex items-center gap-sm mt-1 bg-error-container/30 p-2 rounded-lg border border-error-container">
+<span class="material-symbols-outlined text-error text-[18px]" data-icon="warning">warning</span>
+<span class="font-label-sm text-label-sm text-on-error-container">Max 4 doses in 24 hours</span>
+</div>
+</div>
+</article>
+<!-- Medication Card 3 -->
+<article class="bg-surface-container-lowest rounded-xl p-md flex flex-col gap-md border border-outline-variant relative overflow-hidden group shadow-[0_4px_12px_rgba(0,82,204,0.04)] hover:shadow-[0_8px_24px_rgba(0,82,204,0.08)] transition-shadow duration-300">
+<!-- Accent Sidebar -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<!-- Card Header -->
+<div class="flex justify-between items-start pl-sm">
+<div class="flex flex-col gap-unit">
+<h3 class="font-h2 text-h2 text-on-surface">Lisinopril</h3>
+<span class="font-body-md text-body-md text-secondary">10mg Tablet</span>
+</div>
+<div class="bg-surface text-primary flex items-center justify-center w-12 h-12 rounded-full border border-surface-variant flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]" data-icon="medication">medication</span>
+</div>
+</div>
+<!-- Card Details -->
+<div class="flex flex-col gap-sm pl-sm pt-sm border-t border-surface-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="schedule">schedule</span>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container text-on-surface-variant font-label-md text-label-md px-2 py-1 rounded-md border border-outline-variant/50">Morning</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="no_meals">no_meals</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Before Food (Empty Stomach)</span>
+</div>
+</div>
+</article>
+</section>
+</main>
+</body></html>

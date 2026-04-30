@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedCenter - Live Board</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#737685",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#003d9b",
+                        "surface-container-highest": "#d7e3fb",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e7eeff",
+                        "secondary-container": "#dfe0e0",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "secondary-fixed": "#e2e2e2",
+                        "tertiary-fixed": "#e1e2e4",
+                        "on-primary-fixed": "#001848",
+                        "surface-variant": "#d7e3fb",
+                        "inverse-on-surface": "#ebf1ff",
+                        "background": "#f9f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "surface": "#f9f9ff",
+                        "on-tertiary-container": "#d2d3d5",
+                        "surface-container-high": "#dee9ff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c6d6",
+                        "on-background": "#101c2d",
+                        "inverse-surface": "#253143",
+                        "surface-dim": "#cedbf2",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-secondary-container": "#616363",
+                        "on-primary-container": "#c4d2ff",
+                        "tertiary-container": "#595b5d",
+                        "surface-tint": "#0c56d0",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dae2ff",
+                        "on-surface": "#101c2d",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "surface-container-low": "#f0f3ff",
+                        "tertiary": "#414446",
+                        "secondary": "#5d5f5f",
+                        "on-surface-variant": "#434654",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "primary-container": "#0052cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "container-margin": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h3": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen pb-[80px] font-body-md text-body-md text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Mobile Top App Bar (Derived from Brand Anchors) -->
+<header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 shadow-sm flex justify-between items-center px-6 py-3 w-full sticky top-0 z-40">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</div>
+<span class="font-h3 text-h3 font-bold text-blue-700 dark:text-blue-500 tracking-tight">MedCenter</span>
+</div>
+<div class="flex items-center gap-sm text-blue-700 dark:text-blue-400">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<main class="p-gutter space-y-lg max-w-lg mx-auto">
+<!-- Wait Time Card -->
+<section class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_16px_rgba(0,82,204,0.06)] flex flex-col gap-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container rounded-full blur-3xl opacity-30 -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex justify-between items-start z-10">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Current Wait Time</span>
+<div class="flex items-baseline gap-xs mt-1">
+<span class="font-h1 text-h1 text-primary">24</span>
+<span class="font-body-md text-body-md text-on-surface-variant">mins</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-lg p-sm flex items-start gap-sm mt-xs z-10">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5">info</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-tight">
+                    Wait times are estimates based on current volume. Critical emergencies are always prioritized.
+                </p>
+</div>
+</section>
+<!-- Filters -->
+<section>
+<div class="flex overflow-x-auto gap-sm pb-xs no-scrollbar">
+<button class="shrink-0 bg-primary text-on-primary border border-primary rounded-full px-md py-sm font-label-md text-label-md shadow-sm transition-transform active:scale-95">
+                    Live Board
+                </button>
+<button class="shrink-0 bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full px-md py-sm font-label-md text-label-md hover:bg-surface-container transition-colors active:scale-95">
+                    Waiting (12)
+                </button>
+<button class="shrink-0 bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full px-md py-sm font-label-md text-label-md hover:bg-surface-container transition-colors active:scale-95">
+                    In Progress (5)
+                </button>
+<button class="shrink-0 bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full px-md py-sm font-label-md text-label-md hover:bg-surface-container transition-colors active:scale-95">
+                    Ready for Billing
+                </button>
+</div>
+</section>
+<!-- Live Board Content -->
+<div class="space-y-md">
+<!-- Billing Ready Card (High Priority for this view) -->
+<article class="bg-surface-container-lowest rounded-xl p-md border-l-4 border-l-surface-tint border-y border-r border-y-outline-variant border-r-outline-variant shadow-[0_4px_16px_rgba(0,82,204,0.06)] flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-h3 text-h3 text-on-surface">Eleanor Vance</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">MRN: 849201 • Discharged</span>
+</div>
+<div class="bg-surface-container text-primary px-sm py-xs rounded-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">payments</span>
+<span class="font-label-sm text-label-sm">Billing Ready</span>
+</div>
+</div>
+<div class="bg-background rounded-lg p-sm border border-outline-variant/50 flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total Balance</span>
+<span class="font-h2 text-h2 text-on-surface">$150.00</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Status</span>
+<span class="font-label-md text-label-md text-secondary">Pending Co-pay</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 bg-surface-container text-primary font-label-md text-label-md py-sm rounded-lg hover:bg-surface-container-high transition-colors active:scale-95 text-center">
+                        View Details
+                    </button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg shadow-sm hover:bg-primary/90 transition-colors active:scale-95 text-center">
+                        Collect Payment
+                    </button>
+</div>
+</article>
+<!-- In Progress Card -->
+<article class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_16px_rgba(0,82,204,0.06)] flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-h3 text-h3 text-on-surface">Marcus Thorne</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">MRN: 738294 • Laceration</span>
+</div>
+<div class="bg-primary-container/30 text-on-primary-fixed-variant px-sm py-xs rounded-md flex items-center gap-xs border border-primary-container">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm">In Progress</span>
+</div>
+</div>
+<div class="flex items-center gap-md mt-xs">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">door_open</span>
+<span class="font-label-sm text-label-sm">Room 4</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">stethoscope</span>
+<span class="font-label-sm text-label-sm">Dr. Chen</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant ml-auto">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+<span class="font-label-sm text-label-sm">45m</span>
+</div>
+</div>
+</article>
+<!-- Waiting Card -->
+<article class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_16px_rgba(0,82,204,0.06)] flex flex-col gap-sm opacity-90">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-h3 text-h3 text-on-surface">Sarah Jenkins</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">MRN: 910283 • Fever</span>
+</div>
+<div class="bg-surface-container text-on-surface-variant px-sm py-xs rounded-md flex items-center gap-xs border border-outline-variant/50">
+<span class="material-symbols-outlined text-[14px]">airline_seat_recline_normal</span>
+<span class="font-label-sm text-label-sm">Waiting</span>
+</div>
+</div>
+<div class="flex items-center gap-md mt-xs">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+<span class="font-label-sm text-label-sm">Triage Complete</span>
+</div>
+<div class="flex items-center gap-xs text-error ml-auto">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+<span class="font-label-sm text-label-sm font-medium">1h 15m</span>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- Shared Component: BottomNavBar -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_16px_rgba(0,82,204,0.08)] pb-4">
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-100 tap-highlight-transparent rounded-xl px-4 py-1 transition-colors">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-inter text-[10px] font-semibold">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-100 tap-highlight-transparent rounded-xl px-4 py-1 transition-colors">
+<span class="material-symbols-outlined mb-1">group</span>
+<span class="font-inter text-[10px] font-semibold">Patients</span>
+</button>
+<!-- Active Tab: Live -->
+<button class="flex flex-col items-center justify-center text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-xl px-4 py-1 tap-highlight-transparent transition-colors">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">monitor_heart</span>
+<span class="font-inter text-[10px] font-semibold">Live</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:bg-slate-100 tap-highlight-transparent rounded-xl px-4 py-1 transition-colors">
+<span class="material-symbols-outlined mb-1">payments</span>
+<span class="font-inter text-[10px] font-semibold">Billing</span>
+</button>
+</nav>
+</body></html>

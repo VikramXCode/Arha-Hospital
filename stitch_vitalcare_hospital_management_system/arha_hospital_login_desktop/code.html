@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arha Hospital Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#e7eeff",
+                        "secondary": "#5d5f5f",
+                        "secondary-container": "#dfe0e0",
+                        "on-error-container": "#93000a",
+                        "outline": "#737685",
+                        "surface-container-high": "#dee9ff",
+                        "tertiary": "#414446",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#595b5d",
+                        "on-primary-fixed": "#001848",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#dae2ff",
+                        "on-background": "#101c2d",
+                        "outline-variant": "#c3c6d6",
+                        "surface-tint": "#0c56d0",
+                        "primary": "#003d9b",
+                        "on-tertiary-fixed": "#191c1e",
+                        "surface": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#454747",
+                        "tertiary-fixed": "#e1e2e4",
+                        "on-primary-container": "#c4d2ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "secondary-fixed": "#e2e2e2",
+                        "background": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#d7e3fb",
+                        "surface-container-highest": "#d7e3fb",
+                        "surface-dim": "#cedbf2",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "on-secondary-container": "#616363",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#0052cc",
+                        "inverse-primary": "#b2c5ff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-tertiary-container": "#d2d3d5",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-surface": "#101c2d",
+                        "on-surface-variant": "#434654",
+                        "inverse-surface": "#253143"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "xl": "40px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Inter"],
+                        "h3": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-container-margin font-body-md text-body-md text-on-surface antialiased">
+<!-- Top Navigation (Suppressed based on Transactional Intent - Login) -->
+<main class="w-full max-w-5xl mx-auto flex items-center justify-center">
+<!-- Split Layout Card -->
+<div class="bg-surface-container-lowest w-full rounded-xl shadow-[0_4px_20px_rgba(0,82,204,0.08)] overflow-hidden flex flex-col md:flex-row min-h-[600px]">
+<!-- Left Side: Image -->
+<div class="hidden md:block md:w-1/2 relative bg-surface-container-low">
+<div class="absolute inset-0 bg-primary/10 z-10 mix-blend-multiply"></div>
+<img alt="Modern hospital corridor" class="w-full h-full object-cover absolute inset-0 z-0" data-alt="Modern, bright hospital corridor with clean lines, soft natural lighting from large windows, clinical but welcoming atmosphere, high-end medical facility" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEj9c61hONC1m1kWv1ybkzeKL2CHB5GveP-RXsb7SCwgnTj7nrfxXr8ifZ1VJpXtpYWvfzQR9voJfmoX3KuxHu5uq9L8qHmyqv6q2ZlxhFINYEUkBpAGxcMbJ5uW-Stg0u5fA8rziBGq2dEHNDVFCzLjxAZ149eIQGl5QPnQU1TWx0CD-5KPb834z_z-RJ4aQueUn1-E_EP7dVHdh9NZJdppISmoap1RmGOxJNikbCH1Gb8T2eRe1PQ0206dR4lb6eryR4TCzUeGI"/>
+<div class="absolute bottom-0 left-0 p-lg z-20 text-on-primary bg-gradient-to-t from-black/60 to-transparent w-full">
+<h2 class="font-h2 text-h2 text-white mb-sm">Arha Hospital</h2>
+<p class="font-body-md text-body-md text-white/90">Compassionate care, advanced medicine.</p>
+</div>
+</div>
+<!-- Right Side: Login Form -->
+<div class="w-full md:w-1/2 p-xl flex flex-col justify-center bg-surface-container-lowest">
+<div class="max-w-md w-full mx-auto">
+<!-- Header -->
+<div class="text-center mb-xl">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-surface-container-low text-primary mb-md">
+<span class="material-symbols-outlined text-4xl fill" data-icon="health_and_safety">health_and_safety</span>
+</div>
+<h1 class="font-h1 text-h1 text-on-surface mb-sm">Welcome Back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Login to continue</p>
+</div>
+<!-- Form -->
+<form class="space-y-lg">
+<!-- Phone Number Input -->
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface" for="phone">Phone Number</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="phone_iphone">phone_iphone</span>
+</div>
+<input class="block w-full pl-xl pr-md py-3 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder-outline focus:ring-2 focus:ring-primary focus:border-primary transition-colors focus:outline-none shadow-sm" id="phone" name="phone" placeholder="Enter your phone number" type="tel"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface" for="password">Password</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="lock">lock</span>
+</div>
+<input class="block w-full pl-xl pr-md py-3 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder-outline focus:ring-2 focus:ring-primary focus:border-primary transition-colors focus:outline-none shadow-sm" id="password" name="password" placeholder="Enter your password" type="password"/>
+</div>
+</div>
+<!-- Primary Button -->
+<button class="w-full bg-primary-container text-on-primary font-label-md text-label-md py-3 px-md rounded-lg hover:bg-primary-container/90 transition-colors shadow-sm active:scale-[0.98] duration-200 mt-xl flex items-center justify-center" type="button">
+<span>Login</span>
+</button>
+</form>
+<!-- Sign Up Link -->
+<div class="mt-lg text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            Don't have an account? 
+                            <a class="font-label-md text-label-md text-primary hover:text-primary/80 transition-colors underline-offset-4 hover:underline" href="#">Sign Up</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Suppressed on Transactional Pages to maintain focus) -->
+</body></html>

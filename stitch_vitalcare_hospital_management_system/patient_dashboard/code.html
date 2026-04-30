@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CuraMed Patient Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Design System Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "status-error": "#FF5630",
+                    "secondary": "#5c5f60",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "surface": "#faf8ff",
+                    "on-background": "#191b23",
+                    "primary-deep": "#0747A6",
+                    "outline-variant": "#c3c6d6",
+                    "border-gray": "#DFE1E6",
+                    "surface-bright": "#faf8ff",
+                    "surface-container-highest": "#e1e2ec",
+                    "surface-container-high": "#e7e7f2",
+                    "on-tertiary-fixed-variant": "#812800",
+                    "on-tertiary-fixed": "#380d00",
+                    "inverse-surface": "#2e3038",
+                    "primary-container": "#0052cc",
+                    "on-error-container": "#93000a",
+                    "text-heading": "#172B4D",
+                    "secondary-container": "#dee0e2",
+                    "surface-container": "#ededf8",
+                    "on-secondary-fixed": "#191c1e",
+                    "background": "#faf8ff",
+                    "on-primary-fixed": "#001848",
+                    "on-tertiary-container": "#ffc6b2",
+                    "primary-tint": "#DEEBFF",
+                    "primary-fixed": "#dae2ff",
+                    "status-success": "#36B37E",
+                    "tertiary-fixed-dim": "#ffb59b",
+                    "surface-variant": "#e1e2ec",
+                    "surface-tint": "#0c56d0",
+                    "tertiary": "#7b2600",
+                    "text-caption": "#6B778C",
+                    "on-secondary-fixed-variant": "#444749",
+                    "surface-dim": "#d9d9e4",
+                    "inverse-primary": "#b2c5ff",
+                    "bg-main": "#F4F5F7",
+                    "surface-container-low": "#f3f3fd",
+                    "tertiary-container": "#a33500",
+                    "secondary-fixed-dim": "#c5c6c8",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#e1e2e4",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "primary": "#003d9b",
+                    "text-body": "#42526E",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "tertiary-fixed": "#ffdbcf",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#191b23",
+                    "on-surface-variant": "#434654",
+                    "on-secondary-container": "#606365",
+                    "status-pending": "#FFAB00",
+                    "outline": "#737685",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#c4d2ff",
+                    "inverse-on-surface": "#f0f0fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "gutter": "24px",
+                    "lg": "32px",
+                    "sidebar-width": "260px",
+                    "xs": "8px",
+                    "xl": "48px",
+                    "base": "4px",
+                    "md": "24px"
+            },
+            "fontFamily": {
+                    "h3": [
+                            "Inter"
+                    ],
+                    "h2": [
+                            "Inter"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "button": [
+                            "Inter"
+                    ],
+                    "h1": [
+                            "Inter"
+                    ],
+                    "caption": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "h3": [
+                            "20px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "h2": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "button": [
+                            "14px",
+                            {
+                                    "lineHeight": "1",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "h1": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "caption": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-background font-body-lg">
+<!-- Shared Component Start -->
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-[#f8f9fc] group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e6ecf4] px-10 py-3">
+<div class="flex items-center gap-4 text-[#0c131d]">
+<div class="size-4">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0c131d] text-lg font-bold leading-tight tracking-[-0.015em]">CuraMed</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#e6ecf4] text-[#0c131d] gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<div class="text-[#0c131d]" data-icon="Bell" data-size="20px" data-weight="regular">
+<svg fill="currentColor" height="20px" viewbox="0 0 256 256" width="20px" xmlns="http://www.w3.org/2000/svg">
+<path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"></path>
+</svg>
+</div>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="close up portrait of a young professional woman smiling warmly, clean background, soft natural lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD1q7xgWOud5i6vx_T1Xy4B6_7BxICmWGkOckGZOt8uosYnTr7tt6trF635pM5JENmj1rz-SnbkZjc4GQxRHXDTWeP3gPctDM8Rh1-LNQcbvS85OCwpyUDx2O_ns0ZUmwS_RkYq6YktPY_CXWtx3xb4xlNmpEFFBhtNBqUUHZUtBBY0JPGf2zcERjRKSNgKzW5c7fV6UVqWOMMVlSurjE5jtdygPf8yPiL2pKNE1IZNN3klNO8zOCh57ZU6r4-5_hY-sgngEaav4ys");'></div>
+</div>
+</header>
+<div class="flex h-full min-h-[700px] flex-col justify-between bg-[#f8f9fc] p-4">
+<div class="flex flex-col gap-4">
+<div class="flex gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="close up portrait of a young professional woman smiling warmly, clean background, soft natural lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCBuCUjP6taaPBDuzzcx2e__6Md9gtVOGB9pOLf8kASF12oEL0E6rGlckdmZEOBmzodbsTIKZTOCfn0hyRd2fPb5vASUB1F89yHhgs1VxEIVyB8rDZfsxAGV8TS1lyrr0GH-M6nzMgelmzZCU09ofWTC4xboCNOHblUutIx_N_pJNH0ENQSoQOqh1W7NJ1Dnpvc5NMR46IIgyOSnBkQjynbOd9xMgRcJytG-4MkKTLlA6gPRZrM8rM-hxs3UPN_xH07J3kGLoULR50");'></div>
+<div class="flex flex-col">
+<h1 class="text-[#0c131d] text-base font-medium leading-normal">CuraMed</h1>
+<p class="text-[#456aa1] text-sm font-normal leading-normal">Patient Portal</p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#e6ecf4]">
+<div class="text-[#0c131d]" data-icon="Layout" data-size="24px" data-weight="fill">
+<svg fill="currentColor" height="24px" viewbox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H216V96H40ZM216,200H112V112H216v88Z"></path>
+</svg>
+</div>
+<p class="text-[#0c131d] text-sm font-medium leading-normal">Dashboard</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="text-[#0c131d]" data-icon="Calendar" data-size="24px" data-weight="regular">
+<svg fill="currentColor" height="24px" viewbox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-96-88v64a8,8,0,0,1-16,0V132.94l-4.42,2.22a8,8,0,0,1-7.16-14.32l16-8A8,8,0,0,1,112,120Zm59.16,30.45L152,176h16a8,8,0,0,1,0,16H136a8,8,0,0,1-6.4-12.8l28.78-38.37A8,8,0,1,0,145.07,132a8,8,0,1,1-13.85-8A24,24,0,0,1,176,136,23.76,23.76,0,0,1,171.16,150.45Z"></path>
+</svg>
+</div>
+<p class="text-[#0c131d] text-sm font-medium leading-normal">Appointments</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="text-[#0c131d]" data-icon="Folder" data-size="24px" data-weight="regular">
+<svg fill="currentColor" height="24px" viewbox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z"></path>
+</svg>
+</div>
+<p class="text-[#0c131d] text-sm font-medium leading-normal">Records</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="text-[#0c131d]" data-icon="User" data-size="24px" data-weight="regular">
+<svg fill="currentColor" height="24px" viewbox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path>
+</svg>
+</div>
+<p class="text-[#0c131d] text-sm font-medium leading-normal">Profile</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<div class="flex min-w-72 flex-col gap-3">
+<p class="text-[#0c131d] tracking-light text-[32px] font-bold leading-tight">Welcome Back, Sarah!</p>
+<p class="text-[#456aa1] text-sm font-normal leading-normal">Here is an overview of your medical journey.</p>
+</div>
+</div>
+<h3 class="text-[#0c131d] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Upcoming Appointments</h3>
+<div class="flex items-center gap-4 bg-[#f8f9fc] px-4 min-h-[72px] py-2 justify-between">
+<div class="flex items-center gap-4">
+<div class="text-[#0c131d] flex items-center justify-center rounded-lg bg-[#e6ecf4] shrink-0 size-12" data-icon="Stethoscope" data-size="24px" data-weight="regular">
+<svg fill="currentColor" height="24px" viewbox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M212,152a12,12,0,1,1-12-12A12,12,0,0,1,212,152Zm-4.55,39.29A48.08,48.08,0,0,1,160,232H136a48.05,48.05,0,0,1-48-48V143.49A64,64,0,0,1,32,80V40A16,16,0,0,1,48,24H64a8,8,0,0,1,0,16H48V80a48,48,0,0,0,48.64,48c26.11-.34,47.36-22.25,47.36-48.83V40H128a8,8,0,0,1,0-16h16a16,16,0,0,1,16,16V79.17c0,32.84-24.53,60.29-56,64.31V184a32,32,0,0,0,32,32h24a32.06,32.06,0,0,0,31.22-25,40,40,0,1,1,16.23.27ZM224,152a24,24,0,1,0-24,24A24,24,0,0,0,224,152Z"></path>
+</svg>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-[#0c131d] text-base font-medium leading-normal line-clamp-1">Dr. Emily Chen - Cardiology</p>
+<p class="text-[#456aa1] text-sm font-normal leading-normal line-clamp-2">Oct 24, 2023 at 10:00 AM</p>
+</div>
+</div>
+<div class="shrink-0"><button class="text-base font-medium leading-normal">View Details</button></div>
+</div>
+<!-- End Shared Component Static Area, Begin Custom Design System Integration -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter px-4 pt-6 pb-6 bg-surface">
+<!-- Prescriptions Card -->
+<div class="bg-surface-container-lowest rounded-lg border border-border-gray p-sm shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-center mb-sm">
+<h3 class="font-h3 text-text-heading">Active Prescriptions</h3>
+<button class="text-primary font-button hover:underline">View All</button>
+</div>
+<ul class="space-y-sm">
+<li class="flex justify-between items-start pb-sm border-b border-surface-variant last:border-0 last:pb-0">
+<div class="flex gap-xs items-start">
+<div class="bg-primary-tint rounded-md p-1 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="pill">pill</span>
+</div>
+<div>
+<p class="font-body-lg text-text-heading font-medium leading-snug">Lisinopril</p>
+<p class="font-body-sm text-text-body mt-0.5">10mg - 1 tablet daily</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-caption text-text-caption block">Refill in 12 days</span>
+<button class="text-primary font-caption font-semibold mt-1 hover:underline">Request Refill</button>
+</div>
+</li>
+<li class="flex justify-between items-start pb-sm border-b border-surface-variant last:border-0 last:pb-0">
+<div class="flex gap-xs items-start">
+<div class="bg-primary-tint rounded-md p-1 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="pill">pill</span>
+</div>
+<div>
+<p class="font-body-lg text-text-heading font-medium leading-snug">Atorvastatin</p>
+<p class="font-body-sm text-text-body mt-0.5">20mg - 1 tablet at bedtime</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-caption text-text-caption block">Refill in 24 days</span>
+</div>
+</li>
+</ul>
+</div>
+<!-- Test Reports Card -->
+<div class="bg-surface-container-lowest rounded-lg border border-border-gray p-sm shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-center mb-sm">
+<h3 class="font-h3 text-text-heading">Recent Test Reports</h3>
+<button class="text-primary font-button hover:underline">View All</button>
+</div>
+<ul class="space-y-sm">
+<li class="flex justify-between items-center pb-sm border-b border-surface-variant last:border-0 last:pb-0">
+<div class="flex gap-xs items-center">
+<div class="bg-surface-container rounded-md p-1">
+<span class="material-symbols-outlined text-text-heading text-[20px]" data-icon="science">science</span>
+</div>
+<div>
+<p class="font-body-lg text-text-heading font-medium leading-snug">Lipid Panel</p>
+<p class="font-caption text-text-caption mt-0.5">Oct 12, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-xs">
+<span class="bg-status-success/10 text-status-success font-caption px-2 py-1 rounded-full">Available</span>
+<button aria-label="Download" class="p-1 rounded hover:bg-surface-container text-text-heading">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+</button>
+</div>
+</li>
+<li class="flex justify-between items-center pb-sm border-b border-surface-variant last:border-0 last:pb-0">
+<div class="flex gap-xs items-center">
+<div class="bg-surface-container rounded-md p-1">
+<span class="material-symbols-outlined text-text-heading text-[20px]" data-icon="monitor_heart">monitor_heart</span>
+</div>
+<div>
+<p class="font-body-lg text-text-heading font-medium leading-snug">Echocardiogram</p>
+<p class="font-caption text-text-caption mt-0.5">Oct 10, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-xs">
+<span class="bg-status-pending/10 text-[#B87C00] font-caption px-2 py-1 rounded-full">Pending Analysis</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Timeline Section -->
+<div class="px-4 pb-12 bg-surface">
+<h3 class="font-h3 text-text-heading mb-md">Medical Journey</h3>
+<div class="relative border-l-2 border-primary-tint ml-3 space-y-lg mt-4">
+<!-- Timeline Item 1 -->
+<div class="relative pl-md">
+<div class="absolute w-3.5 h-3.5 bg-primary rounded-full -left-[9px] top-1.5 ring-4 ring-surface"></div>
+<p class="font-caption text-primary font-bold mb-1 tracking-wider uppercase">Oct 15, 2023</p>
+<div class="bg-surface-container-lowest rounded-lg border border-border-gray p-sm shadow-[0_4px_12px_rgba(0,0,0,0.05)] max-w-2xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-text-heading text-[20px]" data-icon="vaccines">vaccines</span>
+<h4 class="font-body-lg text-text-heading font-semibold">Annual Influenza Vaccination</h4>
+</div>
+<p class="font-body-sm text-text-body">Administered at Main Clinic. No adverse reactions reported during observation period.</p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-md">
+<div class="absolute w-3.5 h-3.5 bg-border-gray rounded-full -left-[9px] top-1.5 ring-4 ring-surface"></div>
+<p class="font-caption text-text-caption font-bold mb-1 tracking-wider uppercase">Sep 02, 2023</p>
+<div class="bg-surface-container-lowest rounded-lg border border-border-gray p-sm shadow-[0_4px_12px_rgba(0,0,0,0.05)] max-w-2xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-text-heading text-[20px]" data-icon="stethoscope">stethoscope</span>
+<h4 class="font-body-lg text-text-heading font-semibold">General Checkup - Dr. Smith</h4>
+</div>
+<p class="font-body-sm text-text-body">Routine physical examination. Blood pressure slightly elevated; advised dietary adjustments and prescribed Lisinopril.</p>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-md">
+<div class="absolute w-3.5 h-3.5 bg-border-gray rounded-full -left-[9px] top-1.5 ring-4 ring-surface"></div>
+<p class="font-caption text-text-caption font-bold mb-1 tracking-wider uppercase">Jun 14, 2023</p>
+<div class="bg-surface-container-lowest rounded-lg border border-border-gray p-sm shadow-[0_4px_12px_rgba(0,0,0,0.05)] max-w-2xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-text-heading text-[20px]" data-icon="orthopedics">orthopedics</span>
+<h4 class="font-body-lg text-text-heading font-semibold">Physiotherapy Session</h4>
+</div>
+<p class="font-body-sm text-text-body">Follow-up session for minor shoulder sprain. Full mobility recovered. Discharged from active therapy.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- End Custom Design System Integration -->
+</div>
+</div>
+</div>
+</div>
+</body></html>

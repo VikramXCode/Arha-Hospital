@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Details - MedPrecision Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#c4d2ff",
+                        "on-primary-fixed": "#001848",
+                        "surface": "#f9f9ff",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "outline": "#737685",
+                        "inverse-surface": "#253143",
+                        "tertiary-fixed": "#e1e2e4",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#595b5d",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "surface-container": "#e7eeff",
+                        "on-background": "#101c2d",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "background": "#f9f9ff",
+                        "tertiary": "#414446",
+                        "surface-dim": "#cedbf2",
+                        "secondary": "#5d5f5f",
+                        "on-tertiary-container": "#d2d3d5",
+                        "primary-fixed": "#dae2ff",
+                        "on-secondary-container": "#616363",
+                        "on-tertiary-fixed": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c6d6",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f0f3ff",
+                        "on-surface-variant": "#434654",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "surface-container-high": "#dee9ff",
+                        "primary-container": "#0052cc",
+                        "secondary-container": "#dfe0e0",
+                        "surface-variant": "#d7e3fb",
+                        "surface-container-highest": "#d7e3fb",
+                        "surface-tint": "#0c56d0",
+                        "primary": "#003d9b",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "inverse-primary": "#b2c5ff",
+                        "on-surface": "#101c2d",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#444749"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "40px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "container-margin": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Inter"],
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r border-slate-200 bg-slate-50 flex flex-col p-4 gap-2 z-[60]">
+<div class="flex flex-col gap-1 mb-8 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg">medical_services</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-blue-700">Central Medical</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Vance Practice</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-slate-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-slate-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md">Schedule</span>
+</a>
+<a class="flex items-center gap-3 bg-blue-50 text-blue-700 rounded-lg px-4 py-3 shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md">Patients</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-slate-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="font-label-md">Records</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-slate-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md">Analytics</span>
+</a>
+</nav>
+<button class="bg-primary-container text-white py-3 px-4 rounded-xl flex items-center justify-center gap-2 font-label-md shadow-lg shadow-primary-container/20 hover:opacity-90 transition-opacity mb-4">
+<span class="material-symbols-outlined text-sm">add</span>
+            New Consultation
+        </button>
+<div class="border-t border-slate-200 pt-4">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-slate-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="flex items-center justify-between px-6 h-16 w-full sticky top-0 z-50 bg-white border-b border-slate-100 shadow-sm shadow-blue-900/5 ml-64 max-w-[calc(100%-16rem)]">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full bg-slate-50 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search patients, records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-500">
+<button class="hover:bg-slate-50 p-2 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="hover:bg-slate-50 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="hover:bg-slate-50 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="h-8 w-px bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-bold text-on-surface">Dr. Julian Vance</p>
+<p class="text-[11px] text-slate-500 font-medium">Chief Surgeon</p>
+</div>
+<img alt="Dr. Julian Vance" class="w-10 h-10 rounded-full border-2 border-primary-container/20 object-cover" data-alt="professional headshot of a friendly male doctor in a white coat with a stethoscope around his neck, clean medical studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFjwfGE7Uv12oNj2ew5HHvrOI572C4XdJhU-JLggdcB2yD0uA4cARndDuAfB9Kju5xji-tMaXhNdMONMYO5EOud9NOOJOJg8XnWFoXRZsiJN4OwGIbtJRDT-deg-F2p1IofnfRkVoyeNJ-PZ0eohERpgjV4fTBt-vCWd7F0_7SoTpV4bjwc0BQxOYkqIbMYOpOXG_yWIxT1_KbOkcIsQqxhRgUWL1j7D0X2l2vQDudc2GaCH9gzw7HEbzhnbfONryjMrY4uDngLx4"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-lg min-h-[calc(100vh-4rem)] bg-surface">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Left Column: Patient Profile & Action -->
+<div class="md:col-span-4 space-y-lg">
+<!-- Patient Info Card -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-[0_4px_20px_rgba(0,82,204,0.06)] border border-surface-container">
+<div class="flex flex-col items-center text-center">
+<div class="relative mb-md">
+<img alt="Anil Sharma profile photo" class="w-24 h-24 rounded-2xl object-cover shadow-lg" data-alt="portrait of a middle aged man with professional attire, soft lighting, neutral background, clinical patient portrait style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP9Ncs03XusLEUCm8H8IfXJu3tIzbK-kRr_vVDDIjW0AJsN3CrZS7qtNe2dfPJ1etbq7BYt6O5VWF4mrJsq9XAid_LqNVoAq2eYUSN6URhlL1y1AD6kJuEVxFhZI1wPd4-nsMiA3m3fj4J2SBZVOLDWV-fO3_K_TVqgJU0y4gvyNoAWvUbZsgR-ktiOmKGcpGa6ZZhaye1WzdUoyBmeMwE25tSJMKOoYNMQAzhO48EaUzEPq0Yrq4KcHxxrjeNf-jqmXpuMMxUADY"/>
+<span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full uppercase border border-green-200">Verified</span>
+</div>
+<h2 class="font-h2 text-on-surface">Anil Sharma</h2>
+<p class="text-slate-500 font-body-sm mb-lg">Patient ID: #MP-98421</p>
+<div class="w-full space-y-sm text-left">
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-slate-500 font-label-sm">Age</span>
+<span class="text-on-surface font-label-md">32 yrs</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-slate-500 font-label-sm">Phone</span>
+<span class="text-on-surface font-label-md">+91 98765 43210</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded-lg">
+<span class="text-slate-500 font-label-sm">Status</span>
+<span class="flex items-center gap-2 text-primary font-label-md">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                                    In Progress
+                                </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Current Consultation Card -->
+<section class="bg-primary-container text-white rounded-xl p-lg shadow-xl shadow-primary-container/30 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-md">
+<span class="px-3 py-1 bg-white/20 rounded-full text-[10px] font-bold uppercase tracking-wider">Active Session</span>
+<span class="text-white/70 text-[12px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                                10 mins ago
+                            </span>
+</div>
+<h3 class="font-h3 mb-2">Current Consultation</h3>
+<p class="text-white/80 font-body-sm mb-lg">General health check-up and discussion of recent blood work results.</p>
+<button class="w-full bg-white text-primary-container font-label-md py-4 rounded-xl shadow-lg hover:bg-slate-50 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">play_circle</span>
+                            Resume Consultation
+                        </button>
+</div>
+</section>
+<!-- Health Vitals Quick View -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-[0_4px_20px_rgba(0,82,204,0.06)] border border-surface-container">
+<h4 class="font-label-md text-on-surface mb-md">Latest Vitals</h4>
+<div class="grid grid-cols-2 gap-sm">
+<div class="p-3 border border-slate-100 rounded-lg">
+<p class="text-[11px] text-slate-500 uppercase font-bold mb-1">Blood Pressure</p>
+<p class="text-lg font-bold text-on-surface">120/80</p>
+</div>
+<div class="p-3 border border-slate-100 rounded-lg">
+<p class="text-[11px] text-slate-500 uppercase font-bold mb-1">Heart Rate</p>
+<p class="text-lg font-bold text-on-surface">72 bpm</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Medical History Timeline -->
+<div class="md:col-span-8">
+<div class="bg-surface-container-lowest rounded-xl p-lg shadow-[0_4px_20px_rgba(0,82,204,0.06)] border border-surface-container h-full">
+<div class="flex items-center justify-between mb-xl">
+<h2 class="font-h2 text-on-surface">Medical History</h2>
+<button class="text-primary-container font-label-md flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-md">download</span>
+                            Download Full Report
+                        </button>
+</div>
+<div class="relative space-y-xl pl-8 before:absolute before:left-[11px] before:top-2 before:bottom-0 before:w-0.5 before:bg-slate-100">
+<!-- Timeline Item 1 -->
+<div class="relative">
+<div class="absolute -left-[30px] top-1.5 w-6 h-6 rounded-full bg-primary-container border-4 border-white shadow-sm z-10"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between mb-md">
+<div>
+<h3 class="font-h3 text-on-surface">Fever &amp; Headache</h3>
+<p class="text-slate-500 font-label-sm">12 Oct 2023 • Dr. Sarah Jenkins</p>
+</div>
+<span class="mt-2 md:mt-0 px-3 py-1 bg-surface-container text-primary font-bold text-[10px] rounded uppercase border border-primary-container/10">General Medicine</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md mt-md">
+<div class="bg-surface-container-low p-md rounded-xl border border-surface-container">
+<div class="flex items-center gap-2 mb-sm">
+<span class="material-symbols-outlined text-primary-container text-md">medication</span>
+<h4 class="font-label-md text-on-surface">Prescription</h4>
+</div>
+<p class="font-label-md text-on-surface">Amoxicillin 500mg</p>
+<p class="text-slate-500 text-sm">1-0-1, After Food • 5 Days</p>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl border border-surface-container">
+<div class="flex items-center gap-2 mb-sm">
+<span class="material-symbols-outlined text-primary-container text-md">biotech</span>
+<h4 class="font-label-md text-on-surface">Tests</h4>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-white rounded border border-slate-200 text-xs font-medium">CBC Report</span>
+<span class="px-2 py-1 bg-white rounded border border-slate-200 text-xs font-medium">Chest X-ray</span>
+</div>
+</div>
+</div>
+<div class="mt-md p-md bg-slate-50 rounded-xl border border-dashed border-slate-200">
+<div class="flex items-center gap-2 mb-sm">
+<span class="material-symbols-outlined text-slate-400 text-md">description</span>
+<h4 class="font-label-md text-slate-600">Clinical Notes</h4>
+</div>
+<p class="text-slate-600 font-body-sm leading-relaxed">
+                                    Patient reported persistent fever (101°F) for 3 days. Occasional dry cough. Throat irritation noted upon examination. No history of allergies to penicillin. Recommended 5-day course and follow-up if symptoms persist.
+                                </p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative opacity-70 hover:opacity-100 transition-opacity">
+<div class="absolute -left-[30px] top-1.5 w-6 h-6 rounded-full bg-slate-300 border-4 border-white shadow-sm z-10"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between mb-md">
+<div>
+<h3 class="font-h3 text-on-surface">Routine Checkup</h3>
+<p class="text-slate-500 font-label-sm">05 Aug 2023 • Dr. Robert Hayes</p>
+</div>
+<span class="mt-2 md:mt-0 px-3 py-1 bg-slate-100 text-slate-500 font-bold text-[10px] rounded uppercase border border-slate-200">Wellness Visit</span>
+</div>
+<div class="p-md bg-surface-container-low rounded-xl border border-surface-container">
+<p class="text-slate-600 font-body-sm">
+                                    Annual physical examination completed. All vitals within normal range. BMI 24.2. Advised on maintaining current activity levels. Lipid profile scheduled for next visit.
+                                </p>
+<div class="mt-md flex gap-4">
+<button class="text-xs font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">visibility</span> View Results
+                                    </button>
+<button class="text-xs font-bold text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">attach_file</span> 2 Attachments
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 (Small Preview) -->
+<div class="relative opacity-50">
+<div class="absolute -left-[30px] top-1.5 w-6 h-6 rounded-full bg-slate-200 border-4 border-white z-10"></div>
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-label-md text-on-surface">Dental Cleaning</h3>
+<p class="text-slate-400 font-label-sm">14 Feb 2023 • Dr. Emily Watson</p>
+</div>
+<button class="p-2 hover:bg-slate-50 rounded-full">
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-xl text-center">
+<button class="px-6 py-2 border border-slate-200 rounded-lg text-slate-500 font-label-md hover:bg-slate-50 transition-all">
+                            View 5 More Records
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

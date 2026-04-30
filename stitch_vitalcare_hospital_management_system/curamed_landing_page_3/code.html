@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CuraMed - Quick-Access Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&amp;family=Roboto:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#380d00",
+                    "bg-main": "#F4F5F7",
+                    "on-secondary-container": "#606365",
+                    "outline": "#737685",
+                    "surface-bright": "#faf8ff",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "text-caption": "#6B778C",
+                    "on-tertiary-fixed-variant": "#812800",
+                    "on-background": "#191b23",
+                    "text-body": "#42526E",
+                    "tertiary-fixed": "#ffdbcf",
+                    "primary-deep": "#0747A6",
+                    "surface-container-high": "#e7e7f2",
+                    "inverse-surface": "#2e3038",
+                    "on-primary-container": "#c4d2ff",
+                    "surface-tint": "#0c56d0",
+                    "on-secondary-fixed": "#191c1e",
+                    "inverse-on-surface": "#f0f0fb",
+                    "on-surface": "#191b23",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#dae2ff",
+                    "surface-container": "#ededf8",
+                    "text-heading": "#172B4D",
+                    "primary-container": "#0052cc",
+                    "on-primary-fixed": "#001848",
+                    "background": "#faf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#a33500",
+                    "primary": "#003d9b",
+                    "surface-container-highest": "#e1e2ec",
+                    "border-gray": "#DFE1E6",
+                    "secondary-container": "#dee0e2",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "secondary-fixed": "#e1e2e4",
+                    "primary-tint": "#DEEBFF",
+                    "surface": "#faf8ff",
+                    "on-secondary": "#ffffff",
+                    "status-error": "#FF5630",
+                    "on-tertiary-container": "#ffc6b2",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "secondary": "#5c5f60",
+                    "outline-variant": "#c3c6d6",
+                    "secondary-fixed-dim": "#c5c6c8",
+                    "surface-container-low": "#f3f3fd",
+                    "status-pending": "#FFAB00",
+                    "surface-variant": "#e1e2ec",
+                    "tertiary-fixed-dim": "#ffb59b",
+                    "on-surface-variant": "#434654",
+                    "tertiary": "#7b2600",
+                    "surface-dim": "#d9d9e4",
+                    "on-secondary-fixed-variant": "#444749",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "status-success": "#36B37E",
+                    "inverse-primary": "#b2c5ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "button": ["Roboto Condensed", "sans-serif"],
+                    "caption": ["Roboto", "sans-serif"],
+                    "h2": ["Roboto Condensed", "sans-serif"],
+                    "h1": ["Roboto Condensed", "sans-serif"],
+                    "body-lg": ["Roboto", "sans-serif"],
+                    "h3": ["Roboto Condensed", "sans-serif"],
+                    "body-sm": ["Roboto", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-family: 'Material Symbols Outlined';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        font-family: 'Roboto', sans-serif;
+      }
+      h1, h2, h3, .font-condensed {
+        font-family: 'Roboto Condensed', sans-serif;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-[1200px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-surface-variant px-4 py-4 mb-0">
+<div class="flex items-center gap-4 text-on-surface">
+<div class="size-6 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-on-surface font-h2 font-bold text-xl tracking-tight uppercase">CuraMed Portal</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+<div class="flex items-center gap-6">
+<a class="text-on-surface font-button hover:text-primary transition-colors text-xs uppercase tracking-widest" href="#">Dashboard</a>
+<a class="text-on-surface font-button hover:text-primary transition-colors text-xs uppercase tracking-widest" href="#">Wait Times</a>
+<a class="text-on-surface font-button hover:text-primary transition-colors text-xs uppercase tracking-widest" href="#">Directory</a>
+</div>
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary-container text-on-primary font-button hover:bg-primary transition-colors shadow-sm text-xs uppercase tracking-widest">
+<span>Login</span>
+</button>
+</div>
+</header>
+<div class="flex flex-col md:flex-row bg-surface-container-lowest overflow-hidden border-b border-surface-variant min-h-[500px]">
+<div class="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center items-start bg-primary-tint/20">
+<div class="inline-flex items-center px-3 py-1 bg-status-success/10 text-status-success text-xs font-bold rounded-full mb-6 tracking-widest uppercase">
+<span class="mr-2 h-2 w-2 bg-status-success rounded-full"></span> Live: Emergency Wait &lt; 8 Mins
+                        </div>
+<h1 class="text-text-heading font-h1 text-5xl md:text-7xl leading-[0.9] mb-6 uppercase tracking-tighter">
+                            Precision Care,<br/>Faster Results
+                        </h1>
+<p class="text-text-body font-body-lg text-lg mb-8 max-w-md">
+                            Optimizing medical delivery through real-time diagnostic processing and rapid response coordination. Access your results instantly.
+                        </p>
+<div class="flex flex-wrap gap-4">
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-12 px-8 bg-primary text-on-primary font-button hover:bg-primary-deep transition-all shadow-lg text-sm uppercase tracking-widest">
+<span>Check-In Now</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-12 px-8 border-2 border-primary text-primary font-button hover:bg-primary-tint transition-all text-sm uppercase tracking-widest">
+<span>View Lab Status</span>
+</button>
+</div>
+</div>
+<div class="w-full md:w-1/2 relative min-h-[300px]">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="action-oriented image of an emergency response team in motion" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpTPk8Lo06jvhKguEnPD0m0Vl80d9VoSXfEw5sf1ebWbtB1PTFM4df57pr8M3bukTuiqnnU3zd6A26Dc-h-_xUkRS1A1YCXW7YhCMhpjr4Yp_Wfh-SvrwtT9oSyplPSu4Qc4De5BP6o6lGY9I8wxAtl9VPnyEWVNyyp2P4BOxcoi3cg4Q-B_aiAA59M68vBzMBN6s4TDOJ-YM38V-bDm2N9_bYP9Mbei89B9p2ikKEAEcp_LtEI2x7hsq_XfX5e6iJCZUn4HeQbxE");'>
+<div class="absolute inset-0 bg-gradient-to-r from-primary-tint/20 to-transparent"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 md:p-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+<div>
+<h2 class="text-text-heading font-h2 text-3xl uppercase tracking-tighter">Specialist Availability</h2>
+<p class="text-text-caption text-sm uppercase tracking-widest">Real-time Directory &amp; Response Times</p>
+</div>
+<div class="flex gap-2">
+<input class="rounded-lg border-surface-variant bg-surface-container-lowest px-4 py-2 text-sm focus:ring-primary focus:border-primary w-64" placeholder="Search by name or specialty..." type="text"/>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant overflow-hidden shadow-sm">
+<div class="grid grid-cols-12 gap-4 px-6 py-3 bg-surface-container-highest border-b border-surface-variant text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+<div class="col-span-5 md:col-span-4">Medical Professional</div>
+<div class="hidden md:block col-span-3">Specialty</div>
+<div class="col-span-4 md:col-span-3">Diagnostic Speed</div>
+<div class="col-span-3 md:col-span-2 text-right">Status</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-primary-tint/10 border-b border-surface-variant transition-colors cursor-pointer">
+<div class="col-span-5 md:col-span-4 flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center shrink-0 border border-surface-variant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCbE2VpyBhUayAi7JD2vFStj4V2W36DfOAGWJlxfegmWYspIopRG-1kvP8L7fz7CTv9vhij7JWpiTOcsjZQeFYnmjtB2-t0rXYWotnr0fzknyLl-9ii-SU-yHRghrVanb48MaaV3uxf8kPB96NMxSLwMzn4mELUpyicjtKI3Wls2dOzeXeAGBaSqkumTBCfoqiTwLaVSNBhgwRgrnoADNtzOKZLx9h44FLxB_4PYECFSFNC7nwwi564fpGnsQtMaZ_azF2i02tdkbg");'></div>
+<div>
+<p class="text-sm font-bold text-on-surface">Dr. Sarah Jenkins</p>
+<p class="text-[11px] text-primary md:hidden">Cardiology</p>
+</div>
+</div>
+<div class="hidden md:block col-span-3 text-sm font-medium text-text-body">Cardiology</div>
+<div class="col-span-4 md:col-span-3">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-status-success w-[95%]"></div>
+</div>
+<span class="text-[11px] font-bold text-text-caption">0.8h</span>
+</div>
+</div>
+<div class="col-span-3 md:col-span-2 text-right">
+<span class="px-2 py-1 bg-status-success/10 text-status-success text-[10px] font-bold rounded uppercase">Active</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-primary-tint/10 border-b border-surface-variant transition-colors cursor-pointer">
+<div class="col-span-5 md:col-span-4 flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center shrink-0 border border-surface-variant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpTPk8Lo06jvhKguEnPD0m0Vl80d9VoSXfEw5sf1ebWbtB1PTFM4df57pr8M3bukTuiqnnU3zd6A26Dc-h-_xUkRS1A1YCXW7YhCMhpjr4Yp_Wfh-SvrwtT9oSyplPSu4Qc4De5BP6o6lGY9I8wxAtl9VPnyEWVNyyp2P4BOxcoi3cg4Q-B_aiAA59M68vBzMBN6s4TDOJ-YM38V-bDm2N9_bYP9Mbei89B9p2ikKEAEcp_LtEI2x7hsq_XfX5e6iJCZUn4HeQbxE");'></div>
+<div>
+<p class="text-sm font-bold text-on-surface">Dr. Marcus Thorne</p>
+<p class="text-[11px] text-primary md:hidden">Pediatrics</p>
+</div>
+</div>
+<div class="hidden md:block col-span-3 text-sm font-medium text-text-body">Pediatrics</div>
+<div class="col-span-4 md:col-span-3">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-status-pending w-[70%]"></div>
+</div>
+<span class="text-[11px] font-bold text-text-caption">1.5h</span>
+</div>
+</div>
+<div class="col-span-3 md:col-span-2 text-right">
+<span class="px-2 py-1 bg-status-pending/10 text-status-pending text-[10px] font-bold rounded uppercase">In Consult</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-primary-tint/10 border-b border-surface-variant transition-colors cursor-pointer">
+<div class="col-span-5 md:col-span-4 flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center shrink-0 border border-surface-variant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAvov4kxaqfk4UFHWmh6ci_f1NSrktyzZ91uU9C0vLXRX3D3T35tOcVf6AygM4H4ppOwyrsqAqY2VQ2kemgwCYVoR3OZzl-Gh6hPPWxc2-b24eJw3JfrBeaJNLBbPUo6kbvrasPcfhH3TRsSMeSBiZqc41ls3yWMpJSypd1X4IuW_zqKVv_M4XW7Ot531QZKGysxAlYknKrcOnyO7Jd45cqxB8PpprCm7kE1lIcq0xmeZBkZ47aWtTZV4EBxo6_NlNzJqS4BcknFIs");'></div>
+<div>
+<p class="text-sm font-bold text-on-surface">Dr. Emily Chen</p>
+<p class="text-[11px] text-primary md:hidden">Surgery</p>
+</div>
+</div>
+<div class="hidden md:block col-span-3 text-sm font-medium text-text-body">Surgery</div>
+<div class="col-span-4 md:col-span-3">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-status-success w-[90%]"></div>
+</div>
+<span class="text-[11px] font-bold text-text-caption">0.4h</span>
+</div>
+</div>
+<div class="col-span-3 md:col-span-2 text-right">
+<span class="px-2 py-1 bg-status-success/10 text-status-success text-[10px] font-bold rounded uppercase">Emergency</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-primary-tint/10 transition-colors cursor-pointer">
+<div class="col-span-5 md:col-span-4 flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center shrink-0 border border-surface-variant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB5Sryy-EPcvsuHGfEAvr2zCfs_MW1f8cQBOpaFxVB-1geOE0PtDfaw8Nvw2C5r5oVQNwYO09s4cm501S3-JNMOMT3cyX1FO_Bvc2QNx5B1YjKHPGfL_9LwwBJW_onRBVtknhrN5n5131eZlp6BNZ0dlmM8ZKYQ1kJACTPjTpWRzi6rTL_cOr33V1LCGZujSg8OILiZGhCt0XBZsOMN1r4gdvliRRawRkzqVYBMB876cPEBz6JgOYKIQr_vEd2veanaM4xj1S945Rg");'></div>
+<div>
+<p class="text-sm font-bold text-on-surface">Dr. Robert Vance</p>
+<p class="text-[11px] text-primary md:hidden">Neurology</p>
+</div>
+</div>
+<div class="hidden md:block col-span-3 text-sm font-medium text-text-body">Neurology</div>
+<div class="col-span-4 md:col-span-3">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-status-error w-[40%]"></div>
+</div>
+<span class="text-[11px] font-bold text-text-caption">3.2h</span>
+</div>
+</div>
+<div class="col-span-3 md:col-span-2 text-right">
+<span class="px-2 py-1 bg-status-error/10 text-status-error text-[10px] font-bold rounded uppercase">Busy</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 md:p-8 mb-8">
+<div class="flex flex-col md:flex-row gap-0 bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant overflow-hidden">
+<div class="w-full md:w-1/3 aspect-[4/3] md:aspect-auto bg-cover bg-center" data-alt="modern MRI machine" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCh6iykCQ1VHd1lh-COZ1593R-z-RRo0EdyHMOpTJfby-nQTW4cEeDJxxmUO1nb53AnYr2zmnYajY-mmeVL8bFHvhAhRwBeAT1j5osfStQtpoIG1Pd_5hJh_j371QY47XVfl53Hvr3KEqOyNJqPieIDH7Bg9F0RjcFnF0rZ8kkWdSlC8qWpLSyJy2qsk0kncmSZDc-6Nyn9IsLVlUkagUfRmJIDR_j-0Y6CxtRNFDGf2X5dw9oKBb3eaMQ-rwCwd4o6JFwcSdr5DG4");'></div>
+<div class="w-full md:w-2/3 p-6 flex flex-col justify-center">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-h3 text-on-surface text-xl uppercase tracking-tight">Rapid MRI Scanning</h3>
+<span class="text-status-success text-[10px] font-bold tracking-widest uppercase">Available Now</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-4">Precision diagnostics with a priority queue for urgent referrals. Results processed within 90 minutes of procedure.</p>
+<div class="flex gap-4 border-t border-surface-variant pt-3">
+<div class="text-center">
+<p class="text-[10px] text-text-caption uppercase font-bold">Queue</p>
+<p class="text-sm font-bold text-primary">2 Admits</p>
+</div>
+<div class="text-center border-l border-surface-variant pl-4">
+<p class="text-[10px] text-text-caption uppercase font-bold">Wait Time</p>
+<p class="text-sm font-bold text-primary">12 Mins</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-0 bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant overflow-hidden">
+<div class="w-full md:w-1/3 aspect-[4/3] md:aspect-auto bg-cover bg-center" data-alt="lab equipment" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDYXgnnt58V2xWbcew-u2wNd1u1sUF8aEaKeJu7SZMEDpXBD_X3KY3kMdfU5TCqhF4foowDw6_6KncvCtbydvIvMUumbKHmPxeWBWXR9Y9x4OcEpQAsvPTOf23MfksSTZHi8jqPE7PuIg6Z0Xdt6km2EVtDLHr7_h86RhRkke0cYGD3Ppnsx4B1TaLuc-Pw46Q7Fc9_J2ckf7fQen4iDo4UazHh80N7LmzBEnUYdxS5XsziK__LsEv_KXhMOcSvh2F6m_CzQcU5ksA");'></div>
+<div class="w-full md:w-2/3 p-6 flex flex-col justify-center">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-h3 text-on-surface text-xl uppercase tracking-tight">Express Bio-Lab</h3>
+<span class="text-status-success text-[10px] font-bold tracking-widest uppercase">Operating 24/7</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-4">Automated blood-work analysis and pathology testing with immediate cloud-sync to patient portal.</p>
+<div class="flex gap-4 border-t border-surface-variant pt-3">
+<div class="text-center">
+<p class="text-[10px] text-text-caption uppercase font-bold">Samples</p>
+<p class="text-sm font-bold text-primary">18 Active</p>
+</div>
+<div class="text-center border-l border-surface-variant pl-4">
+<p class="text-[10px] text-text-caption uppercase font-bold">Speed</p>
+<p class="text-sm font-bold text-primary">45m Turnaround</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-surface-variant p-4">
+<div class="flex items-center gap-4 p-6 border-b md:border-b-0 md:border-r border-surface-variant">
+<div class="w-12 h-12 rounded bg-primary-tint flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="emergency">emergency</span>
+</div>
+<div>
+<h4 class="text-sm font-bold uppercase tracking-tight text-on-surface">ER Rapid Entry</h4>
+<p class="text-[11px] text-text-body">Average door-to-doctor: &lt; 15 mins</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-6 border-b md:border-b-0 md:border-r border-surface-variant">
+<div class="w-12 h-12 rounded bg-primary-tint flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="local_pharmacy">local_pharmacy</span>
+</div>
+<div>
+<h4 class="text-sm font-bold uppercase tracking-tight text-on-surface">Smart Pharmacy</h4>
+<p class="text-[11px] text-text-body">Prescription ready in 5 mins of visit</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-6">
+<div class="w-12 h-12 rounded bg-primary-tint flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+</div>
+<div>
+<h4 class="text-sm font-bold uppercase tracking-tight text-on-surface">Priority Portal</h4>
+<p class="text-[11px] text-text-body">Instant digital access to all records</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>

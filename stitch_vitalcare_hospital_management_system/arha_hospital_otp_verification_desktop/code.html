@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verify Your Phone - Arha Hospital</title>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#e7eeff",
+                    "secondary": "#5d5f5f",
+                    "secondary-container": "#dfe0e0",
+                    "on-error-container": "#93000a",
+                    "outline": "#737685",
+                    "surface-container-high": "#dee9ff",
+                    "tertiary": "#414446",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#595b5d",
+                    "on-primary-fixed": "#001848",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#dae2ff",
+                    "on-background": "#101c2d",
+                    "outline-variant": "#c3c6d6",
+                    "surface-tint": "#0c56d0",
+                    "primary": "#003d9b",
+                    "on-tertiary-fixed": "#191c1e",
+                    "surface": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#454747",
+                    "tertiary-fixed": "#e1e2e4",
+                    "on-primary-container": "#c4d2ff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c5c6c8",
+                    "secondary-fixed": "#e2e2e2",
+                    "background": "#f9f9ff",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#d7e3fb",
+                    "surface-container-highest": "#d7e3fb",
+                    "surface-dim": "#cedbf2",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "on-secondary-container": "#616363",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#0052cc",
+                    "inverse-primary": "#b2c5ff",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "surface-container-low": "#f0f3ff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "on-tertiary-container": "#d2d3d5",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "on-surface": "#101c2d",
+                    "on-surface-variant": "#434654",
+                    "inverse-surface": "#253143"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "unit": "4px",
+                    "sm": "8px",
+                    "container-margin": "16px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "xl": "40px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h2": ["Inter"],
+                    "h3": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                    "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                    "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                    "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                    "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                    "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Hide number input spinners for a cleaner look */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-md font-sans antialiased text-on-surface">
+<main class="w-full max-w-[440px] bg-surface-container-lowest rounded-xl p-xl shadow-[0_4px_24px_rgba(0,82,204,0.06)] border border-surface-container flex flex-col items-center">
+<!-- Header Icon (Optional context for medical/secure environment) -->
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">
+                lock
+            </span>
+</div>
+<!-- Typography Header -->
+<h1 class="text-h2 font-h2 text-on-surface mb-xs text-center">Verify Your Phone</h1>
+<p class="text-body-md font-body-md text-on-surface-variant text-center mb-xl">Enter the OTP sent to your phone number</p>
+<!-- OTP Input Form -->
+<form class="w-full flex flex-col items-center">
+<!-- OTP Boxes Grid -->
+<div class="flex justify-between w-full mb-xl gap-sm">
+<!-- Box 1 -->
+<input aria-label="OTP Digit 1" class="w-12 h-14 text-center text-h2 font-h2 text-on-surface bg-surface border border-outline-variant rounded-lg shadow-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all caret-primary" inputmode="numeric" maxlength="1" pattern="[0-9]" type="text"/>
+<!-- Box 2 -->
+<input aria-label="OTP Digit 2" class="w-12 h-14 text-center text-h2 font-h2 text-on-surface bg-surface border border-outline-variant rounded-lg shadow-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all caret-primary" inputmode="numeric" maxlength="1" pattern="[0-9]" type="text"/>
+<!-- Box 3 -->
+<input aria-label="OTP Digit 3" class="w-12 h-14 text-center text-h2 font-h2 text-on-surface bg-surface border border-outline-variant rounded-lg shadow-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all caret-primary" inputmode="numeric" maxlength="1" pattern="[0-9]" type="text"/>
+<!-- Box 4 -->
+<input aria-label="OTP Digit 4" class="w-12 h-14 text-center text-h2 font-h2 text-on-surface bg-surface border border-outline-variant rounded-lg shadow-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all caret-primary" inputmode="numeric" maxlength="1" pattern="[0-9]" type="text"/>
+<!-- Box 5 -->
+<input aria-label="OTP Digit 5" class="w-12 h-14 text-center text-h2 font-h2 text-on-surface bg-surface border border-outline-variant rounded-lg shadow-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all caret-primary" inputmode="numeric" maxlength="1" pattern="[0-9]" type="text"/>
+<!-- Box 6 -->
+<input aria-label="OTP Digit 6" class="w-12 h-14 text-center text-h2 font-h2 text-on-surface bg-surface border border-outline-variant rounded-lg shadow-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all caret-primary" inputmode="numeric" maxlength="1" pattern="[0-9]" type="text"/>
+</div>
+<!-- Primary Action -->
+<button class="w-full h-12 bg-primary text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center hover:bg-on-primary-fixed-variant active:scale-[0.98] transition-all mb-lg shadow-sm" type="submit">
+                Verify OTP
+            </button>
+<!-- Footer / Timer Logic -->
+<p class="text-body-sm font-body-sm text-on-surface-variant text-center">
+                Didn't receive the code? 
+                <button class="text-primary font-label-md text-label-md hover:underline ml-unit disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:no-underline transition-all" disabled="" type="button">
+                    Resend OTP in <span class="font-bold tabular-nums">30s</span>
+</button>
+</p>
+</form>
+</main>
+</body></html>

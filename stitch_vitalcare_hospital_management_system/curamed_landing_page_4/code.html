@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CuraMed - A Legacy of Compassionate Healing</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#380d00",
+                    "bg-main": "#F4F5F7",
+                    "on-secondary-container": "#606365",
+                    "outline": "#737685",
+                    "surface-bright": "#faf8ff",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "text-caption": "#6B778C",
+                    "on-tertiary-fixed-variant": "#812800",
+                    "on-background": "#191b23",
+                    "text-body": "#42526E",
+                    "tertiary-fixed": "#ffdbcf",
+                    "primary-deep": "#0747A6",
+                    "surface-container-high": "#e7e7f2",
+                    "inverse-surface": "#2e3038",
+                    "on-primary-container": "#c4d2ff",
+                    "surface-tint": "#0c56d0",
+                    "on-secondary-fixed": "#191c1e",
+                    "inverse-on-surface": "#f0f0fb",
+                    "on-surface": "#191b23",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#dae2ff",
+                    "surface-container": "#ededf8",
+                    "text-heading": "#172B4D",
+                    "primary-container": "#0052cc",
+                    "on-primary-fixed": "#001848",
+                    "background": "#faf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#a33500",
+                    "primary": "#003d9b",
+                    "surface-container-highest": "#e1e2ec",
+                    "border-gray": "#DFE1E6",
+                    "secondary-container": "#dee0e2",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "secondary-fixed": "#e1e2e4",
+                    "primary-tint": "#DEEBFF",
+                    "surface": "#faf8ff",
+                    "on-secondary": "#ffffff",
+                    "status-error": "#FF5630",
+                    "on-tertiary-container": "#ffc6b2",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "secondary": "#5c5f60",
+                    "outline-variant": "#c3c6d6",
+                    "secondary-fixed-dim": "#c5c6c8",
+                    "surface-container-low": "#f3f3fd",
+                    "status-pending": "#FFAB00",
+                    "surface-variant": "#e1e2ec",
+                    "tertiary-fixed-dim": "#ffb59b",
+                    "on-surface-variant": "#434654",
+                    "tertiary": "#7b2600",
+                    "surface-dim": "#d9d9e4",
+                    "on-secondary-fixed-variant": "#444749",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "status-success": "#36B37E",
+                    "inverse-primary": "#b2c5ff"
+            },
+            "fontFamily": {
+                    "serif": ["Merriweather", "serif"],
+                    "sans": ["Inter", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-family: 'Material Symbols Outlined';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+      }
+      .masonry-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        grid-auto-rows: 10px;
+        gap: 24px;
+      }
+      .masonry-item-short { grid-row-end: span 32; }
+      .masonry-item-long { grid-row-end: span 42; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-sans antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-surface-variant px-6 md:px-20 lg:px-40 py-6">
+<div class="flex items-center gap-3">
+<div class="size-8 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-on-surface text-xl font-bold font-serif">CuraMed</span>
+</div>
+<nav class="hidden md:flex gap-10 items-center">
+<a class="text-on-surface font-medium hover:text-primary transition-colors" href="#">Our Story</a>
+<a class="text-on-surface font-medium hover:text-primary transition-colors" href="#">Specialists</a>
+<a class="text-on-surface font-medium hover:text-primary transition-colors" href="#">Testimonials</a>
+<button class="bg-primary-container text-on-primary px-6 py-2 rounded-lg font-semibold hover:bg-primary transition-all shadow-sm">
+                        Patient Login
+                    </button>
+</nav>
+</header>
+<main class="flex-1">
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-0 min-h-[600px]">
+<div class="lg:col-span-5 flex flex-col justify-center px-6 md:px-20 lg:pl-40 lg:pr-12 py-20 bg-surface-container-lowest">
+<span class="text-primary font-bold tracking-widest uppercase text-xs mb-4">Established 1974</span>
+<h1 class="font-serif text-4xl md:text-5xl lg:text-6xl text-text-heading leading-tight mb-6">
+                            A Legacy of Compassionate Healing
+                        </h1>
+<p class="text-text-body text-lg md:text-xl leading-relaxed mb-8 italic">
+                            "When my son was admitted, it wasn't just the technology that saved him—it was the hands that held ours and the hearts that truly cared." — Maria S., Patient
+                        </p>
+<div class="flex gap-4">
+<button class="bg-primary-container text-on-primary px-8 py-4 rounded-lg font-bold hover:bg-primary transition-all shadow-md">
+                                Read Our Patient Stories
+                            </button>
+</div>
+</div>
+<div class="lg:col-span-7 relative overflow-hidden h-[400px] lg:h-auto">
+<img alt="Warm interaction between a doctor and patient in natural light" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWUKBrQqI2HeSnboTUKJCilJJL8xNO6uDfflfMtUZTXCs7M9XwgasNjAUs_9Nwp-1spWOlYP-NKbPucuJFdwTRTF-7sPAi-MegTF6dC7R17V4JYv6dt-olwBWFd1zHNOCBldJ-Zbzyrvqk7tl6731lDz9dkwIb1RBinwf7dm6xFTsjSmj1kcGQvzu7U3qcz_stkbXkv40U2RTd37V-tfQdRneKyAHoy2zVrvHISuS3JPODrV1XmLI_82s6LPoDhiRrvEanNrWGAKo"/>
+</div>
+</section>
+<section class="max-w-[1200px] mx-auto px-6 py-24">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-serif text-3xl text-text-heading mb-6">Where Technology Meets Humanity</h2>
+<p class="text-text-body leading-relaxed mb-4">
+                                At CuraMed, we believe that the best medical care happens when state-of-the-art diagnostic tools are guided by physicians who take the time to listen. Our specialists don't just see patients; they see neighbors, parents, and friends.
+                            </p>
+<p class="text-text-body leading-relaxed mb-6">
+                                From our automated laboratories to our recovery suites, every square inch of our facility was designed with your peace of mind as the primary blueprint.
+                            </p>
+<a class="text-primary font-bold inline-flex items-center gap-2 hover:underline" href="#">
+                                Learn about our approach <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="bg-primary-tint p-8 rounded-2xl relative">
+<span class="text-5xl font-serif text-primary opacity-20 absolute top-4 left-4">“</span>
+<blockquote class="relative z-10">
+<p class="font-serif text-xl text-primary-deep italic mb-4">
+                                    "I came here for a procedure, but I left feeling like I was part of a family. The nurses in the surgery wing are true angels on earth."
+                                </p>
+<cite class="text-primary font-bold not-italic">— David Richardson, Heart Surgery Survivor</cite>
+</blockquote>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-low py-24 px-6">
+<div class="max-w-[1200px] mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-serif text-4xl text-text-heading mb-4">Our Dedicated Healers</h2>
+<p class="text-text-body max-w-2xl mx-auto italic">Meet the individuals who have dedicated their lives to bringing the legacy of CuraMed to every consultation.</p>
+</div>
+<div class="masonry-grid">
+<div class="masonry-item-short bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="h-48 bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCbE2VpyBhUayAi7JD2vFStj4V2W36DfOAGWJlxfegmWYspIopRG-1kvP8L7fz7CTv9vhij7JWpiTOcsjZQeFYnmjtB2-t0rXYWotnr0fzknyLl-9ii-SU-yHRghrVanb48MaaV3uxf8kPB96NMxSLwMzn4mELUpyicjtKI3Wls2dOzeXeAGBaSqkumTBCfoqiTwLaVSNBhgwRgrnoADNtzOKZLx9h44FLxB_4PYECFSFNC7nwwi564fpGnsQtMaZ_azF2i02tdkbg");'></div>
+<div class="p-6">
+<h3 class="font-serif text-lg font-bold text-text-heading mb-1">Dr. Sarah Jenkins</h3>
+<p class="text-primary text-sm font-semibold uppercase tracking-wide mb-3">Cardiology</p>
+<p class="text-text-body text-sm italic">"Healing starts with listening to the rhythm of the patient's story."</p>
+</div>
+</div>
+<div class="masonry-item-long bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="h-64 bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpTPk8Lo06jvhKguEnPD0m0Vl80d9VoSXfEw5sf1ebWbtB1PTFM4df57pr8M3bukTuiqnnU3zd6A26Dc-h-_xUkRS1A1YCXW7YhCMhpjr4Yp_Wfh-SvrwtT9oSyplPSu4Qc4De5BP6o6lGY9I8wxAtl9VPnyEWVNyyp2P4BOxcoi3cg4Q-B_aiAA59M68vBzMBN6s4TDOJ-YM38V-bDm2N9_bYP9Mbei89B9p2ikKEAEcp_LtEI2x7hsq_XfX5e6iJCZUn4HeQbxE");'></div>
+<div class="p-6">
+<h3 class="font-serif text-lg font-bold text-text-heading mb-1">Dr. Marcus Thorne</h3>
+<p class="text-primary text-sm font-semibold uppercase tracking-wide mb-3">Pediatrics</p>
+<p class="text-text-body text-sm italic">"Working with children requires a gentle touch and a playful spirit. We aren't just doctors; we're their advocates."</p>
+</div>
+</div>
+<div class="masonry-item-short bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="h-48 bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAvov4kxaqfk4UFHWmh6ci_f1NSrktyzZ91uU9C0vLXRX3D3T35tOcVf6AygM4H4ppOwyrsqAqY2VQ2kemgwCYVoR3OZzl-Gh6hPPWxc2-b24eJw3JfrBeaJNLBbPUo6kbvrasPcfhH3TRsSMeSBiZqc41ls3yWMpJSypd1X4IuW_zqKVv_M4XW7Ot531QZKGysxAlYknKrcOnyO7Jd45cqxB8PpprCm7kE1lIcq0xmeZBkZ47aWtTZV4EBxo6_NlNzJqS4BcknFIs");'></div>
+<div class="p-6">
+<h3 class="font-serif text-lg font-bold text-text-heading mb-1">Dr. Emily Chen</h3>
+<p class="text-primary text-sm font-semibold uppercase tracking-wide mb-3">Surgery</p>
+<p class="text-text-body text-sm italic">"Precision in the OR, compassion at the bedside."</p>
+</div>
+</div>
+<div class="masonry-item-long bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="h-64 bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB5Sryy-EPcvsuHGfEAvr2zCfs_MW1f8cQBOpaFxVB-1geOE0PtDfaw8Nvw2C5r5oVQNwYO09s4cm501S3-JNMOMT3cyX1FO_Bvc2QNx5B1YjKHPGfL_9LwwBJW_onRBVtknhrN5n5131eZlp6BNZ0dlmM8ZKYQ1kJACTPjTpWRzi6rTL_cOr33V1LCGZujSg8OILiZGhCt0XBZsOMN1r4gdvliRRawRkzqVYBMB876cPEBz6JgOYKIQr_vEd2veanaM4xj1S945Rg");'></div>
+<div class="p-6">
+<h3 class="font-serif text-lg font-bold text-text-heading mb-1">Dr. Robert Vance</h3>
+<p class="text-primary text-sm font-semibold uppercase tracking-wide mb-3">Neurology</p>
+<p class="text-text-body text-sm italic">"Understanding the complexities of the mind is only possible through deep empathy with the person behind the symptoms."</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-6 max-w-[1200px] mx-auto">
+<h2 class="font-serif text-3xl text-center text-text-heading mb-16">Support At Every Step</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="text-center group">
+<div class="w-16 h-16 mx-auto bg-primary-tint text-primary rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">emergency</span>
+</div>
+<h3 class="font-serif text-xl font-bold mb-4">24/7 Rapid Care</h3>
+<p class="text-text-body text-sm leading-relaxed">Our trauma center is staffed by experts who treat every emergency with urgency and deep human kindness.</p>
+</div>
+<div class="text-center group">
+<div class="w-16 h-16 mx-auto bg-primary-tint text-primary rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">local_pharmacy</span>
+</div>
+<h3 class="font-serif text-xl font-bold mb-4">Integrated Pharmacy</h3>
+<p class="text-text-body text-sm leading-relaxed">No need to travel far. Get your medications right where you were treated, with guidance from caring pharmacists.</p>
+</div>
+<div class="text-center group">
+<div class="w-16 h-16 mx-auto bg-primary-tint text-primary rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">science</span>
+</div>
+<h3 class="font-serif text-xl font-bold mb-4">Diagnostic Lab</h3>
+<p class="text-text-body text-sm leading-relaxed">State-of-the-art testing that provides answers quickly, so your healing journey can begin without delay.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-primary-deep text-on-primary py-16 px-6 md:px-20 lg:px-40">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-white/10 pb-12 mb-12">
+<div>
+<h4 class="font-serif text-xl font-bold mb-6">CuraMed</h4>
+<p class="opacity-80 text-sm leading-relaxed">A legacy of medical excellence, serving our community with heart and science since 1974.</p>
+</div>
+<div>
+<h4 class="font-bold mb-6">Patient Resources</h4>
+<ul class="space-y-3 opacity-80 text-sm">
+<li><a class="hover:underline" href="#">Health Records</a></li>
+<li><a class="hover:underline" href="#">Patient Advocacy</a></li>
+<li><a class="hover:underline" href="#">Financial Assistance</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">Contact Us</h4>
+<p class="opacity-80 text-sm leading-relaxed mb-2">1200 Medical Plaza Way</p>
+<p class="opacity-80 text-sm leading-relaxed">Call: (555) 012-3456</p>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto text-center opacity-60 text-xs">
+                    © 2024 CuraMed Health Systems. All rights reserved. Your privacy is our priority.
+                </div>
+</footer>
+</div>
+</div>
+
+</body></html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arha Hospital</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "on-secondary-container": "#616363",
+                        "surface-dim": "#cedbf2",
+                        "surface-container-highest": "#d7e3fb",
+                        "surface-variant": "#d7e3fb",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f0f3ff",
+                        "primary-container": "#0052cc",
+                        "inverse-primary": "#b2c5ff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-surface": "#101c2d",
+                        "on-surface-variant": "#434654",
+                        "inverse-surface": "#253143",
+                        "on-tertiary-container": "#d2d3d5",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#dfe0e0",
+                        "surface-container": "#e7eeff",
+                        "secondary": "#5d5f5f",
+                        "primary-fixed": "#dae2ff",
+                        "on-background": "#101c2d",
+                        "tertiary-container": "#595b5d",
+                        "on-primary-fixed": "#001848",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#dee9ff",
+                        "tertiary": "#414446",
+                        "error": "#ba1a1a",
+                        "outline": "#737685",
+                        "on-secondary-fixed-variant": "#454747",
+                        "primary": "#003d9b",
+                        "on-tertiary-fixed": "#191c1e",
+                        "surface": "#f9f9ff",
+                        "surface-tint": "#0c56d0",
+                        "outline-variant": "#c3c6d6",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "tertiary-fixed": "#e1e2e4",
+                        "on-primary-container": "#c4d2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "xl": "40px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md docked full-width top-0 sticky z-50 border-b border-slate-100 dark:border-slate-800 shadow-sm shadow-blue-900/5 md:hidden">
+<div class="flex justify-between items-center px-4 h-16 w-full">
+<button aria-label="Menu" class="text-blue-700 dark:text-blue-400 font-sans font-semibold text-lg tracking-tight active:scale-95 duration-150 p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<div class="text-xl font-bold text-blue-700 dark:text-blue-400 tracking-tighter">Arha Hospital</div>
+<button aria-label="Call" class="text-blue-700 dark:text-blue-400 font-sans font-semibold text-lg tracking-tight active:scale-95 duration-150 p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">call</span>
+</button>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative h-[530px] min-h-[400px] flex items-end pb-12 px-gutter" data-alt="Female doctor in white coat smiling softly, brightly lit modern clinic background, cinematic lighting, medical professional theme" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKNvxnSajO13ASz93F324iauGLxlT-tOfVWeGPzkSzhPdWvMwatnZ4I4uUc5lMGmby9s9rC05WMqrmVr-hejaoetx-0gqkvnmPuMSLw0sq1RTAf0w16cSMONrdC_IqqJ3BJJK9b0JKmFe4kkzGKwt-N7HVwbiNQ7ktESm9pCr_GYMcxdOVkjGpu2ksW5ikNRZaU_FkVb6wEwXD10Ib2Oiu1GQRAcASdoS53d3N2rPCO4GtrkQD1MN7R4bhgC6gy0ueTIZpiriy3VE'); background-size: cover; background-position: center;">
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/90 via-on-background/40 to-transparent"></div>
+<div class="relative z-10 w-full text-center">
+<h1 class="font-h1 text-h1 text-white mb-sm">Arha Hospital</h1>
+<p class="font-body-lg text-body-lg text-white/90 mb-lg">Caring for Life</p>
+<div class="flex flex-col gap-sm">
+<button class="bg-primary-container text-on-primary w-full h-[48px] rounded-lg font-label-md text-label-md shadow-[0_4px_12px_rgba(0,82,204,0.15)] flex items-center justify-center">
+                        Book Appointment
+                    </button>
+<button class="bg-surface-container text-primary w-full h-[48px] rounded-lg font-label-md text-label-md flex items-center justify-center border border-outline-variant/30">
+                        Login / Sign Up
+                    </button>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-xl px-gutter bg-surface">
+<div class="mb-lg">
+<h2 class="font-h2 text-h2 text-on-surface mb-sm">About Us</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">We are committed to providing world-class healthcare with empathy and clinical precision. Our team of experts is dedicated to your well-being.</p>
+</div>
+<div class="rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,82,204,0.08)] bg-white">
+<img alt="Doctor consulting with a patient in a modern, bright office, soft lighting, empathetic medical interaction" class="w-full h-48 object-cover" data-alt="Doctor consulting with a patient in a modern, bright office, soft lighting, empathetic medical interaction" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSAG3vd4xGYr2sD5oj03p4DimlbpBnmbflXDJ1A-J0M-HaD88HlvyDWo4QpdMJZoxlNfxXeldW34jeEsgnOCYykVrH1OxMlwV5k1gUFnasp0pkJkvGdt40wr1H9f78E3CN_iOQj7iGmQr_t8oy7z4pkpClI4sYTmGBeftkLZG6dHVpg80ZBsYeckYT8ifqMfO3q9ccNkM9xodwt5DcXz7hBv6x0Y-5PqatruYB9Z0IF84AhLY02cnng-z7l5vh_HOnm_Fwt-j5MXA"/>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-xl px-gutter bg-background">
+<h2 class="font-h2 text-h2 text-on-surface mb-lg">Our Services</h2>
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,82,204,0.08)] border border-outline-variant/20 flex flex-col items-center text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center mb-sm text-primary">
+<span class="material-symbols-outlined text-[24px]">stethoscope</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface">General Consultation</h3>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,82,204,0.08)] border border-outline-variant/20 flex flex-col items-center text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center mb-sm text-primary">
+<span class="material-symbols-outlined text-[24px]">radiology</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface">X-ray &amp; Imaging</h3>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,82,204,0.08)] border border-outline-variant/20 flex flex-col items-center text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center mb-sm text-primary">
+<span class="material-symbols-outlined text-[24px]">bloodtype</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface">BP/Sugar Test</h3>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,82,204,0.08)] border border-outline-variant/20 flex flex-col items-center text-center">
+<div class="w-12 h-12 rounded-full bg-error-container flex items-center justify-center mb-sm text-error">
+<span class="material-symbols-outlined text-[24px]">emergency</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface">Emergency Care</h3>
+</div>
+</div>
+</section>
+<!-- Doctors Section -->
+<section class="py-xl px-gutter bg-surface">
+<h2 class="font-h2 text-h2 text-on-surface mb-lg">Our Specialists</h2>
+<div class="flex flex-col gap-md">
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,82,204,0.08)] border border-outline-variant/20 flex items-center gap-md">
+<img alt="Male doctor in scrubs with arms crossed, professional medical portrait, clean bright background" class="w-16 h-16 rounded-full object-cover" data-alt="Male doctor in scrubs with arms crossed, professional medical portrait, clean bright background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf36FJbxjJi1EQS3fzrfNrGLQ5hTwl4ltQFeCfqShSl4hP_OL1fpDbfpfKgES1b_IOoJ0ZETYtUlmCRORL5jX7rqBBGEbQdd5Jo58fui3eIhU8ENxYqw8CevAFlWAziDh9hJvvOZw7L2JTMl7fMpUymCo0x2Ynx6cUrw8Zn_SOIVY37XsILWxVRnzsqfOF4eMV7amVQ_DkB5LOQkKhG37K6lul-Y-XT7NocKphvdXI82tv1yCjxDFicxCriAKJ47UC5pWNJMdY0u4"/>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface">Dr. Rahul Sharma</h3>
+<p class="font-body-sm text-body-sm text-primary">Cardiologist</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,82,204,0.08)] border border-outline-variant/20 flex items-center gap-md">
+<img alt="Female doctor looking at camera smiling, professional medical portrait, clean bright background" class="w-16 h-16 rounded-full object-cover" data-alt="Female doctor looking at camera smiling, professional medical portrait, clean bright background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq_BeSUPRDFx1k_1DHNqVXFngE7vFKIll1P5aRxSPJrHmzZ5n_9xi7dLqHz_hHVryol_QMdeR8jQwXOF2qaP9y-Fa6OmF7-YoiO53e4Nt4mjcWiD9GOe8cBwzKCgcbcP6XhQaqOuYQjFLYPFxYF8MNsPLhucKFS9RD9kTuOO-_NrJedr3BAEtbteQ-W3wnxv2lmNFvvMiHOMiTTgvPTWClaBuNG_Kq7TNKpupBfs3Ri9fNo7s8lIHfBfgGtE1cdxI3vZqg38Ax2gI"/>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface">Dr. Priya Patel</h3>
+<p class="font-body-sm text-body-sm text-primary">Neurologist</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Facilities Section -->
+<section class="py-xl px-gutter bg-background">
+<h2 class="font-h2 text-h2 text-on-surface mb-lg">Facilities</h2>
+<div class="flex overflow-x-auto snap-x snap-mandatory gap-md pb-md hide-scrollbar">
+<div class="min-w-[280px] snap-center bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,82,204,0.08)] border border-outline-variant/20">
+<img alt="Modern clean laboratory with microscopes and scientific equipment, bright fluorescent lighting" class="w-full h-40 object-cover" data-alt="Modern clean laboratory with microscopes and scientific equipment, bright fluorescent lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNjjllWuTqjgJFpfb-MtmaCLMHq8uaxyYNEeABJXY9Mp-6LWBjBqqxE679X6BQN3N-xswqPIoPqK4-YYsBsa_cRV1FhbZ5Bt68Z3MIsxNCPfkn3uMn0EozB3qazaMyrR5RXiHAsxiuLBGlSPXN2Ae2Uqtu_4fX27XL8hAefcDngnJgv359eQldNcF4Htd-znRBzqbPCU8wDl3yFsVxzzRsUSNnBqhHYnHZIR14-eWSbpMezaChJseG_HHoJ1BDE4UWutBhxz9feAA"/>
+<div class="p-md">
+<h3 class="font-label-md text-label-md text-on-surface">Advanced Lab</h3>
+</div>
+</div>
+<div class="min-w-[280px] snap-center bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,82,204,0.08)] border border-outline-variant/20">
+<img alt="High-tech MRI scanning machine in a pristine medical room, cool blue clinical lighting" class="w-full h-40 object-cover" data-alt="High-tech MRI scanning machine in a pristine medical room, cool blue clinical lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFpN-eQVPM-GNdHbHGjqN-DQ76Cde_5DIBO5Ae8LFn01EGXZZEr7KoX6bU9K6eRbPOEzoR0WGPs735MXMTuXuyLrXkAnb60co2WjxopKwojirXavuYphfGs4to_XL5v93U_5jykPHhXB-rpWnOTVAq0WOa_IIQK0u7MA6SQ38UtzIEs4A2s0cqwflTLiEyT0-rm4jUMg9yLBrbgN7Ag_c41sQzaOfIwADaxc4DCT68LDVNJCsY6Ai7eiTb95jRz0qPVkOBcrhffrI"/>
+<div class="p-md">
+<h3 class="font-label-md text-label-md text-on-surface">Radiology Dept.</h3>
+</div>
+</div>
+<div class="min-w-[280px] snap-center bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,82,204,0.08)] border border-outline-variant/20">
+<img alt="Organized pharmacy shelves filled with medication boxes, clean well-lit interior" class="w-full h-40 object-cover" data-alt="Organized pharmacy shelves filled with medication boxes, clean well-lit interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUG8avPMQjedXQY58wXvYcHObTgBIIhna9P0qFv0DdlMI_ELX-T1EpYa4mJdxnkRLeSeJWyQVi_Bve1BSQk3khlHhdfB7XHOMF1GfNsNLtX7xwX0VHdv2RrMUw2c29pKo010-xnFAPa_p51jrFMjIH3mcJC_V_ICDKNqyxjIvIyykeMoOYWxDzrCPVxn_chiqwuscUoDoKyBhanoqhRNPfurYbMZ_h56M_1bsCEbxPcqo_dZZZXt1U_VhjrGT_hRZ-8ZRL5e-siY0"/>
+<div class="p-md">
+<h3 class="font-label-md text-label-md text-on-surface">24/7 Pharmacy</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-xl px-gutter bg-surface">
+<h2 class="font-h2 text-h2 text-on-surface mb-lg">Contact Us</h2>
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_12px_rgba(0,82,204,0.08)] border border-outline-variant/20 mb-md">
+<div class="flex items-start gap-sm mb-sm">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">123 Health Avenue, Medical District, Cityville, State 12345</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">call</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">+1 (555) 123-4567</p>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden h-48 bg-surface-container-high" data-location="Cityville" style="">
+<!-- Placeholder for Google Map -->
+<div class="w-full h-full flex items-center justify-center bg-surface-variant">
+<span class="material-symbols-outlined text-[48px] text-outline">map</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flat no-shadows flex flex-col items-center py-12 px-6 space-y-6 w-full text-center mt-auto md:hidden">
+<div class="font-bold text-slate-900 dark:text-white mb-4 text-lg">Arha Hospital</div>
+<div class="flex flex-wrap justify-center gap-x-4 gap-y-2">
+<a class="font-sans text-sm text-slate-500 hover:text-blue-600 hover:text-blue-700 dark:hover:text-blue-400 transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-sans text-sm text-slate-500 hover:text-blue-600 hover:text-blue-700 dark:hover:text-blue-400 transition-colors opacity-80 hover:opacity-100" href="#">Patient Rights</a>
+<a class="font-sans text-sm text-slate-500 hover:text-blue-600 hover:text-blue-700 dark:hover:text-blue-400 transition-colors opacity-80 hover:opacity-100" href="#">Terms of Use</a>
+<a class="font-sans text-sm text-slate-500 hover:text-blue-600 hover:text-blue-700 dark:hover:text-blue-400 transition-colors opacity-80 hover:opacity-100" href="#">Contact Us</a>
+</div>
+<p class="font-sans text-sm text-slate-500 dark:text-slate-400 mt-6">© 2024 Arha Hospital. Clinical Excellence.</p>
+</footer>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

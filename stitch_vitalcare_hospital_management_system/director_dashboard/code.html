@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CuraMed HMS - Director Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#003d9b",
+                        "surface-tint": "#0c56d0",
+                        "surface-variant": "#e1e2ec",
+                        "status-success": "#36B37E",
+                        "primary-container": "#0052cc",
+                        "on-tertiary-fixed": "#380d00",
+                        "status-error": "#FF5630",
+                        "status-pending": "#FFAB00",
+                        "tertiary-container": "#a33500",
+                        "text-heading": "#172B4D",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#191b23",
+                        "background": "#faf8ff",
+                        "secondary-fixed-dim": "#c5c6c8",
+                        "on-surface": "#191b23",
+                        "on-secondary-fixed-variant": "#444749",
+                        "text-body": "#42526E",
+                        "primary-deep": "#0747A6",
+                        "outline": "#737685",
+                        "on-error-container": "#93000a",
+                        "text-caption": "#6B778C",
+                        "inverse-surface": "#2e3038",
+                        "inverse-primary": "#b2c5ff",
+                        "secondary-container": "#dee0e2",
+                        "surface-container-high": "#e7e7f2",
+                        "tertiary": "#7b2600",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "surface-container-highest": "#e1e2ec",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dae2ff",
+                        "bg-main": "#F4F5F7",
+                        "on-primary-container": "#c4d2ff",
+                        "surface": "#faf8ff",
+                        "surface-container": "#ededf8",
+                        "border-gray": "#DFE1E6",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#434654",
+                        "outline-variant": "#c3c6d6",
+                        "tertiary-fixed": "#ffdbcf",
+                        "primary-tint": "#DEEBFF",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "secondary": "#5c5f60",
+                        "on-tertiary-fixed-variant": "#812800",
+                        "secondary-fixed": "#e1e2e4",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#191c1e",
+                        "surface-dim": "#d9d9e4",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "on-secondary-container": "#606365",
+                        "inverse-on-surface": "#f0f0fb",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001848",
+                        "on-tertiary-container": "#ffc6b2",
+                        "surface-container-low": "#f3f3fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "lg": "32px",
+                        "base": "4px",
+                        "md": "24px",
+                        "xs": "8px",
+                        "gutter": "24px",
+                        "sm": "16px",
+                        "xl": "48px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "button": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "button": ["14px", { "lineHeight": "1", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-text-body font-body-lg flex min-h-screen antialiased">
+<!-- Shared Component: SideNavBar -->
+<aside class="bg-white dark:bg-slate-900 font-inter text-[13px] font-medium border-r border-slate-200 dark:border-slate-800 transition-all duration-200 ease-in-out fixed left-0 top-0 bottom-0 flex flex-col z-50 h-full w-64 text-blue-600 dark:text-blue-400">
+<!-- Header -->
+<div class="h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-800 shrink-0 gap-3">
+<div class="w-8 h-8 rounded bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined icon-filled">local_hospital</span>
+</div>
+<div class="flex flex-col">
+<span class="text-2xl font-black text-blue-600 dark:text-blue-400 tracking-tight leading-none">CuraMed</span>
+<span class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mt-0.5">Medical System</span>
+</div>
+</div>
+<!-- Main Navigation Tabs -->
+<nav class="flex-1 py-4 overflow-y-auto flex flex-col gap-1">
+<a class="bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border-r-4 border-blue-600 flex items-center px-6 py-3" href="#">
+<span class="material-symbols-outlined mr-3 text-lg">dashboard</span>
+                Dashboard
+            </a>
+<a class="text-slate-500 dark:text-slate-400 flex items-center px-6 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-blue-400" href="#">
+<span class="material-symbols-outlined mr-3 text-lg">person_search</span>
+                Patients
+            </a>
+<a class="text-slate-500 dark:text-slate-400 flex items-center px-6 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-blue-400" href="#">
+<span class="material-symbols-outlined mr-3 text-lg">calendar_month</span>
+                Appointments
+            </a>
+<a class="text-slate-500 dark:text-slate-400 flex items-center px-6 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-blue-400" href="#">
+<span class="material-symbols-outlined mr-3 text-lg">medical_information</span>
+                Medical Records
+            </a>
+<a class="text-slate-500 dark:text-slate-400 flex items-center px-6 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-blue-400" href="#">
+<span class="material-symbols-outlined mr-3 text-lg">inventory_2</span>
+                Inventory
+            </a>
+<a class="text-slate-500 dark:text-slate-400 flex items-center px-6 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-blue-400" href="#">
+<span class="material-symbols-outlined mr-3 text-lg">badge</span>
+                Staff
+            </a>
+</nav>
+<!-- Footer Navigation Tabs -->
+<div class="border-t border-slate-200 dark:border-slate-800 py-4 shrink-0 flex flex-col gap-1">
+<a class="text-slate-500 dark:text-slate-400 flex items-center px-6 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-blue-400" href="#">
+<span class="material-symbols-outlined mr-3 text-lg">contact_support</span>
+                Support
+            </a>
+<a class="text-slate-500 dark:text-slate-400 flex items-center px-6 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-blue-600 dark:hover:text-blue-400" href="#">
+<span class="material-symbols-outlined mr-3 text-lg">settings</span>
+                Settings
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 ml-[264px] flex flex-col min-w-0">
+<!-- Shared Component: TopNavBar -->
+<header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 shadow-sm shadow-black/5 flex justify-between items-center h-16 px-6 w-full sticky top-0 z-40 text-blue-600 dark:text-blue-400 font-inter text-sm antialiased active:opacity-80 transition-all duration-150">
+<div class="flex items-center gap-4 flex-1">
+<span class="text-xl font-bold text-blue-600 dark:text-blue-400 tracking-tight">CuraMed HMS</span>
+<div class="relative max-w-md w-full ml-8 hidden md:block text-slate-500">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-lg">search</span>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all outline-none" placeholder="Search records, staff, or patients..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-px h-6 bg-slate-200 mx-2"></div>
+<button class="flex items-center gap-2 pl-2 hover:opacity-80 transition-opacity">
+<img alt="Admin User Profile Avatar" class="w-8 h-8 rounded-full border border-slate-200 object-cover" data-alt="close up professional headshot of a female hospital administrator with dark hair in a well-lit office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1nx0QGJbpeymU_zGFAKQw-31IGYrWPvidSB0R6UQzJr-jVRMnsR69RSlC8rGw7TpzAJwzdmkLCZfV2xhMcfHAHxX4VLMtV3oH3GovTHvlM8vz-w8K7na7EvU5T1Fio1659l799i3D_3yvLe6ESJmxl9t1piyc_jW0pT09Jm0AxnXph1rel8LZOLLb8SLZTlC9MCbwJOfCB25bqQVK6NvIELXjMfeUdJvWuWalRrTC11oW_VZ0IO3XLD4buiGZ8jmL_OcHeaTKi0E"/>
+<div class="flex flex-col text-left hidden sm:flex">
+<span class="text-sm font-semibold text-slate-800 leading-tight">Sarah Jenkins</span>
+<span class="text-[11px] text-slate-500 leading-tight">Director</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 ml-1">arrow_drop_down</span>
+</button>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 p-lg flex flex-col gap-lg bg-bg-main overflow-x-hidden">
+<!-- Page Header -->
+<div class="flex flex-col gap-xs">
+<h1 class="font-h1 text-h1 text-text-heading">Director Overview</h1>
+<p class="font-body-lg text-body-lg text-text-body">Monitor facility metrics and manage hospital staff directories.</p>
+</div>
+<!-- Overview Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-border-gray shadow-[0_4px_12px_rgba(0,0,0,0.02)] flex items-start justify-between relative overflow-hidden group">
+<div class="flex flex-col gap-sm relative z-10">
+<span class="font-h3 text-h3 text-text-heading">Total Doctors</span>
+<div class="flex items-baseline gap-2">
+<span class="font-h1 text-[40px] font-bold text-primary">142</span>
+<span class="font-caption text-caption text-status-success flex items-center"><span class="material-symbols-outlined text-[14px]">trending_up</span> +4 this month</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-lg bg-primary-tint flex items-center justify-center text-primary-deep relative z-10">
+<span class="material-symbols-outlined icon-filled text-2xl">stethoscope</span>
+</div>
+<!-- Decorative subtle gradient -->
+<div class="absolute -right-10 -bottom-10 w-32 h-32 bg-primary-tint/50 rounded-full blur-2xl group-hover:bg-primary-tint transition-colors duration-500"></div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-border-gray shadow-[0_4px_12px_rgba(0,0,0,0.02)] flex items-start justify-between relative overflow-hidden group">
+<div class="flex flex-col gap-sm relative z-10">
+<span class="font-h3 text-h3 text-text-heading">Nursing &amp; Support</span>
+<div class="flex items-baseline gap-2">
+<span class="font-h1 text-[40px] font-bold text-text-heading">384</span>
+<span class="font-caption text-caption text-text-caption">Active Staff</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-text-heading relative z-10">
+<span class="material-symbols-outlined icon-filled text-2xl">groups</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-border-gray shadow-[0_4px_12px_rgba(0,0,0,0.02)] flex items-start justify-between relative overflow-hidden group">
+<div class="flex flex-col gap-sm relative z-10">
+<span class="font-h3 text-h3 text-text-heading">Admitted Patients</span>
+<div class="flex items-baseline gap-2">
+<span class="font-h1 text-[40px] font-bold text-text-heading">891</span>
+<span class="font-caption text-caption text-status-pending flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_right_alt</span> 85% Capacity</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-text-heading relative z-10">
+<span class="material-symbols-outlined icon-filled text-2xl">bed</span>
+</div>
+</div>
+</div>
+<!-- Management Section: Bento Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<!-- Add Staff Form (Left Column) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl border border-border-gray shadow-[0_4px_12px_rgba(0,0,0,0.03)] flex flex-col overflow-hidden">
+<div class="p-md border-b border-border-gray bg-surface-bright flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-tint flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+</div>
+<h2 class="font-h3 text-h3 text-text-heading">Onboard Staff</h2>
+</div>
+<form class="p-md flex flex-col gap-sm">
+<div class="flex flex-col gap-xs">
+<label class="font-body-sm text-body-sm font-semibold text-text-heading">Full Name</label>
+<input class="w-full rounded-lg border-border-gray bg-surface px-3 py-2 font-body-sm text-text-body focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" placeholder="Dr. Jane Doe" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-body-sm text-body-sm font-semibold text-text-heading">Contact Phone</label>
+<input class="w-full rounded-lg border-border-gray bg-surface px-3 py-2 font-body-sm text-text-body focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-body-sm text-body-sm font-semibold text-text-heading">Role</label>
+<select class="w-full rounded-lg border-border-gray bg-surface px-3 py-2 font-body-sm text-text-body focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow">
+<option>Attending Physician</option>
+<option>Specialist</option>
+<option>Head Nurse</option>
+<option>Administrator</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-body-sm text-body-sm font-semibold text-text-heading">Department / Specialization</label>
+<input class="w-full rounded-lg border-border-gray bg-surface px-3 py-2 font-body-sm text-text-body focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" placeholder="e.g. Cardiology" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-body-sm text-body-sm font-semibold text-text-heading">Consultation Fee ($)</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-text-caption font-body-sm">$</span>
+<input class="w-full rounded-lg border-border-gray bg-surface pl-8 pr-3 py-2 font-body-sm text-text-body focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" placeholder="150.00" type="number"/>
+</div>
+</div>
+<button class="mt-4 w-full bg-primary hover:bg-primary-deep text-on-primary font-button text-button py-3 rounded-lg transition-colors flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+                            Register Staff Member
+                        </button>
+</form>
+</div>
+<!-- Directory Table (Right Column) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl border border-border-gray shadow-[0_4px_12px_rgba(0,0,0,0.03)] flex flex-col overflow-hidden">
+<div class="p-md border-b border-border-gray flex items-center justify-between bg-surface-bright">
+<div class="flex items-center gap-3">
+<h2 class="font-h3 text-h3 text-text-heading">Medical Directory</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-text-caption font-caption text-[11px]">Active Personnel</span>
+</div>
+<button class="text-primary hover:text-primary-deep font-button text-button flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[700px]">
+<thead>
+<tr class="border-b border-border-gray bg-surface">
+<th class="py-3 px-md font-caption text-caption text-text-caption uppercase tracking-wider font-semibold">Practitioner</th>
+<th class="py-3 px-md font-caption text-caption text-text-caption uppercase tracking-wider font-semibold">Specialty &amp; Role</th>
+<th class="py-3 px-md font-caption text-caption text-text-caption uppercase tracking-wider font-semibold">Base Fee</th>
+<th class="py-3 px-md font-caption text-caption text-text-caption uppercase tracking-wider font-semibold text-right">System Access</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-text-heading">
+<tr class="border-b border-border-gray hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-text-heading font-semibold">MC</div>
+<div class="flex flex-col">
+<span class="font-semibold text-text-heading">Dr. Marcus Chen</span>
+<span class="text-text-caption font-caption text-caption">+1 (555) 234-5678</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-md">
+<div class="flex flex-col">
+<span>Neurology</span>
+<span class="text-text-caption font-caption text-caption">Senior Specialist</span>
+</div>
+</td>
+<td class="py-4 px-md font-semibold text-text-heading">$250.00</td>
+<td class="py-4 px-md text-right">
+<button class="bg-primary-tint text-primary-deep hover:bg-primary-fixed hover:text-primary font-button text-button px-3 py-1.5 rounded transition-colors inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[16px]">lock_reset</span>
+                                            Reset Password
+                                        </button>
+</td>
+</tr>
+<tr class="border-b border-border-gray hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-text-heading font-semibold">AS</div>
+<div class="flex flex-col">
+<span class="font-semibold text-text-heading">Dr. Amina Patel</span>
+<span class="text-text-caption font-caption text-caption">+1 (555) 876-5432</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-md">
+<div class="flex flex-col">
+<span>Pediatrics</span>
+<span class="text-text-caption font-caption text-caption">Attending</span>
+</div>
+</td>
+<td class="py-4 px-md font-semibold text-text-heading">$180.00</td>
+<td class="py-4 px-md text-right">
+<button class="bg-primary-tint text-primary-deep hover:bg-primary-fixed hover:text-primary font-button text-button px-3 py-1.5 rounded transition-colors inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[16px]">lock_reset</span>
+                                            Reset Password
+                                        </button>
+</td>
+</tr>
+<tr class="border-b border-border-gray hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-text-heading font-semibold">RW</div>
+<div class="flex flex-col">
+<span class="font-semibold text-text-heading">Dr. Robert Wilson</span>
+<span class="text-text-caption font-caption text-caption">+1 (555) 345-6789</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-md">
+<div class="flex flex-col">
+<span>Orthopedics</span>
+<span class="text-text-caption font-caption text-caption">Surgeon</span>
+</div>
+</td>
+<td class="py-4 px-md font-semibold text-text-heading">$320.00</td>
+<td class="py-4 px-md text-right">
+<button class="bg-primary-tint text-primary-deep hover:bg-primary-fixed hover:text-primary font-button text-button px-3 py-1.5 rounded transition-colors inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[16px]">lock_reset</span>
+                                            Reset Password
+                                        </button>
+</td>
+</tr>
+<tr class="border-b border-border-gray hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-text-heading font-semibold">LK</div>
+<div class="flex flex-col">
+<span class="font-semibold text-text-heading">Nurse Lisa Kumar</span>
+<span class="text-text-caption font-caption text-caption">+1 (555) 901-2345</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-md">
+<div class="flex flex-col">
+<span>Emergency ER</span>
+<span class="text-text-caption font-caption text-caption">Head Nurse</span>
+</div>
+</td>
+<td class="py-4 px-md text-text-caption italic">N/A</td>
+<td class="py-4 px-md text-right">
+<button class="bg-primary-tint text-primary-deep hover:bg-primary-fixed hover:text-primary font-button text-button px-3 py-1.5 rounded transition-colors inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[16px]">lock_reset</span>
+                                            Reset Password
+                                        </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md border-t border-border-gray flex justify-between items-center bg-surface-bright text-text-caption font-body-sm text-body-sm">
+<span>Showing 1-4 of 142 Staff Members</span>
+<div class="flex items-center gap-2">
+<button class="p-1 hover:text-text-heading transition-colors" disabled=""><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-1 hover:text-text-heading transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

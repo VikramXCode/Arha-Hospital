@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Staff Management - Hospital Management System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#e1e2e4",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f9f9ff",
+                      "on-surface": "#101c2d",
+                      "outline-variant": "#c3c6d6",
+                      "on-surface-variant": "#434654",
+                      "tertiary": "#414446",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "on-primary-container": "#c4d2ff",
+                      "secondary": "#5d5f5f",
+                      "outline": "#737685",
+                      "on-secondary-container": "#616363",
+                      "primary-container": "#0052cc",
+                      "inverse-surface": "#253143",
+                      "surface-container": "#e7eeff",
+                      "inverse-on-surface": "#ebf1ff",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "on-primary-fixed": "#001848",
+                      "on-tertiary": "#ffffff",
+                      "primary": "#003d9b",
+                      "surface-container-low": "#f0f3ff",
+                      "inverse-primary": "#b2c5ff",
+                      "tertiary-fixed-dim": "#c5c6c8",
+                      "on-background": "#101c2d",
+                      "on-secondary-fixed-variant": "#454747",
+                      "background": "#f9f9ff",
+                      "tertiary-container": "#595b5d",
+                      "surface": "#f9f9ff",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#dfe0e0",
+                      "surface-variant": "#d7e3fb",
+                      "surface-dim": "#cedbf2",
+                      "secondary-fixed": "#e2e2e2",
+                      "surface-container-high": "#dee9ff",
+                      "on-tertiary-container": "#d2d3d5",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#0c56d0",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "on-primary-fixed-variant": "#0040a2",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "surface-container-highest": "#d7e3fb",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#dae2ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "sm": "8px",
+                      "container-margin": "16px",
+                      "xl": "40px",
+                      "unit": "4px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "h1": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "h3": [
+                              "Inter"
+                      ],
+                      "h2": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "h1": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "h3": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "h2": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 border-r border-outline-variant fixed left-0 top-0 bg-surface shadow-[4px_0_24px_rgba(0,82,204,0.04)] flex flex-col py-lg z-40 hidden md:flex">
+<div class="px-lg mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-h3 font-h3">
+                MA
+            </div>
+<div>
+<h1 class="text-primary font-h3 text-h3 tracking-tight">MediAdmin</h1>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Director Portal</p>
+</div>
+</div>
+<ul class="flex flex-col gap-sm px-md flex-1">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg bg-surface-container-high text-primary border-l-4 border-primary font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined filled">badge</span>
+                    Staff Management
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">lab_research</span>
+                    Test Management
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">payments</span>
+                    Fees Management
+                </a>
+</li>
+<li class="mt-auto">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="h-16 border-b border-outline-variant sticky top-0 z-30 bg-surface/80 backdrop-blur-md flex items-center justify-between px-lg shadow-sm">
+<div class="flex items-center gap-md md:hidden">
+<button class="text-on-surface-variant p-sm rounded-lg hover:bg-surface-container-high">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-h3 text-h3 text-primary">MediAdmin</h2>
+</div>
+<div class="hidden md:flex items-center text-on-surface-variant font-label-md text-label-md">
+                Hospital Management System
+            </div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant p-sm rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant p-sm rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="hidden md:flex items-center gap-md pl-lg border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">Director Mode</p>
+</div>
+<img alt="Director Profile" class="w-10 h-10 rounded-full object-cover border-2 border-surface-container-high" data-alt="Professional headshot of a medical director in a bright clinical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVEZ8PIRH_hTiareRtkPa1eQNu5VhTfw7vWNfDn16V1w3hdMHDLjpGB8doIDoT6VwOla32jqglOH-UJg2Dh5kaVxgQ1BY0DbeZMYI9Q00SVBUAu0H3BwtXUFK7OO4Jl8xH51kh5KpEHJZ8FAVevUo1Ua--IY46ilFEpRBptmaEDME_Gadv49oTtBcemfQh_lx-v1BHiDlRRaHn7STL5EvcJ9JRfdIQ4eJjsUHlL_VoRxCUN6PF2prZ_fwOdfGdHNO-h5LXpK-xKlc"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-lg md:p-xl max-w-[1400px] w-full mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-lg mb-xl">
+<div>
+<h1 class="font-h1 text-h1 text-on-background mb-unit">Staff Management</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Manage hospital personnel, roles, and access credentials.</p>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-lg py-3 rounded-lg shadow-sm hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-sm justify-center min-w-[140px]">
+<span class="material-symbols-outlined">person_add</span>
+                    Add Staff
+                </button>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Main List Area -->
+<div class="lg:col-span-2 space-y-lg">
+<!-- Search & Filter Bar -->
+<div class="bg-surface rounded-xl p-md shadow-sm border border-outline-variant flex flex-col md:flex-row gap-md">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-xl pr-md py-2 bg-surface-bright border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md" placeholder="Search by name, phone, or ID..." type="text"/>
+</div>
+<div class="flex gap-sm">
+<select class="bg-surface-bright border border-outline-variant rounded-lg px-md py-2 focus:border-primary focus:ring-1 focus:ring-primary outline-none font-body-md text-body-md min-w-[120px]">
+<option value="">All Roles</option>
+<option value="doctor">Doctor</option>
+<option value="receptionist">Receptionist</option>
+<option value="medical">Medical</option>
+<option value="pharmacy">Pharmacy</option>
+</select>
+<button class="bg-surface-bright border border-outline-variant rounded-lg px-md py-2 hover:bg-surface-container-high transition-colors text-on-surface-variant flex items-center gap-sm">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Staff Table -->
+<div class="bg-surface rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-md py-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Name</th>
+<th class="px-md py-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Role</th>
+<th class="px-md py-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Phone</th>
+<th class="px-md py-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-md py-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 text-primary flex items-center justify-center font-label-md text-label-md">
+                                                    SJ
+                                                </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Dr. Sarah Jenkins</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">EMP-2041</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-1 rounded-full bg-primary-container/10 text-primary font-label-sm text-label-sm border border-primary/20">
+                                                Doctor
+                                            </span>
+</td>
+<td class="px-md py-md font-body-sm text-body-sm text-on-surface-variant">+1 (555) 123-4567</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center gap-xs text-green-700 bg-green-50 px-sm py-1 rounded-full font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> Active
+                                            </span>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-on-surface-variant hover:text-primary p-xs rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 text-tertiary-container flex items-center justify-center font-label-md text-label-md">
+                                                    MR
+                                                </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Michael Ross</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">EMP-2042</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-1 rounded-full bg-tertiary-container/10 text-tertiary-container font-label-sm text-label-sm border border-tertiary-container/20">
+                                                Pharmacy
+                                            </span>
+</td>
+<td class="px-md py-md font-body-sm text-body-sm text-on-surface-variant">+1 (555) 234-5678</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center gap-xs text-green-700 bg-green-50 px-sm py-1 rounded-full font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> Active
+                                            </span>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-on-surface-variant hover:text-primary p-xs rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/50 text-on-secondary-container flex items-center justify-center font-label-md text-label-md">
+                                                    EL
+                                                </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Emma Lawson</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">EMP-2043</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-1 rounded-full bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm border border-secondary-container">
+                                                Receptionist
+                                            </span>
+</td>
+<td class="px-md py-md font-body-sm text-body-sm text-on-surface-variant">+1 (555) 345-6789</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center gap-xs text-amber-700 bg-amber-50 px-sm py-1 rounded-full font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span> On Leave
+                                            </span>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-on-surface-variant hover:text-primary p-xs rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="bg-surface-container-low px-md py-sm border-t border-outline-variant flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Showing 1 to 3 of 42 entries</span>
+<div class="flex gap-xs">
+<button class="p-xs rounded hover:bg-surface-container disabled:opacity-50" disabled=""><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+<button class="p-xs rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add Staff Form Panel (Simulated open state for context) -->
+<div class="lg:col-span-1">
+<div class="bg-surface rounded-xl shadow-sm border border-outline-variant p-lg sticky top-24">
+<div class="flex items-center justify-between mb-lg border-b border-outline-variant pb-sm">
+<h3 class="font-h3 text-h3 text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">person_add</span>
+                                Add New Staff
+                            </h3>
+</div>
+<form class="space-y-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-xs">Full Name</label>
+<input class="w-full px-md py-2 bg-surface-bright border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md text-on-surface placeholder:text-outline" placeholder="e.g. John Doe" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-xs">Phone Number</label>
+<input class="w-full px-md py-2 bg-surface-bright border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md text-on-surface placeholder:text-outline" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-xs">Role Designation</label>
+<select class="w-full px-md py-2 bg-surface-bright border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md text-on-surface appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23737685%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-[length:20px] bg-[right_12px_center] bg-no-repeat pr-xl">
+<option disabled="" selected="" value="">Select a role...</option>
+<option value="doctor">Doctor</option>
+<option value="receptionist">Receptionist</option>
+<option value="medical">Medical Staff</option>
+<option value="pharmacy">Pharmacy</option>
+</select>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant/50 mt-lg">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-xs">info</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">System Credentials</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-unit">An email will be sent with a default password. Staff must change it on first login.</p>
+</div>
+</div>
+</div>
+<div class="pt-md mt-md border-t border-outline-variant flex gap-sm">
+<button class="flex-1 bg-surface border border-outline-variant text-on-surface font-label-md text-label-md px-md py-2 rounded-lg hover:bg-surface-container-low transition-colors" type="button">Cancel</button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md px-md py-2 rounded-lg hover:bg-on-primary-fixed-variant transition-colors shadow-sm" type="button">Save Record</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

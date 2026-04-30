@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CuraMed HMS - Doctor Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-background": "#191b23",
+                        "inverse-surface": "#2e3038",
+                        "secondary-fixed-dim": "#c5c6c8",
+                        "secondary": "#5c5f60",
+                        "text-caption": "#6B778C",
+                        "surface-variant": "#e1e2ec",
+                        "primary": "#003d9b",
+                        "primary-deep": "#0747A6",
+                        "primary-container": "#0052cc",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "primary-tint": "#DEEBFF",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "text-heading": "#172B4D",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-tertiary-fixed-variant": "#812800",
+                        "outline": "#737685",
+                        "status-success": "#36B37E",
+                        "inverse-on-surface": "#f0f0fb",
+                        "surface-dim": "#d9d9e4",
+                        "tertiary": "#7b2600",
+                        "surface-container-low": "#f3f3fd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-tint": "#0c56d0",
+                        "on-surface-variant": "#434654",
+                        "on-secondary-fixed": "#191c1e",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffc6b2",
+                        "tertiary-container": "#a33500",
+                        "status-pending": "#FFAB00",
+                        "surface-container": "#ededf8",
+                        "on-secondary-fixed-variant": "#444749",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001848",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#faf8ff",
+                        "secondary-container": "#dee0e2",
+                        "border-gray": "#DFE1E6",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "bg-main": "#F4F5F7",
+                        "text-body": "#42526E",
+                        "on-secondary-container": "#606365",
+                        "secondary-fixed": "#e1e2e4",
+                        "tertiary-fixed": "#ffdbcf",
+                        "surface-container-high": "#e7e7f2",
+                        "status-error": "#FF5630",
+                        "on-surface": "#191b23",
+                        "on-primary-container": "#c4d2ff",
+                        "on-primary": "#ffffff",
+                        "background": "#faf8ff",
+                        "surface-bright": "#faf8ff",
+                        "surface-container-highest": "#e1e2ec",
+                        "primary-fixed": "#dae2ff",
+                        "outline-variant": "#c3c6d6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "sm": "0.25rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "lg": "32px",
+                        "xl": "48px",
+                        "sidebar-width": "260px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Inter", "sans-serif"],
+                        "h2": ["Inter", "sans-serif"],
+                        "h3": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "caption": ["Inter", "sans-serif"],
+                        "button": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg antialiased">
+<!-- Shared Component: SideNavBar (Immutable up to insertion point) -->
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-[#f8f9fc] group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<div class="flex h-full min-h-[700px] flex-col justify-between bg-[#f8f9fc] p-4">
+<div class="flex flex-col gap-4">
+<div class="flex gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDis4sSNdXs9V4AH_mdwwdE2ZQdG22Od6oTBx_1N8OLx5kvvV3cs3e_IMte_XW5-VrGvdHTvPk2lp9WJSY6bqqDH5p-2aLwblY2dY1JtoEw0NClHjOWCCpxPqjceKlDBBd84LOx98aYghBFEqBZRttrjtP5O4ODCqc_Z4ydeRFgS8g-jZzcJDp7mhTqTLKmNK_bLyzZ0KyALXDvOXS8M2iSUKlrZxxWEsQ8QbeFM9FyzS5eW0dHij6Vgb9pZrONpj_hQWQBYieo4Hs");'></div>
+<div class="flex flex-col">
+<h1 class="text-[#0c131d] text-base font-medium leading-normal">Dr. Smith</h1>
+<p class="text-[#456aa1] text-sm font-normal leading-normal">General Physician</p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#e6ecf4]">
+<div class="text-[#0c131d]" data-icon="dashboard" data-size="24px" data-weight="fill">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+<p class="text-[#0c131d] text-sm font-medium leading-normal">Dashboard</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="text-[#0c131d]" data-icon="group" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">group</span>
+</div>
+<p class="text-[#0c131d] text-sm font-medium leading-normal">Patients</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="text-[#0c131d]" data-icon="calendar_today" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<p class="text-[#0c131d] text-sm font-medium leading-normal">Appointments</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="text-[#0c131d]" data-icon="medication" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">medication</span>
+</div>
+<p class="text-[#0c131d] text-sm font-medium leading-normal">Prescriptions</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="text-[#0c131d]" data-icon="settings" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<p class="text-[#0c131d] text-sm font-medium leading-normal">Settings</p>
+</div>
+</div>
+</div>
+</div>
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e6ecf4] px-10 py-3">
+<div class="flex items-center gap-4 text-[#0c131d]">
+<div class="size-4">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0c131d] text-lg font-bold leading-tight tracking-[-0.015em]">CuraMed HMS</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC52nTQbPG9vlYjJm7qeVCxSeqKywfHzEBmp69OjX3g__TW0BH29ZvhF9BLb1pRlLEevvoXclQ39JVbHv7WT2XQJCDE91S3RXN2azygxFTU1_h0DZC8RHNV8G5bIy7Ypxz47DVGsccYRoajmFDpJdOaibON85F6nFi_1aOTC6nrp0PpY2skeHqV4ymexjspbFkHBfX8UmQoze6yeNq-iWY3VBqzwB7XDtg2SMcX3vjB-IYHfxQPtOP7IuqQLL7AwRAG72CZkaXH0PM");'></div>
+</div>
+</header>
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<div class="flex min-w-72 flex-col gap-3">
+<p class="text-[#0c131d] tracking-light text-[32px] font-bold leading-tight">Today's Patients</p>
+<p class="text-[#456aa1] text-sm font-normal leading-normal">12 Patients Assigned</p>
+</div>
+</div>
+<div class="px-4 py-3 @container">
+<div class="flex overflow-hidden rounded-lg border border-[#cdd8ea] bg-[#f8f9fc]">
+<table class="flex-1">
+<thead>
+<tr class="bg-[#f8f9fc]">
+<th class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-120 px-4 py-3 text-left text-[#0c131d] w-[400px] text-sm font-medium leading-normal">Time</th>
+<th class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-240 px-4 py-3 text-left text-[#0c131d] w-[400px] text-sm font-medium leading-normal">Patient Name</th>
+<th class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-360 px-4 py-3 text-left text-[#0c131d] w-[400px] text-sm font-medium leading-normal">Age/Gender</th>
+<th class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-480 px-4 py-3 text-left text-[#0c131d] w-[400px] text-sm font-medium leading-normal">Reason</th>
+<th class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-600 px-4 py-3 text-left text-[#0c131d] w-60 text-sm font-medium leading-normal">Status</th>
+<th class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-720 px-4 py-3 text-left text-[#0c131d] w-60 text-[#456aa1] text-sm font-medium leading-normal">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-t border-t-[#cdd8ea]">
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-120 h-[72px] px-4 py-2 w-[400px] text-[#456aa1] text-sm font-normal leading-normal">09:00 AM</td>
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-240 h-[72px] px-4 py-2 w-[400px] text-[#0c131d] text-sm font-normal leading-normal">John Doe</td>
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-360 h-[72px] px-4 py-2 w-[400px] text-[#456aa1] text-sm font-normal leading-normal">45/M</td>
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-480 h-[72px] px-4 py-2 w-[400px] text-[#456aa1] text-sm font-normal leading-normal">Fever &amp; Cough</td>
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-600 h-[72px] px-4 py-2 w-60 text-sm font-normal leading-normal">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-[#e6ecf4] text-[#0c131d] text-sm font-medium leading-normal w-full">
+<span class="truncate">Waiting</span>
+</button>
+</td>
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-720 h-[72px] px-4 py-2 w-60 text-[#456aa1] text-sm font-bold leading-normal tracking-[0.015em]">View</td>
+</tr>
+<tr class="border-t border-t-[#cdd8ea] bg-surface-container">
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-120 h-[72px] px-4 py-2 w-[400px] text-[#456aa1] text-sm font-normal leading-normal">09:30 AM</td>
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-240 h-[72px] px-4 py-2 w-[400px] text-[#0c131d] text-sm font-bold leading-normal">Jane Smith</td>
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-360 h-[72px] px-4 py-2 w-[400px] text-[#456aa1] text-sm font-normal leading-normal">32/F</td>
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-480 h-[72px] px-4 py-2 w-[400px] text-[#456aa1] text-sm font-normal leading-normal">Routine Checkup</td>
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-600 h-[72px] px-4 py-2 w-60 text-sm font-normal leading-normal">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-primary-tint text-primary-deep text-sm font-medium leading-normal w-full">
+<span class="truncate">In Progress</span>
+</button>
+</td>
+<td class="table-e7df6ad2-5e1d-4bde-86aa-cb1937301202-column-720 h-[72px] px-4 py-2 w-60 text-[#456aa1] text-sm font-bold leading-normal tracking-[0.015em]">Active</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 class="text-text-heading text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Patient Details - Jane Smith</h2>
+<!-- NEW CONTENT: Patient Detail View -->
+<div class="flex flex-col gap-lg px-4 pb-8 font-body-sm">
+<!-- Patient Header & Image -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="md:col-span-1">
+<img class="w-full h-48 object-cover rounded-lg shadow-sm" data-alt="Female doctor in a white coat sitting at a desk and smiling warmly while consulting with a female patient in a bright, modern clinic room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzrfu3nZuYXT3wr2NHhvIUvil_zcKILziXHDmF0HlMzSTh--EEsUCtri5ViBwAPOA3j-3x9R_-TmrmN5g31yl6t9__Ljp6lTesFDjE1CVxU2oUWXIlexUZdyvkvXDO_EgV3L-1_IYuBhlnPZvAzAOdrnUU_hkfcuvWrVXjo4Zld6IaH79mnua0UJidIa-gQ3Jb_GUuyk9O4Ou__1NEA2tnfP1ry0Ho3TauurYvhcsan_G4e-Td1JHLyY1vpYEbQ3-vXPlU_YoesKs"/>
+</div>
+<div class="md:col-span-2 flex flex-col gap-xs bg-surface-container-lowest p-md rounded-lg shadow-sm border border-border-gray">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-h3 text-text-heading">Jane Smith</h3>
+<p class="text-text-caption">Patient ID: #PT-88421</p>
+</div>
+<span class="bg-primary-tint text-primary-deep px-3 py-1 rounded-full text-xs font-semibold">In Consultation</span>
+</div>
+<div class="grid grid-cols-2 gap-y-2 mt-2">
+<p class="text-text-body"><span class="font-semibold text-text-heading">Age/Gender:</span> 32 / Female</p>
+<p class="text-text-body"><span class="font-semibold text-text-heading">Blood Group:</span> O Positive</p>
+<p class="text-text-body"><span class="font-semibold text-text-heading">Vitals:</span> BP 120/80, HR 72, Temp 98.6°F</p>
+<p class="text-text-body"><span class="font-semibold text-text-heading">Allergies:</span> None reported</p>
+</div>
+<div class="mt-2 pt-2 border-t border-border-gray">
+<p class="text-text-body"><span class="font-semibold text-text-heading">Chief Complaint:</span> Patient reports mild fatigue and headaches over the last two weeks. Seeking a routine checkup and blood tests.</p>
+</div>
+</div>
+</div>
+<!-- Main Clinical Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Left Column: Notes & Prescriptions -->
+<div class="lg:col-span-2 flex flex-col gap-md">
+<!-- Clinical Notes Area -->
+<div class="flex flex-col gap-xs">
+<label class="font-semibold text-text-heading text-base flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">edit_document</span> 
+                            Clinical Notes &amp; Diagnosis
+                        </label>
+<textarea class="w-full h-32 p-sm border border-border-gray rounded-lg text-text-body focus:ring-1 focus:ring-primary focus:border-primary resize-y bg-surface-container-lowest shadow-sm" placeholder="Enter findings, diagnosis, and treatment plan..."></textarea>
+</div>
+<!-- Medicine Prescription -->
+<div class="flex flex-col gap-xs mt-2">
+<label class="font-semibold text-text-heading text-base flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">pill</span> 
+                            Prescribe Medication
+                        </label>
+<div class="bg-surface-container-lowest rounded-lg border border-border-gray shadow-sm overflow-hidden">
+<div class="p-sm flex gap-3 border-b border-border-gray bg-surface-container-low items-end">
+<div class="flex-1">
+<label class="text-xs text-text-caption font-medium mb-1 block">Search Medicine</label>
+<input class="w-full rounded border-border-gray text-sm p-2" placeholder="e.g. Paracetamol" type="text"/>
+</div>
+<div class="w-32">
+<label class="text-xs text-text-caption font-medium mb-1 block">Dosage</label>
+<input class="w-full rounded border-border-gray text-sm p-2" placeholder="e.g. 500mg" type="text"/>
+</div>
+<div class="w-32">
+<label class="text-xs text-text-caption font-medium mb-1 block">Frequency</label>
+<select class="w-full rounded border-border-gray text-sm p-2">
+<option>1-0-1</option>
+<option>1-1-1</option>
+<option>1-0-0</option>
+<option>0-0-1</option>
+<option>SOS</option>
+</select>
+</div>
+<button class="bg-primary hover:bg-primary-deep text-white p-2 rounded flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<table class="w-full text-left">
+<thead class="bg-surface-container text-text-caption text-xs uppercase">
+<tr>
+<th class="px-4 py-2 font-medium">Medicine Name</th>
+<th class="px-4 py-2 font-medium">Dosage</th>
+<th class="px-4 py-2 font-medium">Frequency</th>
+<th class="px-4 py-2 font-medium text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-gray text-text-body text-sm">
+<tr>
+<td class="px-4 py-3 font-medium text-text-heading">Ibuprofen</td>
+<td class="px-4 py-3">400mg</td>
+<td class="px-4 py-3">1-0-1 (After meals)</td>
+<td class="px-4 py-3 text-right">
+<button class="text-status-error hover:text-error-container p-1 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-medium text-text-heading">Multivitamin Complex</td>
+<td class="px-4 py-3">1 tablet</td>
+<td class="px-4 py-3">1-0-0 (Morning)</td>
+<td class="px-4 py-3 text-right">
+<button class="text-status-error hover:text-error-container p-1 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: Lab Tests & Actions -->
+<div class="flex flex-col gap-md">
+<div class="bg-surface-container-lowest p-md rounded-lg shadow-sm border border-border-gray flex flex-col gap-4">
+<h3 class="font-semibold text-text-heading text-base flex items-center gap-2 border-b border-border-gray pb-2">
+<span class="material-symbols-outlined text-[20px] text-primary">science</span> 
+                            Request Lab Tests
+                        </h3>
+<div class="flex flex-col gap-3">
+<p class="text-xs font-semibold text-text-caption uppercase tracking-wider">Common Tests</p>
+<label class="flex items-center gap-3 text-text-body cursor-pointer group">
+<input class="rounded border-border-gray text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="group-hover:text-text-heading transition-colors">Blood Pressure Monitoring</span>
+</label>
+<label class="flex items-center gap-3 text-text-body cursor-pointer group">
+<input checked="" class="rounded border-border-gray text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="group-hover:text-text-heading transition-colors">Fasting Blood Sugar (FBS)</span>
+</label>
+<label class="flex items-center gap-3 text-text-body cursor-pointer group">
+<input checked="" class="rounded border-border-gray text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="group-hover:text-text-heading transition-colors">Complete Blood Count (CBC)</span>
+</label>
+<label class="flex items-center gap-3 text-text-body cursor-pointer group">
+<input class="rounded border-border-gray text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="group-hover:text-text-heading transition-colors">Lipid Profile</span>
+</label>
+<label class="flex items-center gap-3 text-text-body cursor-pointer group">
+<input class="rounded border-border-gray text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="group-hover:text-text-heading transition-colors">Chest X-Ray</span>
+</label>
+</div>
+<div class="flex flex-col gap-2 mt-2 pt-4 border-t border-border-gray">
+<label class="text-xs font-semibold text-text-caption uppercase tracking-wider">Add Other Tests</label>
+<select class="w-full p-2 border border-border-gray rounded text-text-body focus:ring-1 focus:ring-primary focus:border-primary bg-surface text-sm">
+<option>Select from catalog...</option>
+<option>Thyroid Function Test (TFT)</option>
+<option>Liver Function Test (LFT)</option>
+<option>HbA1c</option>
+<option>Urinalysis</option>
+</select>
+</div>
+</div>
+<!-- Finalize Action -->
+<div class="mt-auto pt-4 flex flex-col gap-3">
+<button class="w-full bg-white border-2 border-primary text-primary hover:bg-primary-tint font-semibold py-3 px-4 rounded-lg transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                            Save Draft
+                        </button>
+<button class="w-full bg-primary hover:bg-primary-deep text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-sm flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+                            Finalize Prescription
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

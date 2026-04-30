@@ -1,0 +1,154 @@
+===== health =====
+METHOD:GET
+URL:http://localhost:3000/health
+CODE:200
+BODY:{"status":"ok","uptime":31,"database":"connected"}
+===== auth-check-phone-new =====
+METHOD:POST
+URL:http://localhost:3000/auth/check-phone
+CODE:200
+BODY:{"success":true,"data":{"exists":false}}
+===== auth-check-phone-invalid =====
+METHOD:POST
+URL:http://localhost:3000/auth/check-phone
+CODE:400
+BODY:{"success":false,"message":"Validation failed","errors":{"formErrors":[],"fieldErrors":{"body":["Invalid phone number"]}}}
+===== auth-send-otp =====
+METHOD:POST
+URL:http://localhost:3000/auth/send-otp
+CODE:200
+BODY:{"success":true,"message":"OTP sent successfully"}
+===== auth-send-otp-invalid =====
+METHOD:POST
+URL:http://localhost:3000/auth/send-otp
+CODE:400
+BODY:{"success":false,"message":"Validation failed","errors":{"formErrors":[],"fieldErrors":{"body":["Invalid phone number"]}}}
+===== auth-verify-otp-invalid =====
+METHOD:POST
+URL:http://localhost:3000/auth/verify-otp
+CODE:400
+BODY:{"success":false,"message":"Invalid OTP"}
+===== auth-verify-otp-valid =====
+METHOD:POST
+URL:http://localhost:3000/auth/verify-otp
+CODE:400
+000
+BODY:{"success":false,"message":"Validation failed","errors":{"formErrors":[],"fieldErrors":{"body":["Invalid input: expected object, received undefined"]}}}
+===== auth-signup-valid =====
+METHOD:POST
+URL:http://localhost:3000/auth/signup
+CODE:400
+000
+BODY:{"success":false,"message":"Validation failed","errors":{"formErrors":[],"fieldErrors":{"body":["Invalid input: expected object, received undefined"]}}}
+===== auth-login-valid =====
+METHOD:POST
+URL:http://localhost:3000/auth/login
+CODE:400
+000
+BODY:{"success":false,"message":"Validation failed","errors":{"formErrors":[],"fieldErrors":{"body":["Invalid input: expected object, received undefined"]}}}
+===== patients-my-missing-token =====
+METHOD:GET
+URL:http://localhost:3000/patients/my
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== patients-create =====
+METHOD:POST
+URL:http://localhost:3000/patients
+CODE:401
+000
+BODY:{"success":false,"message":"Token missing"}
+===== patients-get-my =====
+METHOD:GET
+URL:http://localhost:3000/patients/my
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+EXTRACTED_PATIENT_ID:missing-patient-id
+===== patients-share-invalid-phone =====
+METHOD:POST
+URL:http://localhost:3000/patients/missing-patient-id/share
+CODE:401
+000
+BODY:{"success":false,"message":"Token missing"}
+===== patients-share-valid-shape =====
+METHOD:POST
+URL:http://localhost:3000/patients/missing-patient-id/share
+CODE:401
+000
+BODY:{"success":false,"message":"Token missing"}
+===== appointments-queue-missing-token =====
+METHOD:GET
+URL:http://localhost:3000/appointments/queue?doctorId=doc-1&date=2026-05-01
+CODE:
+BODY:
+===== appointments-queue-auth =====
+METHOD:GET
+URL:http://localhost:3000/appointments/queue?doctorId=doc-1&date=2026-05-01
+CODE:
+BODY:
+===== appointments-doctor-summary-wrong-role =====
+METHOD:GET
+URL:http://localhost:3000/appointments/doctor-summary?doctorId=doc-1
+CODE:
+BODY:
+===== appointments-status-not-found =====
+METHOD:GET
+URL:http://localhost:3000/appointments/test-appointment-id/status
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== appointments-confirm-wrong-role =====
+METHOD:POST
+URL:http://localhost:3000/appointments/test-appointment-id/confirm
+CODE:401
+000
+BODY:{"success":false,"message":"Token missing"}
+===== appointments-arrive-not-found =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/test-appointment-id/arrive
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== appointments-start-wrong-role =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/test-appointment-id/start
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== appointments-hold-wrong-role =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/test-appointment-id/hold
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== appointments-report-ready-wrong-role =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/test-appointment-id/report-ready
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== appointments-resume-wrong-role =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/test-appointment-id/resume
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== appointments-complete-wrong-role =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/test-appointment-id/complete
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== appointments-priority-wrong-role =====
+METHOD:PATCH
+URL:http://localhost:3000/appointments/test-appointment-id/priority
+CODE:401
+000
+BODY:{"success":false,"message":"Token missing"}
+===== reports-daily-wrong-role =====
+METHOD:GET
+URL:http://localhost:3000/reports/daily
+CODE:401
+BODY:{"success":false,"message":"Token missing"}
+===== health-final =====
+METHOD:GET
+URL:http://localhost:3000/health
+CODE:200
+BODY:{"status":"ok","uptime":59,"database":"connected"}
+===== COOKIE JAR AFTER LOGIN =====
+# Netscape HTTP Cookie File
+# https://curl.se/docs/http-cookies.html
+# This file was generated by libcurl! Edit at your own risk.
+

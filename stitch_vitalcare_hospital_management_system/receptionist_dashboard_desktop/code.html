@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arha Hospital - Receptionist Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline": "#737685",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#003d9b",
+                        "surface-container-highest": "#d7e3fb",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e7eeff",
+                        "secondary-container": "#dfe0e0",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "secondary-fixed": "#e2e2e2",
+                        "tertiary-fixed": "#e1e2e4",
+                        "on-primary-fixed": "#001848",
+                        "surface-variant": "#d7e3fb",
+                        "inverse-on-surface": "#ebf1ff",
+                        "background": "#f9f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "surface": "#f9f9ff",
+                        "on-tertiary-container": "#d2d3d5",
+                        "surface-container-high": "#dee9ff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c6d6",
+                        "on-background": "#101c2d",
+                        "inverse-surface": "#253143",
+                        "surface-dim": "#cedbf2",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-secondary-container": "#616363",
+                        "on-primary-container": "#c4d2ff",
+                        "tertiary-container": "#595b5d",
+                        "surface-tint": "#0c56d0",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#dae2ff",
+                        "on-surface": "#101c2d",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "surface-container-low": "#f0f3ff",
+                        "tertiary": "#414446",
+                        "secondary": "#5d5f5f",
+                        "on-surface-variant": "#434654",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "primary-container": "#0052cc"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "unit": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "container-margin": "16px"
+                    },
+                    fontFamily: {
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h3": ["Inter"]
+                    },
+                    fontSize: {
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden lg:flex flex-col fixed left-0 top-0 h-full p-4 bg-white border-r rounded-none border-r border-slate-100 shadow-[4px_0_24px_rgba(0,82,204,0.04)] w-64 z-50">
+<div class="mb-8 px-4 py-2 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined fill">local_hospital</span>
+</div>
+<div>
+<h1 class="font-inter text-lg font-black text-blue-700 tracking-tight">MedCenter</h1>
+<p class="font-label-sm text-label-sm text-outline">Reception Desk</p>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<!-- Active Tab -->
+<a class="bg-blue-50 text-blue-700 border-r-4 border-blue-700 transition-all ease-in-out flex items-center gap-3 px-4 py-3 rounded-l-lg group" href="#">
+<span class="material-symbols-outlined fill text-blue-700">dashboard</span>
+<span class="font-inter text-sm font-medium">Dashboard</span>
+</a>
+<a class="text-slate-500 hover:bg-slate-50 hover:translate-x-1 duration-200 transition-all ease-in-out flex items-center gap-3 px-4 py-3 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-blue-600">person</span>
+<span class="font-inter text-sm font-medium group-hover:text-blue-600">Patients</span>
+</a>
+<a class="text-slate-500 hover:bg-slate-50 hover:translate-x-1 duration-200 transition-all ease-in-out flex items-center gap-3 px-4 py-3 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-blue-600">emergency</span>
+<span class="font-inter text-sm font-medium group-hover:text-blue-600">Live Board</span>
+</a>
+<a class="text-slate-500 hover:bg-slate-50 hover:translate-x-1 duration-200 transition-all ease-in-out flex items-center gap-3 px-4 py-3 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-blue-600">receipt_long</span>
+<span class="font-inter text-sm font-medium group-hover:text-blue-600">Billing</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-slate-100 flex flex-col gap-2">
+<a class="text-slate-500 hover:bg-slate-50 hover:translate-x-1 duration-200 transition-all ease-in-out flex items-center gap-3 px-4 py-3 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-blue-600">help</span>
+<span class="font-inter text-sm font-medium group-hover:text-blue-600">Support</span>
+</a>
+<a class="text-slate-500 hover:bg-slate-50 hover:translate-x-1 duration-200 transition-all ease-in-out flex items-center gap-3 px-4 py-3 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-error">logout</span>
+<span class="font-inter text-sm font-medium group-hover:text-error">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col lg:ml-64 relative min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-6 py-3 w-full bg-white/90 backdrop-blur-md font-inter text-sm antialiased docked full-width top-0 z-40 border-b border-slate-100 shadow-sm sticky">
+<!-- Search Bar Left -->
+<div class="flex-1 max-w-md">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface rounded-full border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-colors text-body-sm font-body-sm placeholder:text-outline/70" placeholder="Search patients, doctors, tokens..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 ml-auto">
+<button class="p-2 text-slate-500 hover:text-blue-600 hover:bg-slate-50 rounded-full transition-colors active:scale-95 duration-200 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-slate-500 hover:text-blue-600 hover:bg-slate-50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2 shrink-0">
+<img alt="Receptionist Avatar" class="w-full h-full object-cover" data-alt="professional headshot of a smiling female receptionist in a modern clinic wearing light blue scrubs, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZlTvMHqT4BoEQ1mo8FCe2bCJT_XzsYPAqsZEuorWTiCFesfXGNykVIt7RncqUZrkYxAmN0VFNudO30SmyUnHvOC_StnAiwbGKRS4CAfQHQT79O1fai5ZBmXoJIrGywI4Hg4X5wXh7RCgM_SF4fzNYNhWgq3IaG7xv5zCrgOwjB0HsktL4H_afRNCmNhivgd1Bgv1awyN9n9XUwQ_QHyRTnVpYLIV4hDaHilljcksC4Y8KxGQMpcaWWrZ0I-MrGt_LrXSbW-tX4lY"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<div class="flex-1 overflow-y-auto p-6 bg-background">
+<div class="max-w-7xl mx-auto space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+<div>
+<h2 class="font-h2 text-h2 text-on-surface">Reception Dashboard</h2>
+<p class="font-body-sm text-body-sm text-outline mt-1">Today is Thursday, Oct 26 • Shift: Morning</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 px-4 py-2.5 bg-secondary-container text-primary font-label-md text-label-md rounded-lg hover:bg-secondary-fixed transition-colors active:scale-95 h-12 shadow-[0_4px_16px_rgba(0,82,204,0.04)] border border-slate-100">
+<span class="material-symbols-outlined">person_add</span>
+                            Walk-in Patient
+                        </button>
+<button class="flex items-center justify-center gap-2 px-4 py-2.5 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary-fixed-variant transition-colors active:scale-95 h-12 shadow-[0_8px_20px_rgba(0,82,204,0.12)]">
+<span class="material-symbols-outlined">add_circle</span>
+                            Create Token
+                        </button>
+</div>
+</div>
+<!-- Summary Cards Bento -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_16px_rgba(0,82,204,0.04)] border border-slate-100 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-outline">Total Tokens</span>
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">confirmation_number</span>
+</div>
+</div>
+<div class="mt-2">
+<span class="font-h1 text-h1 text-on-surface">142</span>
+</div>
+<div class="flex items-center gap-1 text-primary text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+12% today</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_16px_rgba(0,82,204,0.04)] border border-slate-100 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-outline">Waiting</span>
+<div class="w-8 h-8 rounded-full bg-error-container/30 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-sm">hourglass_empty</span>
+</div>
+</div>
+<div class="mt-2">
+<span class="font-h1 text-h1 text-on-surface">24</span>
+</div>
+<div class="flex items-center gap-1 text-error text-xs font-medium">
+<span>Avg. wait: 18m</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_16px_rgba(0,82,204,0.04)] border border-slate-100 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-outline">In Progress</span>
+<div class="w-8 h-8 rounded-full bg-inverse-on-surface flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-sm">vital_signs</span>
+</div>
+</div>
+<div class="mt-2">
+<span class="font-h1 text-h1 text-on-surface">8</span>
+</div>
+<div class="flex items-center gap-1 text-primary-container text-xs font-medium">
+<span>Across 4 Depts</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_4px_16px_rgba(0,82,204,0.04)] border border-slate-100 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-outline">Completed</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+</div>
+</div>
+<div class="mt-2">
+<span class="font-h1 text-h1 text-on-surface">110</span>
+</div>
+<div class="flex items-center gap-1 text-on-primary-fixed-variant text-xs font-medium">
+<span>Since 8:00 AM</span>
+</div>
+</div>
+</div>
+<!-- Main Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Pending Tokens Widget (Focus Area) -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl shadow-[0_8px_24px_rgba(0,82,204,0.06)] border border-slate-100 overflow-hidden flex flex-col h-[500px]">
+<div class="p-5 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-10">
+<div class="flex items-center gap-3">
+<h3 class="font-h3 text-h3 text-on-surface">Pending Online Tokens</h3>
+<span class="bg-error text-on-error px-2.5 py-0.5 rounded-full font-label-sm text-label-sm flex items-center justify-center min-w-[24px]">3</span>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="flex-1 overflow-y-auto p-2 bg-background/50">
+<!-- Pending Item 1 -->
+<div class="bg-white p-4 m-2 rounded-lg border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between group">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-h3 text-h3">
+                                        SS
+                                    </div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold group-hover:text-primary-container transition-colors">Sarah Smith</h4>
+<div class="flex items-center gap-2 mt-1">
+<span class="bg-error-container/40 text-error px-2 py-0.5 rounded pill font-label-sm text-label-sm">Fever</span>
+<span class="bg-secondary-container/50 text-tertiary px-2 py-0.5 rounded pill font-label-sm text-label-sm">Cough</span>
+<span class="text-outline text-xs ml-2">• Requested 10m ago</span>
+</div>
+</div>
+</div>
+<div class="flex gap-2 w-full sm:w-auto mt-2 sm:mt-0">
+<button class="flex-1 sm:flex-none px-4 py-2 border border-outline-variant text-on-surface font-label-md text-label-md rounded-lg hover:bg-slate-50 transition-colors">Decline</button>
+<button class="flex-1 sm:flex-none px-4 py-2 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary transition-colors shadow-sm">Approve</button>
+</div>
+</div>
+<!-- Pending Item 2 -->
+<div class="bg-white p-4 m-2 rounded-lg border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between group">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-h3 text-h3">
+                                        JD
+                                    </div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold group-hover:text-primary-container transition-colors">John Doe</h4>
+<div class="flex items-center gap-2 mt-1">
+<span class="bg-error-container/40 text-error px-2 py-0.5 rounded pill font-label-sm text-label-sm">Chest Pain</span>
+<span class="text-outline text-xs ml-2">• Requested 15m ago</span>
+</div>
+</div>
+</div>
+<div class="flex gap-2 w-full sm:w-auto mt-2 sm:mt-0">
+<button class="flex-1 sm:flex-none px-4 py-2 border border-outline-variant text-on-surface font-label-md text-label-md rounded-lg hover:bg-slate-50 transition-colors">Decline</button>
+<button class="flex-1 sm:flex-none px-4 py-2 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary transition-colors shadow-sm">Approve</button>
+</div>
+</div>
+<!-- Pending Item 3 -->
+<div class="bg-white p-4 m-2 rounded-lg border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between group">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-h3 text-h3">
+                                        EP
+                                    </div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold group-hover:text-primary-container transition-colors">Elena Patel</h4>
+<div class="flex items-center gap-2 mt-1">
+<span class="bg-secondary-container/50 text-tertiary px-2 py-0.5 rounded pill font-label-sm text-label-sm">Follow-up</span>
+<span class="text-outline text-xs ml-2">• Requested 22m ago</span>
+</div>
+</div>
+</div>
+<div class="flex gap-2 w-full sm:w-auto mt-2 sm:mt-0">
+<button class="flex-1 sm:flex-none px-4 py-2 border border-outline-variant text-on-surface font-label-md text-label-md rounded-lg hover:bg-slate-50 transition-colors">Decline</button>
+<button class="flex-1 sm:flex-none px-4 py-2 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary transition-colors shadow-sm">Approve</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Patients List -->
+<div class="lg:col-span-1 bg-surface-container-lowest rounded-xl shadow-[0_8px_24px_rgba(0,82,204,0.06)] border border-slate-100 overflow-hidden flex flex-col h-[500px]">
+<div class="p-5 border-b border-slate-100 bg-white sticky top-0">
+<h3 class="font-h3 text-h3 text-on-surface">Recent Activity</h3>
+</div>
+<div class="flex-1 overflow-y-auto p-0">
+<ul class="divide-y divide-slate-100">
+<li class="p-4 hover:bg-slate-50 transition-colors cursor-pointer flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary-container shrink-0"></div>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Michael Chang</p>
+<p class="font-label-sm text-label-sm text-outline">Token #A42 • Checked In</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline">10:42 AM</span>
+</li>
+<li class="p-4 hover:bg-slate-50 transition-colors cursor-pointer flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary shrink-0"></div>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Olivia Reyes</p>
+<p class="font-label-sm text-label-sm text-outline">Token #B12 • Completed</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline">10:28 AM</span>
+</li>
+<li class="p-4 hover:bg-slate-50 transition-colors cursor-pointer flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary-container shrink-0"></div>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">David Kim</p>
+<p class="font-label-sm text-label-sm text-outline">Token #A41 • Checked In</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline">10:15 AM</span>
+</li>
+<li class="p-4 hover:bg-slate-50 transition-colors cursor-pointer flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-surface-tint shrink-0"></div>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Emma Wilson</p>
+<p class="font-label-sm text-label-sm text-outline">New Registration</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline">09:55 AM</span>
+</li>
+<li class="p-4 hover:bg-slate-50 transition-colors cursor-pointer flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary shrink-0"></div>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Robert Taylor</p>
+<p class="font-label-sm text-label-sm text-outline">Token #C05 • Completed</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline">09:30 AM</span>
+</li>
+</ul>
+</div>
+<div class="p-3 border-t border-slate-100 bg-white text-center">
+<button class="text-primary font-label-sm text-label-sm hover:underline">View History Hub</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arha Hospital - Mobile First</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#616363",
+                        "primary": "#003d9b",
+                        "tertiary-fixed": "#e1e2e4",
+                        "tertiary-container": "#595b5d",
+                        "surface-tint": "#0c56d0",
+                        "inverse-surface": "#253143",
+                        "background": "#f9f9ff",
+                        "on-surface": "#101c2d",
+                        "surface-container-high": "#dee9ff",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "tertiary": "#414446",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-primary-fixed": "#001848",
+                        "on-primary-container": "#c4d2ff",
+                        "on-background": "#101c2d",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "primary-container": "#0052cc",
+                        "outline-variant": "#c3c6d6",
+                        "surface-variant": "#d7e3fb",
+                        "on-surface-variant": "#434654",
+                        "on-error-container": "#93000a",
+                        "outline": "#737685",
+                        "inverse-on-surface": "#ebf1ff",
+                        "secondary": "#5d5f5f",
+                        "surface-container": "#e7eeff",
+                        "on-tertiary-container": "#d2d3d5",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-dim": "#cedbf2",
+                        "secondary-container": "#dfe0e0",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-highest": "#d7e3fb",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f9f9ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "container-margin": "16px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "xl": "40px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "md": "16px"
+                    },
+                    fontFamily: {
+                        "h1": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h3": ["Inter"]
+                    },
+                    fontSize: {
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased pt-16">
+<!-- TopAppBar (From JSON) -->
+<header class="fixed top-0 w-full z-50 border-b bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(0,82,204,0.08)]">
+<div class="flex justify-between items-center h-16 px-4 w-full">
+<button class="text-[#0052CC] dark:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-2 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-['Inter'] font-semibold tracking-tight text-xl font-black text-[#0052CC] dark:text-blue-500">MediCare</h1>
+<button class="text-[#0052CC] dark:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-2 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">call</span>
+</button>
+</div>
+</header>
+<!-- NavigationDrawer (Hidden by default, structure provided based on JSON) -->
+<div aria-hidden="true" class="fixed inset-y-0 left-0 z-50 h-full w-72 rounded-r-2xl bg-white dark:bg-slate-900 shadow-2xl transform -translate-x-full transition-all duration-300 ease-in-out md:hidden" id="nav-drawer">
+<div class="flex flex-col p-4 space-y-2 divide-y divide-slate-100 dark:divide-slate-800">
+<div class="py-4">
+<h2 class="text-lg font-bold text-[#0052CC]">Menu</h2>
+</div>
+<nav class="py-2 space-y-1">
+<a class="flex items-center px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-[#0052CC] dark:text-blue-300 font-bold font-['Inter'] text-sm rounded-lg" href="#">
+<span class="material-symbols-outlined mr-3">home</span>Home
+                </a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-['Inter'] text-sm font-medium rounded-lg transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">info</span>About Us
+                </a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-['Inter'] text-sm font-medium rounded-lg transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">medical_services</span>Medical Services
+                </a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-['Inter'] text-sm font-medium rounded-lg transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">group</span>Find a Doctor
+                </a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-['Inter'] text-sm font-medium rounded-lg transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">contact_support</span>Contact
+                </a>
+</nav>
+</div>
+</div>
+<main class="w-full">
+<!-- Hero Section -->
+<section class="relative w-full h-[600px] flex flex-col justify-end p-container-margin pb-xl bg-cover bg-center" data-alt="modern hospital building exterior with clear blue sky and lush green trees in foreground, bright natural lighting, conveying trust and healthcare excellence" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVfFxOd1DDlj4LObQYD6_iwDPB05HEWdMhvGKn085YuyDPAsLh-H7-eDJhi6Ye6Oh1SkXRJ_oJnSfxdUBVfRISajv8aNOaSE3e6hVoq7AtFW-FmRQ8PJ4eQKsAF0HEgsGb9sExuNP0XLyxXth3nU4tVhWE8Yz0b_L-9ZS1e9sim-QJd-dkwH6rdoYNqTt1VApHHw4RCr5IMVxrNF3NTsmW1wdstDt7wzW3BvIvKqpFS2RwP3W_5gT5u05OGSsXwiaYXQPrxhXhOZ4');">
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface via-on-surface/50 to-transparent"></div>
+<div class="relative z-10 flex flex-col gap-md text-on-primary">
+<div class="flex flex-col gap-xs">
+<h2 class="font-h1 text-h1 text-on-primary">Arha Hospital</h2>
+<p class="font-body-lg text-body-lg text-primary-container">Caring for Life</p>
+</div>
+<div class="flex flex-col gap-sm mt-md w-full">
+<button class="w-full min-h-[48px] bg-primary-container text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center shadow-[0_4px_12px_rgba(0,82,204,0.15)] active:scale-95 transition-transform duration-200">
+                        Book Appointment
+                    </button>
+<button class="w-full min-h-[48px] bg-secondary-container text-primary-container font-label-md text-label-md rounded-lg flex items-center justify-center active:scale-95 transition-transform duration-200">
+                        Login / Sign Up
+                    </button>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="p-container-margin py-xl flex flex-col gap-lg bg-surface">
+<div class="flex flex-col gap-md">
+<h3 class="font-h2 text-h2 text-on-surface">About Us</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    At Arha Hospital, we are dedicated to providing compassionate, high-quality medical care. Our state-of-the-art facilities and experienced specialists ensure that every patient receives the best possible treatment tailored to their needs.
+                </p>
+</div>
+<img alt="team of diverse medical professionals in modern hospital corridor, smiling warmly, professional attire, soft indoor lighting" class="w-full h-48 object-cover rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.08)]" data-alt="team of diverse medical professionals in modern hospital corridor, smiling warmly, professional attire, soft indoor lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD76NwTAcbrkCa1J3qW1GdDt0TU1CeDW7FHDjXwr1M1LmqOF6ukzV9yn6YBtBim1nvKcojTTtV0bxQUgUnATy4MzHt94g8xVSHFDCLO2K7wwtL4AuE7KLxSV_URuBZhFSBnHFnNs6kDbrpcNJHhLKhB74smFXRP-41Lc3O6LHstL67t5RZBcCaRdW0ubORgqj-pcKwLFcEgJKNumQavCrMYRKZiaiUb8CRMNLBo6IrqaSlkp8JMlacEiPfTBGuaiOiDwLVUpPQIDUk"/>
+</section>
+<!-- Services Section -->
+<section class="p-container-margin py-xl bg-background">
+<h3 class="font-h2 text-h2 text-on-surface mb-lg">Medical Services</h3>
+<div class="grid grid-cols-2 gap-md">
+<!-- Service Card 1 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.08)] flex flex-col items-center text-center gap-sm border border-secondary-container/50">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container mb-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Cardiology</span>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.08)] flex flex-col items-center text-center gap-sm border border-secondary-container/50">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container mb-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">neurology</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Neurology</span>
+</div>
+<!-- Service Card 3 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.08)] flex flex-col items-center text-center gap-sm border border-secondary-container/50">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container mb-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pediatrics</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Pediatrics</span>
+</div>
+<!-- Service Card 4 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.08)] flex flex-col items-center text-center gap-sm border border-secondary-container/50">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container mb-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">orthopedics</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Orthopedics</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (From JSON) -->
+<footer class="w-full py-12 px-6 border-t bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800">
+<div class="flex flex-col items-center text-center space-y-6 w-full">
+<div class="text-sm font-bold text-slate-900 dark:text-white">MediCare</div>
+<p class="font-['Inter'] text-xs text-slate-500">© 2024 MediCare Hospital. Clinical Excellence.</p>
+<div class="flex flex-col space-y-4">
+<a class="font-['Inter'] text-xs text-[#0052CC] underline opacity-80 hover:opacity-100 transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs text-slate-500 hover:text-[#0052CC] opacity-80 hover:opacity-100 transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs text-slate-500 hover:text-[#0052CC] opacity-80 hover:opacity-100 transition-colors duration-200" href="#">Emergency Care</a>
+</div>
+</div>
+</footer>
+</body></html>

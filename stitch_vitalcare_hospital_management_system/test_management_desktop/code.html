@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Test Management - MediAdmin</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#e1e2e4",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f9f9ff",
+                        "on-surface": "#101c2d",
+                        "outline-variant": "#c3c6d6",
+                        "on-surface-variant": "#434654",
+                        "tertiary": "#414446",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-primary-container": "#c4d2ff",
+                        "secondary": "#5d5f5f",
+                        "outline": "#737685",
+                        "on-secondary-container": "#616363",
+                        "primary-container": "#0052cc",
+                        "inverse-surface": "#253143",
+                        "surface-container": "#e7eeff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-primary-fixed": "#001848",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#003d9b",
+                        "surface-container-low": "#f0f3ff",
+                        "inverse-primary": "#b2c5ff",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-background": "#101c2d",
+                        "on-secondary-fixed-variant": "#454747",
+                        "background": "#f9f9ff",
+                        "tertiary-container": "#595b5d",
+                        "surface": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#dfe0e0",
+                        "surface-variant": "#d7e3fb",
+                        "surface-dim": "#cedbf2",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-container-high": "#dee9ff",
+                        "on-tertiary-container": "#d2d3d5",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0c56d0",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-container-highest": "#d7e3fb",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#dae2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "xl": "40px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f9f9ff; } /* bg-background fallback */
+        .ambient-shadow { box-shadow: 0 4px 24px rgba(0, 82, 204, 0.08); }
+        .soft-shadow { box-shadow: 0 2px 8px rgba(0, 82, 204, 0.04); }
+        
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #0052cc;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #0052cc;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md text-on-surface antialiased bg-background">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 border-r border-slate-100 dark:border-slate-800 fixed left-0 top-0 bg-white dark:bg-slate-900 border-r border-slate-100 dark:border-slate-800 shadow-[4px_0_24px_rgba(0,82,204,0.04)] flex flex-col h-full py-6 z-40 font-['Inter'] antialiased text-sm font-medium">
+<!-- Header -->
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center overflow-hidden shrink-0">
+<img alt="Hospital Logo" class="w-full h-full object-cover opacity-80" data-alt="minimalist abstract geometric logo in blue tones suitable for a modern medical facility" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN7pUWbNzzDIT9lr2OIwhdC4TqRV40-Xi3Mpsc65iamnmOr9jLx9e0Qx2GUPs-1-beCpkz0aJlw1fgSKs0SkrmAXqoaALJhBhNFpHmgrjbNuBVlRLfXNdEFiJBExAlN-6HHc6an4FZRC79GKVaINkjATL1nsMmCti810IwRF6PsFHPWiuH1VOq7ACxaJXqA08uhv1oPgz9VUxgvPPvG_UMHrrkWTX88uMUrBJM800mLQeNzjiksbPY6tMp9UgVnSfnRrqgm4ITrs4"/>
+</div>
+<div class="flex flex-col">
+<span class="text-blue-700 dark:text-blue-400 font-bold text-xl tracking-tight">MediAdmin</span>
+<span class="text-slate-500 font-label-sm text-label-sm">Director Portal</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">badge</span>
+<span>Staff Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-r-4 border-blue-600 active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lab_research</span>
+<span>Test Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">payments</span>
+<span>Fees Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</aside>
+<!-- TopNavBar -->
+<header class="h-16 border-b border-slate-100 dark:border-slate-800 sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm flex items-center justify-between px-8 w-[calc(100%-16rem)] ml-64 font-['Inter'] text-sm tracking-wide text-blue-600 dark:text-blue-400">
+<!-- Left: Search/Product Name context -->
+<div class="flex items-center gap-4 text-slate-500">
+<span class="material-symbols-outlined hover:text-blue-600 transition-colors cursor-pointer active:opacity-70">search</span>
+<span class="font-label-md text-label-md hidden md:block">Hospital Management System</span>
+</div>
+<!-- Right: Actions & Profile -->
+<div class="flex items-center gap-6 text-slate-500 hover:text-slate-700 dark:text-slate-400">
+<span class="material-symbols-outlined cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 transition-colors active:opacity-70" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 transition-colors active:opacity-70" style="font-variation-settings: 'FILL' 0;">help_outline</span>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-2"></div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-slate-400">Director Mode</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-slate-200 cursor-pointer active:opacity-70 transition-opacity">
+<img alt="Director Profile" class="w-full h-full object-cover" data-alt="professional headshot of a mature female hospital director with a reassuring smile in a clinical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtCsjy_c2LplsYcrZ_iXo92g_JMINS1Ol3SQDzyd0R882QM6LP6b_f-Q5cevIp6Ed4mEK_yPs90FvD1CYls9Tg060OjL_EA9o8tzZ_mQos8GHvRGIoScrOCZOdg0JUctKAgcELMiXgREfq_xYCm75fjkVZVHPyvqRl4oJzRKnGksf_ZP1_lu1-dPGsgUiC1Zl-6Y6oRK3wWcyIvXeIoyDGdUXnrE8X8UhBk4YTrIa-ppEMyZ2NZCdWGHkystjDbpuczximd1ZuWnc"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-xl max-w-7xl mx-auto flex gap-xl items-start">
+<!-- Left Column: Test Registry (Grid Layout) -->
+<div class="flex-1 flex flex-col gap-lg w-full max-w-3xl">
+<!-- Header Section -->
+<div class="flex items-end justify-between pb-sm border-b border-surface-variant">
+<div>
+<h1 class="font-h1 text-h1 text-on-surface">Test Library</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 max-w-lg">Manage diagnostic procedures, define operational turnaround times, and configure data capture fields for clinical staff.</p>
+</div>
+</div>
+<!-- Bento Grid for Tests -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Test Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant p-md flex flex-col hover:border-primary-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-2.5 py-1 rounded-full font-label-sm text-label-sm inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Instant
+                        </span>
+</div>
+<h3 class="font-h3 text-h3 text-on-surface mb-1">Blood Pressure</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Non-invasive arterial pressure measurement.</p>
+<div class="mt-auto pt-4 border-t border-surface-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">2 Fields</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Test Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant p-md flex flex-col hover:border-primary-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-2.5 py-1 rounded-full font-label-sm text-label-sm inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Instant
+                        </span>
+</div>
+<h3 class="font-h3 text-h3 text-on-surface mb-1">Blood Sugar</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Random capillary blood glucose measurement.</p>
+<div class="mt-auto pt-4 border-t border-surface-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">1 Field</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Test Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant p-md flex flex-col hover:border-primary-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">science</span>
+</div>
+<span class="bg-tertiary-container text-on-tertiary px-2.5 py-1 rounded-full font-label-sm text-label-sm inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></span> Delayed
+                        </span>
+</div>
+<h3 class="font-h3 text-h3 text-on-surface mb-1">Complete Blood Count</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Comprehensive laboratory panel evaluating cellular components.</p>
+<div class="mt-auto pt-4 border-t border-surface-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">14 Fields</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<!-- Empty State / Add Card Trigger -->
+<button class="bg-surface-bright rounded-xl border-2 border-dashed border-outline-variant p-md flex flex-col items-center justify-center text-on-surface-variant hover:border-primary hover:text-primary transition-colors min-h-[200px] h-full group">
+<span class="material-symbols-outlined text-[32px] mb-2">add_circle</span>
+<span class="font-label-md text-label-md">Add New Test</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Configuration Form (Sticky Panel) -->
+<aside class="w-[420px] shrink-0 sticky top-24">
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow border border-outline-variant p-lg flex flex-col h-[calc(100vh-8rem)] overflow-y-auto">
+<div class="flex items-center justify-between mb-lg pb-sm border-b border-surface-variant">
+<h2 class="font-h2 text-h2 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">edit_document</span>
+                        Test Configuration
+                    </h2>
+</div>
+<form class="flex flex-col gap-md">
+<!-- General Information -->
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Test Name</label>
+<input class="w-full bg-surface-bright border border-outline-variant text-on-surface font-body-md rounded-lg px-3 py-2 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow placeholder:text-outline" placeholder="e.g. Lipid Panel" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Turnaround Type</label>
+<div class="flex bg-surface-variant p-1 rounded-lg">
+<label class="flex-1 text-center cursor-pointer">
+<input checked="" class="peer sr-only" name="testType" type="radio"/>
+<div class="font-label-md text-label-md py-2 rounded-DEFAULT text-on-surface-variant peer-checked:bg-surface-container-lowest peer-checked:text-on-surface peer-checked:shadow-sm transition-all">Instant</div>
+</label>
+<label class="flex-1 text-center cursor-pointer">
+<input class="peer sr-only" name="testType" type="radio"/>
+<div class="font-label-md text-label-md py-2 rounded-DEFAULT text-on-surface-variant peer-checked:bg-surface-container-lowest peer-checked:text-on-surface peer-checked:shadow-sm transition-all">Delayed</div>
+</label>
+</div>
+<p class="font-body-sm text-body-sm text-outline text-xs mt-1">Instant tests are logged immediately by staff. Delayed tests require lab processing.</p>
+</div>
+<!-- Field Configuration Builder -->
+<div class="mt-4 pt-md border-t border-surface-variant">
+<div class="flex items-center justify-between mb-sm">
+<label class="font-label-md text-label-md text-on-surface">Data Fields</label>
+<button class="text-primary font-label-sm text-label-sm hover:underline flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Field
+                            </button>
+</div>
+<!-- Dynamic Field Rows -->
+<div class="space-y-3">
+<!-- Field Row 1 -->
+<div class="bg-surface-bright p-3 rounded-lg border border-surface-variant flex gap-3 items-start relative group">
+<div class="flex-1 space-y-3">
+<div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm rounded p-2 focus:outline-none focus:border-primary" placeholder="Field Name" type="text" value="Systolic"/>
+</div>
+<div class="flex gap-2">
+<input class="w-24 bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm rounded p-2 focus:outline-none focus:border-primary" placeholder="Unit (e.g. mg/dL)" type="text" value="mmHg"/>
+<!-- Required Toggle -->
+<label class="flex items-center cursor-pointer ml-auto gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Required</span>
+<div class="relative">
+<input checked="" class="sr-only" type="checkbox"/>
+<div class="block bg-surface-variant w-10 h-6 rounded-full border border-outline-variant"></div>
+<div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition transform translate-x-4 bg-primary border-primary"></div>
+</div>
+</label>
+</div>
+</div>
+<button class="text-outline hover:text-error transition-colors mt-2" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<!-- Field Row 2 -->
+<div class="bg-surface-bright p-3 rounded-lg border border-surface-variant flex gap-3 items-start relative group">
+<div class="flex-1 space-y-3">
+<div>
+<input class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm rounded p-2 focus:outline-none focus:border-primary" placeholder="Field Name" type="text" value="Diastolic"/>
+</div>
+<div class="flex gap-2">
+<input class="w-24 bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm rounded p-2 focus:outline-none focus:border-primary" placeholder="Unit (e.g. mg/dL)" type="text" value="mmHg"/>
+<!-- Required Toggle -->
+<label class="flex items-center cursor-pointer ml-auto gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Required</span>
+<div class="relative">
+<input checked="" class="sr-only" type="checkbox"/>
+<div class="block bg-surface-variant w-10 h-6 rounded-full border border-outline-variant"></div>
+<div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition transform translate-x-4 bg-primary border-primary"></div>
+</div>
+</label>
+</div>
+</div>
+<button class="text-outline hover:text-error transition-colors mt-2" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-auto pt-lg flex gap-3">
+<button class="flex-1 bg-surface-bright border border-outline-variant text-on-surface font-label-md text-label-md py-3 rounded-lg hover:bg-surface-variant transition-colors" type="button">Cancel</button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg hover:bg-primary-fixed-variant transition-colors shadow-sm" type="button">Save Configuration</button>
+</div>
+</form>
+</div>
+</aside>
+</main>
+</body></html>

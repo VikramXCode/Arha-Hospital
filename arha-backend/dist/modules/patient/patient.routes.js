@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const patient_controller_1 = require("./patient.controller");
+const validate_request_middleware_1 = require("../../middlewares/validate-request.middleware");
+const patient_schemas_1 = require("./patient.schemas");
+const router = (0, express_1.Router)();
+router.post("/", (0, validate_request_middleware_1.validateRequest)(patient_schemas_1.createPatientSchema), patient_controller_1.createPatientController);
+router.get("/my", patient_controller_1.getMyPatientsController);
+router.post("/:patientId/share", (0, validate_request_middleware_1.validateRequest)(patient_schemas_1.shareAccessSchema), patient_controller_1.shareAccessController);
+exports.default = router;

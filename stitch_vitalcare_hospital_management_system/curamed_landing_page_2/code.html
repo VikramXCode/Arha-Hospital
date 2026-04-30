@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CuraMed - High-Tech Innovation Hub</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&amp;family=Inter:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#0052cc",
+                        "primary": "#003d9b",
+                        "on-primary": "#ffffff",
+                        "background": "#faf8ff",
+                        "on-background": "#191b23",
+                        "surface-variant": "#e1e2ec",
+                        "on-surface": "#191b23",
+                        "on-surface-variant": "#434654",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f3fd",
+                        "border-gray": "#DFE1E6"
+                    },
+                    "fontFamily": {
+                        "header": ["Montserrat", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .font-header {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased overflow-x-hidden">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-surface-variant px-6 md:px-12 py-6 bg-white sticky top-0 z-50">
+<div class="flex items-center gap-3 text-on-surface">
+<div class="size-8 text-primary-container">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold font-header tracking-tighter">CuraMed <span class="font-light opacity-50">Systems</span></h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-12 items-center">
+<nav class="flex items-center gap-10">
+<a class="text-sm font-header hover:text-primary-container transition-all" href="#">R&amp;D Hub</a>
+<a class="text-sm font-header hover:text-primary-container transition-all" href="#">Bio-Sytems</a>
+<a class="text-sm font-header hover:text-primary-container transition-all" href="#">Tech Stack</a>
+</nav>
+<button class="bg-primary-container text-on-primary px-8 py-3 text-xs font-header tracking-widest hover:bg-primary transition-all">
+                    SYSTEM LOGIN
+                </button>
+</div>
+</header>
+<section class="relative w-full h-[870px] overflow-hidden flex items-center">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-[#001e50]/90 to-transparent z-10"></div>
+<img alt="Advanced Medical Robotics Close-up" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO0sIt6zgQXqCweyrh__M1ZXwNr4DrqcxCVwg-GysQxZ4NHSjuHa-D1L9fXcNHagzIW1Oam_Cs6HjChZlN_q6KPNibrcrcXNsang_1i9rumXDkYboto4RsZ8S8olPVLEnToMyPpVXQ-h_k2f4DnU68lq_cOoCwRAzBXA_YaqwQ-Hkydjiew_OHZOt3D9ATZ_LgmI66dIDHtYWV3fwMWDoiOBjoUyVtmWboKgA4nb2ayXnm8rbRS3cMMConBcQWYTWga-IV8hKy16A"/>
+</div>
+<div class="relative z-20 px-6 md:px-12 lg:px-24 max-w-4xl">
+<div class="mb-4 inline-block px-3 py-1 bg-primary-container text-[10px] text-white font-header tracking-widest">NEXT-GEN DIAGNOSTICS</div>
+<h1 class="text-on-primary text-5xl md:text-7xl font-black mb-6 leading-tight drop-shadow-2xl">
+                    Defining the Science of Wellness
+                </h1>
+<p class="text-on-primary text-lg md:text-xl font-body opacity-80 mb-10 max-w-xl leading-relaxed border-l-4 border-primary-container pl-6">
+                    Integrating quantum computing and bio-robotics to re-engineer clinical outcomes through precision engineering.
+                </p>
+<div class="flex gap-4">
+<button class="bg-primary-container text-white px-10 py-5 font-header text-sm tracking-widest hover:bg-white hover:text-primary-container transition-all shadow-2xl">
+                        EXPLORE PLATFORM
+                    </button>
+<button class="border-2 border-white/30 text-white px-10 py-5 font-header text-sm tracking-widest hover:bg-white/10 transition-all">
+                        TECHNICAL SPECS
+                    </button>
+</div>
+</div>
+<div class="absolute inset-0 pointer-events-none z-15 opacity-10" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 40px 40px;"></div>
+</section>
+<section class="w-full bg-[#001e50] text-white py-24 px-6 md:px-12">
+<div class="max-w-[1400px] mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="max-w-2xl">
+<h2 class="text-3xl md:text-5xl font-black mb-4">Core Tech Infrastructure</h2>
+<div class="h-1 w-24 bg-primary-container mb-6"></div>
+<p class="text-white/60 font-body text-lg">Our technical-grade medical environment utilizes schematic precision to deliver non-invasive diagnostic accuracy exceeding ISO-9001 standards.</p>
+</div>
+<div class="text-right">
+<span class="block text-4xl font-header font-black text-primary-container">01</span>
+<span class="text-xs font-header tracking-widest text-white/40">TECH OVERVIEW</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10">
+<div class="bg-[#001e50] p-12 hover:bg-[#002a70] transition-colors group">
+<div class="aspect-video mb-8 overflow-hidden bg-black/20">
+<img alt="Schematic MRI Macro" class="w-full h-full object-cover grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3BpWHr_0Ux5UmiQH-sqrNZvhfzCJ1PwUnP5MCrNRMUyFMBkcILt9w3B8htY8EDZFFsUl0iQRH8VOH5hSfkfIdFQsLRnAvk9YG7VyGzn1Od-xxRznl8zKwtJ97Wqb1WBE-yr5G5ayK9pM8bkBUpGsIAyVzFO_UH_jzcKcNhA4vGIkj2zWjznnFvU6_zyQtTLFSiWoCF4c81sHRR-xE4yTnUg-6KQE93c0bM7rWCzJeW-xEslMScCf4ADjlm7tYKPnEP7g9tOrw1Eo"/>
+</div>
+<div class="flex items-start justify-between">
+<div>
+<h3 class="text-2xl font-bold mb-4">High-Res Bio-Imaging</h3>
+<p class="text-white/50 font-body text-sm leading-relaxed max-w-sm">Spectral MRI arrays utilizing superconducting magnet geometry for sub-millimeter tissue resolution.</p>
+</div>
+<span class="material-symbols-outlined text-primary-container text-4xl">biotech</span>
+</div>
+</div>
+<div class="bg-[#001e50] p-12 hover:bg-[#002a70] transition-colors group">
+<div class="aspect-video mb-8 overflow-hidden bg-black/20">
+<img alt="Automated Lab Macro" class="w-full h-full object-cover grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy9Hkfp5ALIlrTr1EwRpb8ZvhlS3qvb59X-c5NeMbczqeS36mjGd7Hcyz4BMajj57MF1uwvhhmcpBvZqOlDkc9d10ROWmZuL8N7gPyWs1m4ULIZ_DHsuwL9IFkIstAxaJChhdVmhx85nZhW-EU8je2Y7nrtdTrRUTSdTqbVpaUKo11vunPvSy1VCjL1N0twBHSljtRkcfaEnWZwE85EbOCtOld-zsRvZXY8PgQCmKTpAjeJI0v63cJXbG-O1HXOTnEsxk1bWmdqXk"/>
+</div>
+<div class="flex items-start justify-between">
+<div>
+<h3 class="text-2xl font-bold mb-4">Autonomous Bio-Lab</h3>
+<p class="text-white/50 font-body text-sm leading-relaxed max-w-sm">Closed-loop analytical systems for real-time biomarker sequencing and robotic sample processing.</p>
+</div>
+<span class="material-symbols-outlined text-primary-container text-4xl">precision_manufacturing</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-6 md:px-12 bg-white">
+<div class="max-w-[1400px] mx-auto">
+<div class="mb-16">
+<h2 class="text-3xl font-black mb-2">Lead System Architects</h2>
+<p class="text-on-surface-variant font-header text-xs tracking-[0.2em]">CLINICAL SPECIALISTS / DEPARTMENT HEADS</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] relative overflow-hidden bg-surface-variant mb-6 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Macro Scientist" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrEdFOSgNGjH8esrwkowKG-K1DXXadKuYVTHaNamvQD88VmYJTq_GAuVzU5pir0WkmXW14xrvZV_fP0zfup6OvuhxrijdvCLso6FLJG9nz3bpakTEed_oWf3Dx7nZU4LoA7pC146PRo77xBP_o6OQ1w4u_FHadSSsmHi12ikGZ4k1FDXtvgXF3cSZXvI1-jJAtUQjIBGFztRgekAxhDLDVMWxO533TAo_4BE69lqq2mxF06hbYR2XvcVIuugV5MyGf66Chu8SIy60"/>
+<div class="absolute top-4 right-4 bg-primary-container text-[8px] text-white px-2 py-1 font-header">SR-0822</div>
+</div>
+<h3 class="text-lg font-bold">Dr. Sarah Jenkins</h3>
+<p class="text-primary-container font-header text-[10px] font-semibold tracking-widest mt-1">CARDIAC DYNAMICS</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] relative overflow-hidden bg-surface-variant mb-6 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Clinical Specialist" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkTa_NyHn0OCHglQUL3PEO5cT-ND6-M7AVQRVsLpyoZsqPP2tmTxMq5ZZt4Px7qP6RVzR_1lLT917cLVOK8vUWC1J-3tZ1YwK7pEYefh9I1My0Q3DixVUeJl664Rw0t3ifRunexvMePwQRLSeDKuRXqwzdjxYK5nXjEX2BqvGisXb4xixyzwNUFhjyoxu16YFun_QIOaHw0s4H4znSl2RyCdbMGBbKaT65I_g__DG46XeE9a8TvB78Iad5xPaAxBd2eD58RWVyV74"/>
+<div class="absolute top-4 right-4 bg-primary-container text-[8px] text-white px-2 py-1 font-header">SR-0941</div>
+</div>
+<h3 class="text-lg font-bold">Dr. Marcus Thorne</h3>
+<p class="text-primary-container font-header text-[10px] font-semibold tracking-widest mt-1">PEDIATRIC GENOMICS</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] relative overflow-hidden bg-surface-variant mb-6 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Surgical Lead" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAATEgEtUKaZNbPz4bRV8YjZnITkD41u8QtHEWXxEP47AJFxQHhnZAJrJq3Hhv9htsXf8y7l1CJmjEDtnGKy_pEhW0Nzsw18ILdJIyV5v04kHwCA2BAai8JbIRZc0rEV51Q7eYqR5n9AJkx-ePsJqEmjBiwRWzkdEDN_UI65O5YQsiiuqabqCgzrt7SmcIb-83DwA-eKLI9PUpHM-OcEPJknl78SxwcdinPN4RIOcKkv18F_woXeVDxuWeo8TtMtCsMzVBsjZKEqAU"/>
+<div class="absolute top-4 right-4 bg-primary-container text-[8px] text-white px-2 py-1 font-header">SR-0732</div>
+</div>
+<h3 class="text-lg font-bold">Dr. Emily Chen</h3>
+<p class="text-primary-container font-header text-[10px] font-semibold tracking-widest mt-1">ROBOTIC SURGERY</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] relative overflow-hidden bg-surface-variant mb-6 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Neuro Lead" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWAWVV1CWUhYMT88WBEMgAmjQnx-VVajwWmlTAgMyI40Oh_dFdq4PJ3z30ao4-dE2o0k64RUc5kzlo6vdEWZaHttwe-M_1Hl8ruTzkj5UTnyxqQ0_RghDNL6d2rlhnUZ4VPK1KmOpCjRSbE-JuyMHtW__Pj-eEWM7x8JRf_ghJOQPcZhOFm5RsPfxXyWg0zc6kHCHVcPDe5uyD5p1ifW0Scz9hp0aSqFO23FyWcOcSxhycI78mn_R3Zu3qcM95hITx4REHiJYNyGU"/>
+<div class="absolute top-4 right-4 bg-primary-container text-[8px] text-white px-2 py-1 font-header">SR-1102</div>
+</div>
+<h3 class="text-lg font-bold">Dr. Robert Vance</h3>
+<p class="text-primary-container font-header text-[10px] font-semibold tracking-widest mt-1">NEURAL NETWORKS</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-6 md:px-12 bg-surface-container-low border-t border-surface-variant">
+<div class="max-w-[1400px] mx-auto">
+<div class="text-center mb-20">
+<h2 class="text-4xl font-black mb-4">Integrated Service Modules</h2>
+<div class="h-1 w-16 bg-primary-container mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-surface-variant border border-surface-variant">
+<div class="bg-white p-12 flex flex-col items-start hover:bg-primary-container group transition-all duration-300">
+<div class="mb-8 p-4 border border-surface-variant group-hover:border-white/30 text-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-4xl">emergency</span>
+</div>
+<h3 class="text-xl font-bold mb-4 group-hover:text-white">Emergency Response</h3>
+<p class="text-on-surface-variant text-sm font-body group-hover:text-white/70 leading-relaxed">High-velocity trauma protocols powered by predictive analytics for zero-latency clinical deployment.</p>
+</div>
+<div class="bg-white p-12 flex flex-col items-start hover:bg-primary-container group transition-all duration-300">
+<div class="mb-8 p-4 border border-surface-variant group-hover:border-white/30 text-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-4xl">clinical_notes</span>
+</div>
+<h3 class="text-xl font-bold mb-4 group-hover:text-white">Bio-Pharmacy</h3>
+<p class="text-on-surface-variant text-sm font-body group-hover:text-white/70 leading-relaxed">Precision pharmaceutical compounding featuring automated dispensing systems and molecular tracking.</p>
+</div>
+<div class="bg-white p-12 flex flex-col items-start hover:bg-primary-container group transition-all duration-300">
+<div class="mb-8 p-4 border border-surface-variant group-hover:border-white/30 text-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-4xl">science</span>
+</div>
+<h3 class="text-xl font-bold mb-4 group-hover:text-white">Diagnostics Hub</h3>
+<p class="text-on-surface-variant text-sm font-body group-hover:text-white/70 leading-relaxed">Comprehensive clinical data processing using advanced AI-driven diagnostic pattern recognition.</p>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-on-background text-white py-12 px-6 md:px-12 border-t border-white/5">
+<div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-3 opacity-50">
+<h2 class="text-lg font-bold font-header tracking-tighter">CuraMed <span class="font-light">v4.0.1</span></h2>
+</div>
+<div class="text-[10px] font-header tracking-widest text-white/30 text-center md:text-right">
+                    ESTABLISHED 2024 / PRECISION MEDICAL ENGINEERING / ENCRYPTED END-TO-END
+                </div>
+</div>
+</footer>
+</div>
+
+</body></html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verify Your Phone - Arha Hospital</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#e1e2e4",
+                        "on-surface-variant": "#434654",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "secondary-fixed": "#e2e2e2",
+                        "inverse-surface": "#253143",
+                        "surface": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#dfe0e0",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-secondary": "#ffffff",
+                        "primary": "#003d9b",
+                        "outline-variant": "#c3c6d6",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#414446",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "tertiary-container": "#595b5d",
+                        "on-primary-container": "#c4d2ff",
+                        "on-secondary-container": "#616363",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "surface-container": "#e7eeff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-tertiary-container": "#d2d3d5",
+                        "on-primary-fixed": "#001848",
+                        "surface-container-high": "#dee9ff",
+                        "primary-container": "#0052cc",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "surface-dim": "#cedbf2",
+                        "on-tertiary-fixed": "#191c1e",
+                        "secondary": "#5d5f5f",
+                        "surface-container-highest": "#d7e3fb",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#101c2d",
+                        "outline": "#737685",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-tint": "#0c56d0",
+                        "surface-variant": "#d7e3fb",
+                        "primary-fixed": "#dae2ff",
+                        "on-background": "#101c2d",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "background": "#f9f9ff"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        lg: "24px",
+                        gutter: "16px",
+                        unit: "4px",
+                        xs: "4px",
+                        sm: "8px",
+                        xl: "40px",
+                        "container-margin": "16px",
+                        md: "16px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "h1": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "h3": ["20px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "h2": ["24px", { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "label-sm": ["12px", { lineHeight: "1.2", fontWeight: "500" }],
+                        "label-md": ["14px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "body-sm": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen flex flex-col font-body-md text-on-background">
+<!-- Top Navigation (Small - Transactional Intent so Nav Shell hidden, but Back button needed) -->
+<header class="bg-surface-container-lowest border-b border-surface-container shadow-sm shadow-primary/5 sticky top-0 w-full z-50 flex items-center px-4 h-14 w-full">
+<button aria-label="Go back" class="hover:bg-surface-container rounded-full p-2 transition-colors flex items-center justify-center text-primary-container mr-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<span class="text-h3 font-h3 text-primary-container">Arha Hospital</span>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col justify-center items-center px-container-margin py-xl max-w-md mx-auto w-full">
+<!-- Verification Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm shadow-primary/5 border border-surface-container w-full p-lg flex flex-col items-center text-center">
+<!-- Icon/Illustration -->
+<div class="bg-surface-container-low rounded-full w-20 h-20 flex items-center justify-center mb-md text-primary-container">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">sms</span>
+</div>
+<!-- Headings -->
+<h1 class="text-h2 font-h2 text-on-background mb-sm">Verify Your Phone</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mb-xl">
+                Enter the OTP sent to your phone number
+            </p>
+<!-- OTP Input Form -->
+<form class="w-full flex flex-col items-center">
+<!-- 6 Digit Input Group -->
+<div class="flex gap-2 justify-center w-full mb-xl">
+<input aria-label="Digit 1" class="w-12 h-14 text-center text-h3 font-h3 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-background focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all shadow-sm shadow-primary/5" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input aria-label="Digit 2" class="w-12 h-14 text-center text-h3 font-h3 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-background focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all shadow-sm shadow-primary/5" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input aria-label="Digit 3" class="w-12 h-14 text-center text-h3 font-h3 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-background focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all shadow-sm shadow-primary/5" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input aria-label="Digit 4" class="w-12 h-14 text-center text-h3 font-h3 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-background focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all shadow-sm shadow-primary/5" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input aria-label="Digit 5" class="w-12 h-14 text-center text-h3 font-h3 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-background focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all shadow-sm shadow-primary/5" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input aria-label="Digit 6" class="w-12 h-14 text-center text-h3 font-h3 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-background focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition-all shadow-sm shadow-primary/5" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+</div>
+<!-- Verify Button -->
+<button class="w-full bg-primary-container text-on-primary font-label-md text-label-md py-4 rounded-lg shadow-sm shadow-primary/10 hover:bg-primary-fixed-variant transition-colors flex items-center justify-center gap-2 mb-md min-h-[48px]" type="button">
+<span>Verify OTP</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+<!-- Resend Logic -->
+<div class="text-center mt-sm">
+<p class="text-body-sm font-body-sm text-on-surface-variant flex items-center justify-center gap-1">
+                        Didn't receive the code? 
+                        <span class="text-primary-container font-medium">Resend OTP in <span class="tabular-nums">30</span>s</span>
+</p>
+</div>
+</form>
+</div>
+</main>
+</body></html>

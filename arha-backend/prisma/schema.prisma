@@ -1,0 +1,360 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+//////////////////////
+// ENUMS
+//////////////////////
+
+enum SystemRole {
+  ADMIN
+  RECEPTIONIST
+  NURSE
+  DOCTOR
+  PATIENT
+}
+
+enum UserPatientRole {
+  OWNER
+  GUARDIAN
+}
+
+enum Relation {
+  SELF
+  FATHER
+  MOTHER
+  SIBLING
+  SPOUSE
+  CHILD
+  OTHER
+}
+
+enum AppointmentStatus {
+  REQUESTED
+  CONFIRMED
+  ARRIVED
+  IN_PROGRESS
+  ON_HOLD
+  COMPLETED
+  REJECTED
+  CANCELLED
+  RESCHEDULE_REQUESTED
+}
+
+enum BookingSource {
+  WEBSITE
+  HOSPITAL
+}
+
+enum PreferredTime {
+  MORNING
+  AFTERNOON
+  EVENING
+}
+
+enum TestStatus {
+  ORDERED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+}
+
+//////////////////////
+// USER
+//////////////////////
+
+model User {
+  id          String   @id @default(uuid())
+  name        String?
+  phone       String   @unique
+  password    String?
+  role        SystemRole
+
+  isBlocked   Boolean  @default(false)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  patients        UserPatient[]
+  bookedAppointments Appointment[] @relation("BookedBy")
+
+  doctorProfile   Doctor?
+
+  @@index([phone])
+}
+
+//////////////////////
+// PATIENT
+//////////////////////
+w
+model Patient {
+  id           String   @id @default(uuid())
+  patientCode  String   @unique
+  name         String
+  dob          DateTime?
+  gender       String?
+
+  isDeleted    Boolean  @default(false)
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  users        UserPatient[]
+  appointments Appointment[]
+  prescriptions Prescription[]
+}
+
+//////////////////////
+// USER-PATIENT
+//////////////////////
+
+model UserPatient {
+  id         String   @id @default(uuid())
+
+  userId     String
+  patientId  String
+
+  role       UserPatientRole
+  relation   Relation
+
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  patient    Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, patientId])
+}
+
+//////////////////////
+// HOSPITAL
+//////////////////////
+
+model Hospital {
+  id        String   @id @default(uuid())
+  name      String
+
+  createdAt DateTime @default(now())
+
+  doctors      Doctor[]
+  appointments Appointment[]
+}
+
+//////////////////////
+// DOCTOR
+//////////////////////
+
+model Doctor {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  hospitalId  String
+
+  specialty   String?
+  fee         Int?
+
+  user        User     @relation(fields: [userId], references: [id])
+  hospital    Hospital @relation(fields: [hospitalId], references: [id])
+
+  appointments Appointment[]
+}
+
+//////////////////////
+// APPOINTMENT
+//////////////////////
+
+model Appointment {
+  id              String   @id @default(uuid())
+
+  patientId       String
+  hospitalId      String
+  doctorId        String?
+
+  date            DateTime
+  startTime       DateTime?
+
+  preferredTime   PreferredTime
+  description     String?
+
+  status          AppointmentStatus @default(REQUESTED)
+
+  // Booking
+  bookingSource   BookingSource
+
+  bookedByUserId  String?
+  bookedByName    String?
+  bookedByPhone   String?
+
+  // Arrival & Queue
+  arrivalTime     DateTime?
+  isPresent       Boolean   @default(false)
+  isLate          Boolean   @default(false)
+  isReturnPatient Boolean   @default(false)
+  priorityOverride Int?
+  isNoShow        Boolean   @default(false)
+
+  // Test Flow
+  isReportReady   Boolean   @default(false)
+
+  // Cancellation
+  cancelledByUserId String?
+  cancelReason      String?
+  cancelledAt       DateTime?
+
+  // Rejection
+  rejectReason    String?
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  version         Int      @default(1)
+
+  patient         Patient  @relation(fields: [patientId], references: [id])
+  hospital        Hospital @relation(fields: [hospitalId], references: [id])
+  doctor          Doctor?  @relation(fields: [doctorId], references: [id])
+  bookedByUser    User?    @relation("BookedBy", fields: [bookedByUserId], references: [id])
+
+  prescription    Prescription?
+  tests           Test[]
+  billing         Billing?
+
+  @@index([patientId])
+  @@index([hospitalId])
+  @@index([doctorId, date])
+}
+
+//////////////////////
+// IDEMPOTENCY REQUEST
+//////////////////////
+
+model IdempotencyRequest {
+  id                String   @id @default(uuid())
+  idempotencyKey    String
+  userId            String
+  endpoint          String
+  method            String
+  requestBody       Json
+  responseStatus    Int
+  responseBody      Json
+  createdAt         DateTime @default(now())
+  expiresAt         DateTime
+
+  @@unique([idempotencyKey, userId, endpoint])
+  @@index([expiresAt])
+}
+
+//////////////////////
+// PRESCRIPTION
+//////////////////////
+
+model Prescription {
+  id            String   @id @default(uuid())
+  appointmentId String   @unique
+  patientId     String
+
+  notes         String?
+
+  createdAt     DateTime @default(now())
+
+  isDeleted     Boolean  @default(false)
+  deletedAt     DateTime?
+
+  appointment   Appointment @relation(fields: [appointmentId], references: [id])
+  patient       Patient     @relation(fields: [patientId], references: [id])
+
+  medicines     Medicine[]
+}
+
+//////////////////////
+// MEDICINE
+//////////////////////
+
+model Medicine {
+  id             String @id @default(uuid())
+  prescriptionId String
+
+  name           String
+  dosage         String
+  timing         String
+  quantity       Int
+
+  prescription   Prescription @relation(fields: [prescriptionId], references: [id])
+}
+
+//////////////////////
+// TEST
+//////////////////////
+
+model Test {
+  id            String     @id @default(uuid())
+  appointmentId String
+
+  name          String
+  status        TestStatus @default(ORDERED)
+  result        Json?
+
+  createdAt     DateTime   @default(now())
+
+  isDeleted     Boolean  @default(false)
+  deletedAt     DateTime?
+
+  appointment   Appointment @relation(fields: [appointmentId], references: [id])
+}
+
+//////////////////////
+// BILLING
+//////////////////////
+
+model Billing {
+  id            String        @id @default(uuid())
+  appointmentId String        @unique
+
+  consultation  Int
+  testCharges   Int
+  total         Int
+
+  status        PaymentStatus @default(PENDING)
+
+  createdAt     DateTime @default(now())
+
+  appointment   Appointment @relation(fields: [appointmentId], references: [id])
+}
+
+//////////////////////
+// OTP
+//////////////////////
+
+model Otp {
+  id        String   @id @default(uuid())
+  phone     String
+  otp       String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  isVerified Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  @@index([phone])
+}
+
+//////////////////////
+// AUDIT LOG
+//////////////////////
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String
+  metadata  Json?
+
+  createdAt DateTime @default(now())
+}

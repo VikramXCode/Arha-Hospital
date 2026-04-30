@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Staff Management - Mobile</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#e1e2e4",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f9f9ff",
+                        "on-surface": "#101c2d",
+                        "outline-variant": "#c3c6d6",
+                        "on-surface-variant": "#434654",
+                        "tertiary": "#414446",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-primary-container": "#c4d2ff",
+                        "secondary": "#5d5f5f",
+                        "outline": "#737685",
+                        "on-secondary-container": "#616363",
+                        "primary-container": "#0052cc",
+                        "inverse-surface": "#253143",
+                        "surface-container": "#e7eeff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-primary-fixed": "#001848",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#003d9b",
+                        "surface-container-low": "#f0f3ff",
+                        "inverse-primary": "#b2c5ff",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-background": "#101c2d",
+                        "on-secondary-fixed-variant": "#454747",
+                        "background": "#f9f9ff",
+                        "tertiary-container": "#595b5d",
+                        "surface": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#dfe0e0",
+                        "surface-variant": "#d7e3fb",
+                        "surface-dim": "#cedbf2",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-container-high": "#dee9ff",
+                        "on-tertiary-container": "#d2d3d5",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0c56d0",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-container-highest": "#d7e3fb",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#dae2ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "xl": "40px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "4px"
+                    },
+                    fontFamily: {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-sm": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "label-md": ["14px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "h1": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "label-sm": ["12px", { lineHeight: "1.2", fontWeight: "500" }],
+                        "h3": ["20px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "h2": ["24px", { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom subtle shadow for elevated components based on style guidance */
+        .shadow-ambient-1 {
+            box-shadow: 0 4px 12px rgba(0, 82, 204, 0.08);
+        }
+        .shadow-ambient-2 {
+            box-shadow: 0 8px 24px rgba(0, 82, 204, 0.12);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col md:flex-row">
+<!-- DESKTOP SIDE NAVIGATION (Hidden on Mobile) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-white dark:bg-slate-900 border-r border-slate-100 dark:border-slate-800 shadow-[4px_0_24px_rgba(0,82,204,0.04)] z-40 py-6">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-primary text-[28px]">local_hospital</span>
+</div>
+<div>
+<h1 class="text-blue-700 dark:text-blue-400 font-bold text-xl tracking-tight">MediAdmin</h1>
+<p class="font-label-sm text-label-sm text-outline">Director Portal</p>
+</div>
+</div>
+<ul class="flex flex-col gap-1 px-3">
+<li>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<!-- ACTIVE STATE -->
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-r-4 border-blue-600 active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined fill">badge</span>
+<span class="font-label-md text-label-md">Staff Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">lab_research</span>
+<span class="font-label-md text-label-md">Test Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Fees Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- MAIN CONTENT WRAPPER -->
+<div class="flex-1 flex flex-col min-h-screen md:ml-64 pb-20 md:pb-0">
+<!-- TOP APP BAR -->
+<header class="h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 sticky top-0 z-30 shadow-sm flex items-center justify-between px-gutter md:px-8">
+<!-- Mobile Brand (Hidden on Desktop) -->
+<div class="md:hidden flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">local_hospital</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">MediAdmin</span>
+</div>
+<!-- Desktop Title (Hidden on Mobile) -->
+<div class="hidden md:block">
+<h2 class="font-h3 text-h3 text-on-surface">Hospital Management System</h2>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container rounded text-on-surface-variant">Director Mode</span>
+</div>
+<button class="text-slate-500 hover:text-blue-600 transition-colors w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hidden md:flex text-slate-500 hover:text-blue-600 transition-colors w-10 h-10 items-center justify-center rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant cursor-pointer">
+<img alt="Director Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoIAUh5i74AFigSmKUrU-XVb_Brk7spXC-UckFKVA0dG7RAtfqlLIBgc2Jvo7lVs6_lsqC-3NB2OvKh1imZkaViH5mr0paXOtyXMF9O_j-fbeenMoTrFS_IuwcbUA-ss6tHFl5puZ_BOD4qfq4BAA3iMp9dJG0ZDRtSOyH2hNXjVXr5mnuQys65Ms5IPag5kdK_1kfPkBpwtgYB_zNNSzr1aoa29k1HlhN2vqFlcXCJOxhs2oGBBaHjqIn0MBSMh8Qa1V8mfUvuPU"/>
+</div>
+</div>
+</header>
+<!-- CANVAS AREA -->
+<main class="flex-1 p-gutter md:p-lg lg:p-xl max-w-4xl mx-auto w-full flex flex-col gap-lg">
+<!-- Page Header & Primary Action -->
+<div class="flex items-center justify-between mt-sm">
+<div>
+<h2 class="font-h2 text-h2 text-on-surface">Staff Directory</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage personnel and roles</p>
+</div>
+<button class="hidden md:flex items-center justify-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg min-h-[48px] shadow-ambient-1 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    Add Staff
+                </button>
+</div>
+<!-- MOBILE QUICK ADD FORM (Prominent Card) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-ambient-1 border border-surface-container p-md flex flex-col gap-md relative overflow-hidden">
+<!-- Decorative subtle accent -->
+<div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary">person_add</span>
+<h3 class="font-h3 text-h3 text-on-surface">New Staff Entry</h3>
+</div>
+<form class="flex flex-col gap-md">
+<!-- Full Name -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="fullName">Full Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded min-h-[48px] px-3 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" id="fullName" placeholder="e.g. Dr. Sarah Jenkins" type="text"/>
+</div>
+<div class="flex flex-col md:flex-row gap-md">
+<!-- Phone -->
+<div class="flex flex-col gap-xs flex-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="phone">Phone Number</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded min-h-[48px] px-3 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" id="phone" placeholder="(555) 123-4567" type="tel"/>
+</div>
+<!-- Role -->
+<div class="flex flex-col gap-xs flex-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="role">Role / Department</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded min-h-[48px] px-3 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none appearance-none cursor-pointer" id="role">
+<option disabled="" selected="" value="">Select a role...</option>
+<option value="physician">Physician</option>
+<option value="nurse">Registered Nurse</option>
+<option value="technician">Lab Technician</option>
+<option value="admin">Administration</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Action -->
+<div class="mt-2 flex justify-end">
+<button class="w-full md:w-auto bg-primary text-on-primary font-label-md text-label-md px-6 py-2 rounded-lg min-h-[48px] flex items-center justify-center gap-2 hover:bg-primary/90 active:scale-[0.98] transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                            Save Entry
+                        </button>
+</div>
+</form>
+</section>
+<!-- STAFF LIST (Card-based) -->
+<section class="flex flex-col gap-sm">
+<!-- Search/Filter Bar -->
+<div class="relative w-full mb-2">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-bright border border-outline-variant rounded-full min-h-[48px] pl-10 pr-4 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" placeholder="Search staff by name or role..." type="text"/>
+</div>
+<!-- Staff Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-md flex items-center gap-md shadow-ambient-1 border border-surface-container hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-h3 shrink-0">
+                        SJ
+                    </div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-h3 text-body-lg text-on-surface truncate">Dr. Sarah Jenkins</h4>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm whitespace-nowrap">Physician</span>
+</div>
+<div class="flex items-center gap-4 mt-1 text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span class="font-body-sm text-body-sm">(555) 987-6543</span>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-outline hover:text-primary hover:bg-surface-container transition-colors shrink-0">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Staff Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-md flex items-center gap-md shadow-ambient-1 border border-surface-container hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-h3 shrink-0">
+                        MR
+                    </div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-h3 text-body-lg text-on-surface truncate">Michael Rodriguez</h4>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm whitespace-nowrap">RN, Head Nurse</span>
+</div>
+<div class="flex items-center gap-4 mt-1 text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span class="font-body-sm text-body-sm">(555) 321-0987</span>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-outline hover:text-primary hover:bg-surface-container transition-colors shrink-0">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Staff Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-md flex items-center gap-md shadow-ambient-1 border border-surface-container hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-h3 shrink-0">
+                        EL
+                    </div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-h3 text-body-lg text-on-surface truncate">Emily Chen</h4>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm whitespace-nowrap">Lab Tech</span>
+</div>
+<div class="flex items-center gap-4 mt-1 text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span class="font-body-sm text-body-sm">(555) 456-7890</span>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-outline hover:text-primary hover:bg-surface-container transition-colors shrink-0">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</section>
+</main>
+</div>
+<!-- MOBILE BOTTOM NAVIGATION (Hidden on Desktop) -->
+<!-- Synthesized from SideNavBar JSON for mobile context -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-surface-container pb-safe pt-2 px-2 shadow-[0_-4px_16px_rgba(0,0,0,0.05)] z-40 flex justify-around items-center h-[72px]">
+<a class="flex flex-col items-center justify-center w-16 h-full gap-1 text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span class="text-[10px] font-medium tracking-wide">Home</span>
+</a>
+<!-- ACTIVE -->
+<a class="flex flex-col items-center justify-center w-16 h-full gap-1 text-primary transition-colors" href="#">
+<div class="bg-primary-container text-on-primary-container px-4 py-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined fill text-[24px]">badge</span>
+</div>
+<span class="text-[10px] font-bold tracking-wide">Staff</span>
+</a>
+<a class="flex flex-col items-center justify-center w-16 h-full gap-1 text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">lab_research</span>
+<span class="text-[10px] font-medium tracking-wide">Tests</span>
+</a>
+<a class="flex flex-col items-center justify-center w-16 h-full gap-1 text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-[10px] font-medium tracking-wide">More</span>
+</a>
+</nav>
+<!-- Support for safe area padding on mobile devices -->
+<style>
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</body></html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Medical Team Dashboard - Lab Results Entry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#191b23",
+                      "secondary-container": "#dee0e2",
+                      "tertiary-fixed-dim": "#ffb59b",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "outline": "#737685",
+                      "on-secondary-container": "#606365",
+                      "tertiary-fixed": "#ffdbcf",
+                      "tertiary-container": "#a33500",
+                      "status-pending": "#FFAB00",
+                      "secondary-fixed": "#e1e2e4",
+                      "on-primary-fixed-variant": "#0040a2",
+                      "background": "#faf8ff",
+                      "surface-bright": "#faf8ff",
+                      "error-container": "#ffdad6",
+                      "bg-main": "#F4F5F7",
+                      "primary": "#003d9b",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c3c6d6",
+                      "inverse-primary": "#b2c5ff",
+                      "surface-dim": "#d9d9e4",
+                      "on-tertiary": "#ffffff",
+                      "text-body": "#42526E",
+                      "surface-variant": "#e1e2ec",
+                      "on-primary": "#ffffff",
+                      "primary-fixed": "#dae2ff",
+                      "primary-tint": "#DEEBFF",
+                      "secondary-fixed-dim": "#c5c6c8",
+                      "primary-container": "#0052cc",
+                      "on-secondary-fixed-variant": "#444749",
+                      "surface-container-lowest": "#ffffff",
+                      "text-caption": "#6B778C",
+                      "text-heading": "#172B4D",
+                      "status-success": "#36B37E",
+                      "on-secondary-fixed": "#191c1e",
+                      "on-primary-fixed": "#001848",
+                      "on-tertiary-fixed-variant": "#812800",
+                      "border-gray": "#DFE1E6",
+                      "surface-container-low": "#f3f3fd",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#7b2600",
+                      "primary-deep": "#0747A6",
+                      "on-tertiary-container": "#ffc6b2",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#2e3038",
+                      "on-tertiary-fixed": "#380d00",
+                      "surface-container-highest": "#e1e2ec",
+                      "surface-container-high": "#e7e7f2",
+                      "on-surface-variant": "#434654",
+                      "surface": "#faf8ff",
+                      "inverse-on-surface": "#f0f0fb",
+                      "on-primary-container": "#c4d2ff",
+                      "status-error": "#FF5630",
+                      "on-background": "#191b23",
+                      "error": "#ba1a1a",
+                      "surface-container": "#ededf8",
+                      "surface-tint": "#0c56d0",
+                      "secondary": "#5c5f60"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "8px",
+                      "base": "4px",
+                      "sm": "16px",
+                      "lg": "32px",
+                      "gutter": "24px",
+                      "sidebar-width": "260px",
+                      "md": "24px",
+                      "xl": "48px"
+              },
+              "fontFamily": {
+                      "caption": [
+                              "Inter"
+                      ],
+                      "h3": [
+                              "Inter"
+                      ],
+                      "button": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "h1": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "h2": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "h3": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "button": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "h1": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "h2": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-lg text-body-lg flex min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-50 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-none font-['Inter'] text-sm antialiased flex flex-col p-4 space-y-2">
+<div class="mb-lg px-4 pt-sm">
+<h1 class="text-xl font-black tracking-tighter text-blue-600 dark:text-blue-400">St. Luke's Central</h1>
+<p class="text-text-caption font-caption text-caption mt-base">Medical Command</p>
+</div>
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="person_filled">person_filled</span>
+                Patients
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                Schedules
+            </a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 rounded-lg font-semibold transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+                Tasks
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+                Medical Records
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+                Staff Directory
+            </a>
+</nav>
+<div class="mt-auto border-t border-border-gray pt-sm space-y-xs">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+                Account Settings
+            </a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="flex-1 ml-[256px] flex flex-col min-h-screen bg-bg-main">
+<!-- TopNavBar Component -->
+<header class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md docked full-width top-0 z-40 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_12px_rgba(0,0,0,0.05)] flex justify-between items-center w-full px-6 h-16 sticky">
+<div class="flex items-center gap-md">
+<!-- Search Bar -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary focus:bg-white transition-colors text-sm w-64 text-on-surface placeholder:text-outline" placeholder="Search patients, tests..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:opacity-80 transition-all rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:opacity-80 transition-all rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:opacity-80 transition-all rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm ml-xs">
+                    CS
+                </div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-lg flex-1 max-w-7xl w-full mx-auto space-y-md">
+<!-- Page Title -->
+<div>
+<h2 class="font-h2 text-h2 text-text-heading">Laboratory Results Entry</h2>
+<p class="font-body-sm text-body-sm text-text-caption mt-base">Enter and verify test results for pending orders.</p>
+</div>
+<!-- Patient Header Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] p-md flex items-center justify-between border border-border-gray">
+<div class="flex items-center gap-md">
+<div class="h-12 w-12 rounded-full bg-primary-tint text-primary flex items-center justify-center font-h3 text-h3">
+                        EH
+                    </div>
+<div>
+<h3 class="font-h3 text-h3 text-text-heading">Evelyn Harper</h3>
+<div class="flex gap-md mt-base font-body-sm text-body-sm text-text-caption">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="id_card">id_card</span> ID: PT-88392-A</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="cake">cake</span> DOB: 14/05/1982 (42Y)</span>
+</div>
+</div>
+</div>
+<div class="flex gap-xs">
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant rounded-full font-caption text-caption">STAT Order</span>
+<span class="px-3 py-1 bg-status-pending text-white rounded-full font-caption text-caption">Pending Results</span>
+</div>
+</div>
+<!-- Entry Layout -->
+<div class="flex gap-md items-start">
+<!-- Sub Navigation (Left) -->
+<div class="w-64 shrink-0 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-gray overflow-hidden">
+<div class="p-sm border-b border-border-gray bg-surface-container-low">
+<h4 class="font-body-sm text-body-sm font-semibold text-text-heading">Assigned Tests</h4>
+</div>
+<nav class="flex flex-col p-xs">
+<button class="text-left px-sm py-xs rounded-lg font-body-sm text-body-sm bg-primary-tint text-primary font-semibold transition-colors flex justify-between items-center">
+                            Metabolic Panel
+                            <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="text-left px-sm py-xs rounded-lg font-body-sm text-body-sm text-text-body hover:bg-surface-container transition-colors flex justify-between items-center">
+                            Complete Blood Count
+                        </button>
+<button class="text-left px-sm py-xs rounded-lg font-body-sm text-body-sm text-text-body hover:bg-surface-container transition-colors flex justify-between items-center">
+                            Urinalysis
+                        </button>
+</nav>
+</div>
+<!-- Result Entry Form (Right) -->
+<div class="flex-1 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-gray flex flex-col">
+<div class="p-md border-b border-border-gray flex justify-between items-center">
+<h3 class="font-h3 text-h3 text-text-heading">Metabolic Panel</h3>
+<span class="font-caption text-caption text-text-caption">Collected: Today, 08:30 AM</span>
+</div>
+<div class="p-md flex-1">
+<!-- Table Header pseudo -->
+<div class="grid grid-cols-12 gap-sm pb-xs border-b border-border-gray font-caption text-caption text-text-caption mb-sm">
+<div class="col-span-4">Analyte</div>
+<div class="col-span-5">Result Value</div>
+<div class="col-span-3">Reference Range</div>
+</div>
+<!-- Rows -->
+<div class="space-y-sm">
+<!-- Glucose -->
+<div class="grid grid-cols-12 gap-sm items-center py-2">
+<div class="col-span-4 font-body-sm text-body-sm font-medium text-text-heading">Glucose</div>
+<div class="col-span-5 flex items-center gap-2">
+<input class="w-32 rounded-lg border border-outline-variant px-sm py-2 font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary shadow-sm outline-none" placeholder="--" type="number"/>
+<span class="font-caption text-caption text-text-caption">mg/dL</span>
+</div>
+<div class="col-span-3 font-caption text-caption text-text-body">70 - 99</div>
+</div>
+<!-- Calcium -->
+<div class="grid grid-cols-12 gap-sm items-center py-2">
+<div class="col-span-4 font-body-sm text-body-sm font-medium text-text-heading">Calcium</div>
+<div class="col-span-5 flex items-center gap-2">
+<input class="w-32 rounded-lg border border-outline-variant px-sm py-2 font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary shadow-sm outline-none" placeholder="--" type="number"/>
+<span class="font-caption text-caption text-text-caption">mg/dL</span>
+</div>
+<div class="col-span-3 font-caption text-caption text-text-body">8.6 - 10.3</div>
+</div>
+<!-- Sodium -->
+<div class="grid grid-cols-12 gap-sm items-center py-2">
+<div class="col-span-4 font-body-sm text-body-sm font-medium text-text-heading">Sodium</div>
+<div class="col-span-5 flex items-center gap-2">
+<input class="w-32 rounded-lg border border-outline-variant px-sm py-2 font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary shadow-sm outline-none" placeholder="--" type="number"/>
+<span class="font-caption text-caption text-text-caption">mEq/L</span>
+</div>
+<div class="col-span-3 font-caption text-caption text-text-body">135 - 145</div>
+</div>
+<!-- Potassium -->
+<div class="grid grid-cols-12 gap-sm items-center py-2">
+<div class="col-span-4 font-body-sm text-body-sm font-medium text-text-heading">Potassium</div>
+<div class="col-span-5 flex items-center gap-2">
+<input class="w-32 rounded-lg border border-outline-variant px-sm py-2 font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary shadow-sm outline-none" placeholder="--" type="number"/>
+<span class="font-caption text-caption text-text-caption">mEq/L</span>
+</div>
+<div class="col-span-3 font-caption text-caption text-text-body">3.5 - 5.2</div>
+</div>
+<!-- BUN -->
+<div class="grid grid-cols-12 gap-sm items-center py-2">
+<div class="col-span-4 font-body-sm text-body-sm font-medium text-text-heading">BUN</div>
+<div class="col-span-5 flex items-center gap-2">
+<input class="w-32 rounded-lg border border-outline-variant px-sm py-2 font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary shadow-sm outline-none" placeholder="--" type="number"/>
+<span class="font-caption text-caption text-text-caption">mg/dL</span>
+</div>
+<div class="col-span-3 font-caption text-caption text-text-body">7 - 20</div>
+</div>
+</div>
+<!-- Notes Area -->
+<div class="mt-lg">
+<label class="block font-body-sm text-body-sm font-medium text-text-heading mb-xs">Technician Notes (Optional)</label>
+<textarea class="w-full rounded-lg border border-outline-variant p-sm font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary shadow-sm outline-none placeholder:text-outline" placeholder="Add any relevant observations regarding sample quality..." rows="3"></textarea>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-md bg-surface-container-low border-t border-border-gray flex justify-end gap-sm rounded-b-xl">
+<button class="bg-primary-tint text-primary rounded-lg px-sm py-xs font-button text-button hover:bg-primary-fixed transition-colors">
+                            Save Draft
+                        </button>
+<button class="bg-primary text-on-primary rounded-lg px-sm py-xs font-button text-button shadow-sm hover:bg-primary-deep transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+                            Submit &amp; Verify Results
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

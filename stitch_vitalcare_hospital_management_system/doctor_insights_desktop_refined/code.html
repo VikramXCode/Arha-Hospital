@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#737685",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-secondary-container": "#616363",
+                        "on-primary": "#ffffff",
+                        "background": "#f9f9ff",
+                        "on-primary-fixed": "#001848",
+                        "on-tertiary-container": "#d2d3d5",
+                        "primary-fixed": "#dae2ff",
+                        "on-primary-container": "#c4d2ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "primary": "#003d9b",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "inverse-surface": "#253143",
+                        "primary-container": "#0052cc",
+                        "tertiary-fixed": "#e1e2e4",
+                        "secondary-container": "#dfe0e0",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#e7eeff",
+                        "on-surface-variant": "#434654",
+                        "on-surface": "#101c2d",
+                        "surface-dim": "#cedbf2",
+                        "on-background": "#101c2d",
+                        "inverse-primary": "#b2c5ff",
+                        "tertiary-container": "#595b5d",
+                        "surface-container-low": "#f0f3ff",
+                        "outline-variant": "#c3c6d6",
+                        "surface-bright": "#f9f9ff",
+                        "surface-container-highest": "#d7e3fb",
+                        "surface-container-high": "#dee9ff",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "surface-variant": "#d7e3fb",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#0c56d0",
+                        "secondary": "#5d5f5f",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#414446",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "surface": "#f9f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "40px",
+                        "unit": "4px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "container-margin": "16px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Inter"], "body-lg": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "h2": ["Inter"], "body-sm": ["Inter"], "h3": ["Inter"], "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { background-color: #f9f9ff; }
+    </style>
+</head>
+<body class="font-body-md text-on-background min-h-screen flex">
+<!-- NavigationDrawer Shell (SideNav for Desktop) -->
+<aside class="fixed inset-y-0 left-0 z-[60] flex flex-col h-full w-72 bg-white border-r border-slate-100 shadow-2xl">
+<!-- Header Section -->
+<div class="p-lg flex flex-col items-start gap-sm">
+<div class="flex items-center gap-md mb-lg">
+<img alt="Dr. Julian Smith" class="w-12 h-12 rounded-full bg-slate-100 object-cover" data-alt="professional portrait of a male doctor in his 40s wearing a white clinical coat with a soft blurred hospital background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyInCLg-enO4Zc9aTmp9F3-OW4TaBNfbVQyjQEGnCR6_OyM4ryomR4j9-eq0ZV5Kp_V-H_hEdHaoHI1NnBTLP_vUmymUtsPHmS8GRe9K-haZNGRkftV_J-L_wy79FdhSzNp2iBMiHL38YAg9hZxkkTTtACkbNjA6d0mpsDqJjoeukLTWjYmIi5iJbhNJpLR29ZIOzjiJOrW71I49_jktGdqUk7nPNP5hL-arBaZwRdEy6Fmic5gV5BIG1Lupavhb884nMISmY5TWk"/>
+<div>
+<h3 class="font-h3 text-primary-container leading-none">Dr. Julian Smith</h3>
+<p class="font-label-sm text-secondary">Head of Cardiology</p>
+</div>
+</div>
+<div class="w-full">
+<p class="font-label-sm text-outline px-md mb-sm">MAIN MENU</p>
+<nav class="flex flex-col gap-xs w-full">
+<a class="flex items-center gap-md px-md py-3 bg-blue-50 text-[#0052CC] font-semibold rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="font-label-md">Medical Records</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="font-label-md">Schedule</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md">Department Analytics</span>
+</a>
+</nav>
+</div>
+</div>
+<div class="mt-auto p-lg border-t border-slate-100">
+<nav class="flex flex-col gap-xs w-full">
+<a class="flex items-center gap-md px-md py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md">Support</span>
+</a>
+</nav>
+<div class="mt-lg p-md bg-slate-50 rounded-xl">
+<p class="font-label-sm text-outline">LOCATION</p>
+<p class="font-label-md text-on-surface">St. Mary's Hospital</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-72 min-h-screen">
+<!-- TopAppBar Shell -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-xl h-16 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-[0_4px_20px_rgba(0,82,204,0.08)]">
+<h1 class="text-lg font-bold text-[#0052CC] font-h2">Doctor Insights</h1>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm px-md py-2 bg-slate-50 rounded-full border border-slate-100">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-64" placeholder="Search patient insights..." type="text"/>
+</div>
+<button class="relative p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-white"></span>
+</button>
+<div class="flex items-center gap-sm">
+<img alt="Doctor Profile" class="w-8 h-8 rounded-full border border-primary/20" data-alt="close up avatar of a male physician in professional attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL9-v6_cUJbAIEIV7jtVhesrUrU77L2RwzvzlatH_sNXp_dPhXXVQk_UHUeEn5U0iFg7HctQtec_YZVcvzjnhGed1FQhpdO5mGrjsZba-jbVXU5qjELfuzeRuUuA1iiTKZyX4jXet9lO8PBu3RyPfU41Tdp2qi9RzONsaCn40OgHAQKDjUcxR76GgXTyMImGBBSLh7r7bSmH0pvgFjAMrZTMxFPSk4L43TKe5-mPXUNqGhuN2Om6ZTBlX2RmxOBl4jCQa8MUIHDck"/>
+<span class="material-symbols-outlined text-slate-400" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-xl max-w-7xl mx-auto space-y-xl">
+<!-- Alert Banner -->
+<div class="flex items-center justify-between p-lg bg-error-container/40 border border-error/10 rounded-xl">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 flex items-center justify-center bg-error rounded-full text-white">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<div>
+<h4 class="font-label-md text-on-error-container">Urgent Attention Required</h4>
+<p class="font-body-sm text-on-error-container/80">⚠️ 3 patients reported not well after their recent consultations.</p>
+</div>
+</div>
+<button class="bg-error text-white px-lg py-2 rounded-lg font-label-md hover:opacity-90 transition-all active:scale-95 shadow-md">
+                    View Patients
+                </button>
+</div>
+<!-- Summary Metrics Cards (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="bg-white p-lg rounded-xl shadow-sm border border-slate-100 flex flex-col justify-between">
+<div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-xs">Patients Today</p>
+<h2 class="font-h1 text-primary-container">18</h2>
+</div>
+<div class="mt-md flex items-center gap-xs text-primary font-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span>12% from yesterday</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-slate-100 flex flex-col justify-between">
+<div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-xs">Patients This Week</p>
+<h2 class="font-h1 text-primary-container">96</h2>
+</div>
+<div class="mt-md flex items-center gap-xs text-primary font-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+<span>Avg. 13.7 patients/day</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-slate-100 flex flex-col justify-between">
+<div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-xs">Patients This Month</p>
+<h2 class="font-h1 text-primary-container">320</h2>
+</div>
+<div class="mt-md flex items-center gap-xs text-slate-400 font-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="show_chart">show_chart</span>
+<span>Consistent with last month</span>
+</div>
+</div>
+</section>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Left Column: Feedback Summary -->
+<section class="lg:col-span-5 space-y-lg">
+<div class="bg-white p-lg rounded-xl shadow-sm border border-slate-100 h-full">
+<div class="flex items-center justify-between mb-xl">
+<h3 class="font-h3 text-on-surface">Feedback Summary</h3>
+<span class="material-symbols-outlined text-outline" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="space-y-xl">
+<!-- Progress Bars -->
+<div class="space-y-sm">
+<div class="flex justify-between items-end">
+<span class="font-label-md text-on-surface">Better</span>
+<span class="font-h2 text-primary-container">70%</span>
+</div>
+<div class="h-3 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 70%"></div>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between items-end">
+<span class="font-label-md text-on-surface">Same</span>
+<span class="font-h2 text-slate-500">20%</span>
+</div>
+<div class="h-3 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-slate-400 rounded-full" style="width: 20%"></div>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between items-end">
+<span class="font-label-md text-on-surface">Worse</span>
+<span class="font-h2 text-error">10%</span>
+</div>
+<div class="h-3 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 10%"></div>
+</div>
+</div>
+</div>
+<div class="mt-xl p-md bg-surface-container-low rounded-xl border border-primary/5">
+<p class="font-body-sm text-on-surface-variant">
+<strong>Insight:</strong> Most patients (70%) show improvement after the revised medication protocols implemented this week.
+                            </p>
+</div>
+</div>
+</section>
+<!-- Right Column: Recent Feedback -->
+<section class="lg:col-span-7 space-y-lg">
+<div class="bg-white rounded-xl shadow-sm border border-slate-100 flex flex-col h-full overflow-hidden">
+<div class="p-lg border-b border-slate-50 flex items-center justify-between">
+<h3 class="font-h3 text-on-surface">Recent Patient Feedback</h3>
+<button class="text-primary font-label-md hover:underline">View All</button>
+</div>
+<div class="divide-y divide-slate-100 overflow-y-auto">
+<!-- Feedback List Item -->
+<div class="p-lg hover:bg-slate-50 transition-colors flex gap-lg">
+<div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" data-icon="person">person</span>
+</div>
+<div class="flex-1 space-y-xs">
+<div class="flex justify-between items-center">
+<h4 class="font-label-md text-on-surface">Sarah Johnson</h4>
+<span class="px-3 py-1 bg-green-50 text-green-700 rounded-full font-label-sm">Better</span>
+</div>
+<p class="font-body-sm text-secondary line-clamp-2 italic">"Feeling much better after the new prescription. The chest pain has completely subsided."</p>
+<p class="font-label-sm text-outline pt-sm">2 hours ago • Routine Checkup</p>
+</div>
+</div>
+<!-- Feedback List Item -->
+<div class="p-lg hover:bg-slate-50 transition-colors flex gap-lg">
+<div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-400" data-icon="person">person</span>
+</div>
+<div class="flex-1 space-y-xs">
+<div class="flex justify-between items-center">
+<h4 class="font-label-md text-on-surface">Robert Chen</h4>
+<span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full font-label-sm">Same</span>
+</div>
+<p class="font-body-sm text-secondary line-clamp-2 italic">"No major changes to report. Continuing with the exercise plan as discussed."</p>
+<p class="font-label-sm text-outline pt-sm">5 hours ago • Recovery Follow-up</p>
+</div>
+</div>
+<!-- Feedback List Item -->
+<div class="p-lg hover:bg-slate-50 transition-colors flex gap-lg bg-error-container/10">
+<div class="w-12 h-12 rounded-full bg-error/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="person">person</span>
+</div>
+<div class="flex-1 space-y-xs">
+<div class="flex justify-between items-center">
+<h4 class="font-label-md text-on-surface">Emily Davis</h4>
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full font-label-sm">Worse</span>
+</div>
+<p class="font-body-sm text-on-error-container line-clamp-2 italic">"I've been feeling dizzy since starting the new medication. Need to discuss dosage."</p>
+<p class="font-label-sm text-outline pt-sm">Yesterday • Heart Rhythm Monitoring</p>
+</div>
+</div>
+<!-- Feedback List Item -->
+<div class="p-lg hover:bg-slate-50 transition-colors flex gap-lg">
+<div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" data-icon="person">person</span>
+</div>
+<div class="flex-1 space-y-xs">
+<div class="flex justify-between items-center">
+<h4 class="font-label-md text-on-surface">Mark Wilson</h4>
+<span class="px-3 py-1 bg-green-50 text-green-700 rounded-full font-label-sm">Better</span>
+</div>
+<p class="font-body-sm text-secondary line-clamp-2 italic">"Recovery is ahead of schedule. Very happy with the surgical outcome."</p>
+<p class="font-label-sm text-outline pt-sm">Yesterday • Post-Op Review</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Secondary Insight: Outcomes Visual (Placeholder for Professionalism) -->
+<section class="bg-primary-container text-white p-xl rounded-2xl relative overflow-hidden shadow-xl">
+<div class="relative z-10 max-w-2xl">
+<h2 class="font-h2 mb-md">Long-term Outcomes Analysis</h2>
+<p class="font-body-md opacity-90 mb-lg">Based on data from the last 6 months, patient adherence to cardio-rehab programs has increased by 40% using the new digital tracking tool.</p>
+<div class="flex gap-lg">
+<button class="bg-white text-primary-container px-lg py-3 rounded-xl font-label-md hover:bg-slate-50 transition-all">Download Report</button>
+<button class="border border-white/30 text-white px-lg py-3 rounded-xl font-label-md hover:bg-white/10 transition-all">Share Analytics</button>
+</div>
+</div>
+<!-- Abstract Design Elements -->
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[120px]" data-icon="clinical_notes">clinical_notes</span>
+</div>
+</section>
+</div>
+</main>
+</body></html>

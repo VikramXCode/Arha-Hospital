@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 3. Background Color */
+    --background: 200 37% 97%;
+    /* 5. Text Colors */
+    --foreground: 215 28% 17%;
+
+    /* 4. Card / Container Background */
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 17%;
+
+    /* 1. Primary Color */
+    --primary: 195 67% 18%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 195 30% 90%;
+
+    /* 2. Secondary / Accent Color */
+    --secondary: 185 63% 46%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 30% 95%;
+    /* 5. Text Colors */
+    --muted-foreground: 220 9% 46%;
+
+    /* 8. Hover States (Lightened Accent) */
+    --accent: 187 68% 54%;
+    --accent-foreground: 0 0% 100%;
+
+    /* 6. Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 142 50% 90%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-soft: 38 50% 90%;
+
+    --info: 185 63% 46%;
+    --info-soft: 185 50% 90%;
+
+    /* 7. Borders & Dividers */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 185 63% 46%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar - Primary Color */
+    --sidebar-background: 195 67% 18%;
+    --sidebar-foreground: 200 37% 97%;
+    --sidebar-primary: 185 63% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 187 68% 54%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 195 67% 25%;
+    --sidebar-ring: 185 63% 46%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(195 67% 18%), hsl(185 63% 46%));
+    --gradient-soft: linear-gradient(135deg, hsl(195 30% 90%), hsl(185 30% 90%));
+    
+    /* 9. Shadows */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-elevated: 0 10px 30px -10px hsl(195 67% 18% / 0.18);
+  }
+
+  .dark {
+    --background: 195 50% 8%;
+    --foreground: 200 37% 97%;
+    --card: 195 50% 12%;
+    --card-foreground: 200 37% 97%;
+    --popover: 195 50% 12%;
+    --popover-foreground: 200 37% 97%;
+    --primary: 185 63% 46%;
+    --primary-foreground: 195 67% 18%;
+    --primary-soft: 195 50% 20%;
+    --secondary: 195 67% 18%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 195 30% 16%;
+    --muted-foreground: 220 9% 65%;
+    --accent: 187 68% 54%;
+    --accent-foreground: 195 67% 18%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 142 30% 18%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-soft: 38 30% 18%;
+    --info: 185 63% 46%;
+    --info-soft: 195 40% 18%;
+    --border: 195 30% 20%;
+    --input: 195 30% 20%;
+    --ring: 185 63% 46%;
+    --sidebar-background: 195 50% 10%;
+    --sidebar-foreground: 200 37% 90%;
+    --sidebar-primary: 185 63% 46%;
+    --sidebar-primary-foreground: 195 50% 8%;
+    --sidebar-accent: 195 30% 18%;
+    --sidebar-accent-foreground: 200 37% 97%;
+    --sidebar-border: 195 30% 18%;
+    --sidebar-ring: 185 63% 46%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  button, a, input, select, textarea, [role="button"] {
+    transition: all 0.2s ease;
+  }
+}
+
+@layer components {
+  .card-elevated {
+    @apply bg-card rounded-xl border shadow-[var(--shadow-card)];
+  }
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .gradient-soft {
+    background: var(--gradient-soft);
+  }
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+}

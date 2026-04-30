@@ -6,6 +6,7 @@ import {
   Activity, CalendarDays, ClipboardList, Home, Stethoscope, User2,
   Users, FlaskConical, Receipt, Settings, BellRing, LineChart, FileHeart,
   UserCog, Building2, ListChecks, BadgeIndianRupee, ShieldCheck, HeartPulse,
+  CalendarPlus, Contact
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +17,7 @@ const NAV: Record<Role, { section: string; items: NavItem[] }[]> = {
     section: "Patient",
     items: [
       { to: "/patient", label: "Today", icon: Home },
+      { to: "/patient/book", label: "Book Appointment", icon: CalendarPlus },
       { to: "/patient/appointments", label: "Appointments", icon: CalendarDays },
       { to: "/patient/prescriptions", label: "Prescriptions", icon: FileHeart },
       { to: "/patient/reports", label: "Medical Reports", icon: ClipboardList },
@@ -39,6 +41,7 @@ const NAV: Record<Role, { section: string; items: NavItem[] }[]> = {
     section: "Reception",
     items: [
       { to: "/reception", label: "Dashboard", icon: Home },
+      { to: "/reception/patients", label: "Patients", icon: Contact },
       { to: "/reception/queue", label: "Queue", icon: Users },
       { to: "/reception/requests", label: "Requests", icon: BellRing },
       { to: "/reception/billing", label: "Billing", icon: Receipt },

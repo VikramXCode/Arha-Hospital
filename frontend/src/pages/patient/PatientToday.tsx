@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { PageHeader, SectionCard, StatCard, StatusBadge } from "@/components/ui-kit";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { useApp } from "@/context/AppContext";
 import { prescriptions } from "@/data/mock";
 import { CalendarDays, MapPin, Pill, Smile, Meh, Frown, Users2, Clock } from "lucide-react";
@@ -9,16 +8,12 @@ import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
-const SYMPTOMS = ["Fever", "Cough", "Headache", "Sore throat", "Body ache", "Nausea", "Fatigue"];
-const TIMES = ["Morning", "Afternoon", "Evening"];
 
 export default function PatientToday() {
   const { person } = useApp();
   const nav = useNavigate();
   const [mood, setMood] = useState<"better" | "same" | "worse" | null>(null);
-  const [problem, setProblem] = useState("");
-  const [tags, setTags] = useState<string[]>([]);
-  const [time, setTime] = useState<string | null>(null);
+
 
   const greet = (() => {
     const h = new Date().getHours();
@@ -114,35 +109,7 @@ export default function PatientToday() {
           </ul>
         </SectionCard>
 
-        {/* Appointment Request */}
-        <SectionCard title="Request New Appointment">
-          <Textarea placeholder="Describe your problem…" value={problem} onChange={(e) => setProblem(e.target.value)} className="mb-3" />
-          <div className="text-xs text-muted-foreground mb-2">Symptoms</div>
-          <div className="flex flex-wrap gap-2 mb-4">
-            {SYMPTOMS.map((s) => (
-              <button key={s}
-                onClick={() => setTags((t) => t.includes(s) ? t.filter((x) => x !== s) : [...t, s])}
-                className={cn("text-xs px-3 py-1.5 rounded-full border transition-colors",
-                  tags.includes(s) ? "bg-primary text-primary-foreground border-primary" : "hover:bg-muted")}>
-                {s}
-              </button>
-            ))}
-          </div>
-          <div className="text-xs text-muted-foreground mb-2">Preferred timing</div>
-          <div className="flex gap-2 mb-4">
-            {TIMES.map((t) => (
-              <button key={t} onClick={() => setTime(t)}
-                className={cn("flex-1 text-sm py-2 rounded-lg border transition-colors",
-                  time === t ? "bg-primary text-primary-foreground border-primary" : "hover:bg-muted")}>
-                {t}
-              </button>
-            ))}
-          </div>
-          <Button className="w-full" disabled={!problem || !time} onClick={() => {
-            toast.success("Appointment requested. Reception will confirm shortly.");
-            setProblem(""); setTags([]); setTime(null);
-          }}>Request Appointment</Button>
-        </SectionCard>
+
       </div>
     </div>
   );

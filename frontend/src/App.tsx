@@ -10,6 +10,7 @@ import NotFound from "./pages/NotFound";
 
 import PatientToday from "./pages/patient/PatientToday";
 import PatientAppointments from "./pages/patient/PatientAppointments";
+import PatientBookAppointment from "./pages/patient/PatientBookAppointment";
 import PatientPrescriptions from "./pages/patient/PatientPrescriptions";
 import PatientReports from "./pages/patient/PatientReports";
 import PatientAccounts from "./pages/patient/PatientAccounts";
@@ -21,6 +22,7 @@ import DoctorConsultation from "./pages/doctor/DoctorConsultation";
 import DoctorInsights from "./pages/doctor/DoctorInsights";
 
 import ReceptionDashboard from "./pages/reception/ReceptionDashboard";
+import ReceptionPatients from "./pages/reception/ReceptionPatients";
 import ReceptionQueue from "./pages/reception/ReceptionQueue";
 import ReceptionRequests from "./pages/reception/ReceptionRequests";
 import ReceptionBilling from "./pages/reception/ReceptionBilling";
@@ -57,6 +59,7 @@ const App = () => (
             <Route element={<AppLayout />}>
               {/* Patient */}
               <Route path="/patient" element={<PatientToday />} />
+              <Route path="/patient/book" element={<PatientBookAppointment />} />
               <Route path="/patient/appointments" element={<PatientAppointments />} />
               <Route path="/patient/prescriptions" element={<PatientPrescriptions />} />
               <Route path="/patient/reports" element={<PatientReports />} />
@@ -74,6 +77,7 @@ const App = () => (
 
               {/* Reception */}
               <Route path="/reception" element={<ReceptionDashboard />} />
+              <Route path="/reception/patients" element={<ReceptionPatients />} />
               <Route path="/reception/queue" element={<ReceptionQueue />} />
               <Route path="/reception/requests" element={<ReceptionRequests />} />
               <Route path="/reception/billing" element={<ReceptionBilling />} />

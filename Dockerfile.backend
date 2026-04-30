@@ -1,0 +1,45 @@
+# Backend Dockerfile - Multi-stage build
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy package files
+COPY arha-backend/package*.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy source code
+COPY arha-backend/src ./src
+COPY arha-backend/tsconfig.json ./
+COPY arha-backend/prisma ./prisma
+
+# Build TypeScript
+RUN npm run build
+
+# Runtime stage
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY arha-backend/package*.json ./
+
+# Install production dependencies only
+RUN npm ci --only=production
+
+# Copy built application
+COPY --from=builder /app/dist ./dist
+
+# Copy Prisma files
+COPY arha-backend/prisma ./prisma
+
+# Expose backend port
+EXPOSE 5000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+  CMD node -e "require('http').get('http://localhost:5000/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"
+
+# Start the application
+CMD ["npm", "start"]

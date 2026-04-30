@@ -96,7 +96,7 @@ model User {
 //////////////////////
 // PATIENT
 //////////////////////
-w
+
 model Patient {
   id           String   @id @default(uuid())
   patientCode  String   @unique

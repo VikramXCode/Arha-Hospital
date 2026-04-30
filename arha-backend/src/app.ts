@@ -44,11 +44,11 @@ app.use(express.json({ limit: "10kb" }));
 app.use(cookieParser());
 
 // ✅ Routes
-app.use("/auth", authRoutes);
-app.use("/patients", authMiddleware, idempotencyMiddleware, patientRoutes);
-app.use("/appointments", authMiddleware, idempotencyMiddleware, appointmentRoutes);
-app.use("/reports", reportRoutes);
-app.use("/health", healthRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/patients", authMiddleware, idempotencyMiddleware, patientRoutes);
+app.use("/api/appointments", authMiddleware, idempotencyMiddleware, appointmentRoutes);
+app.use("/api/reports", reportRoutes);
+app.use("/api/health", healthRoutes);
 
 // ✅ Error handling
 app.use(notFoundHandler);

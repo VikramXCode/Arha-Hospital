@@ -1,3 +1,1 @@
-# Welcome to your Lovable project
-
-TODO: Document your project here
+Arha Hospital is a modern healthcare facility focused on delivering efficient, patient-centered care through streamlined digital workflows. It supports coordinated operations across patients, doctors, nurses, medical teams, receptionists, and administrators, enabling smooth appointment management, consultations, diagnostics, and billing processes. The system emphasizes accessibility, organization, and improved healthcare service experience.

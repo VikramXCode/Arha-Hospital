@@ -7,6 +7,7 @@ import authRoutes from "./modules/auth/auth.routes";
 import appointmentRoutes from "./modules/appointment/appointment.routes";
 import patientRoutes from "./modules/patient/patient.routes";
 import reportRoutes from "./modules/reports/reports.routes";
+import receptionRoutes from "./modules/reception/reception.routes";
 import healthRoutes from "./modules/health/health.routes";
 
 import { authMiddleware } from "./middlewares/auth.middleware";
@@ -48,6 +49,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/patients", authMiddleware, idempotencyMiddleware, patientRoutes);
 app.use("/api/appointments", authMiddleware, idempotencyMiddleware, appointmentRoutes);
 app.use("/api/reports", reportRoutes);
+app.use("/api/reception", receptionRoutes);
 app.use("/api/health", healthRoutes);
 
 // ✅ Error handling

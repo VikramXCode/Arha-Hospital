@@ -30,59 +30,71 @@ Complete guide for setting up and running the Arha Hospital Management System.
    cd Arha-Hospital
    ```
 
-2. **Create environment file**
+2. **Create environment file** (optional—defaults are pre-configured)
    ```bash
    cp .env.example .env
    ```
-   Or create `.env` file in root directory with:
-   ```env
-   POSTGRES_USER=postgres
-   POSTGRES_PASSWORD=postgres
-   POSTGRES_DB=arha_hospital
-   NODE_ENV=development
-   JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
-   JWT_EXPIRY=7d
-   ```
+   Edit `.env` if you want custom database credentials, JWT secret, etc.
 
-3. **Start all services**
+3. **Start all services** (includes backend, frontend, PostgreSQL, Redis)
    ```bash
    docker-compose up -d
    ```
+   
+   This command will:
+   - Build the backend and frontend images (first time only)
+   - Start PostgreSQL and Redis
+   - Run database migrations automatically
+   - Seed default roles (Admin, Doctor, Nurse, Receptionist) automatically
+   - Start the backend API and frontend web server
 
-4. **Run database migrations**
+4. **Wait for startup** (~30–60 seconds first time)
    ```bash
-   docker-compose exec backend npx prisma migrate deploy
+   docker-compose logs -f backend
    ```
+   Wait until you see `Server running on port 5000` (or similar).
 
 5. **Access the application**
    - **Frontend**: http://localhost:3000
-   - **Backend API**: http://localhost:5000
-   - **PostgreSQL**: localhost:5432
+   - **Backend API**: http://localhost:5001/api
+   - **PostgreSQL**: localhost:5432 (user: `postgres`, password: `postgres`)
    - **Redis**: localhost:6379
+
+### Default Test Credentials
+After seeding, these accounts are available:
+- **Admin**: Phone `9000000001`, Password `Admin@123`
+- **Doctor**: Phone `9000000002`, Password `Doctor@123`
+- **Nurse**: Phone `9000000003`, Password `Nurse@123`
+- **Receptionist**: Phone `9000000004`, Password `Recep@123`
 
 ### Docker Commands
 
 ```bash
-# View logs
+# View logs (helpful for debugging)
 docker-compose logs -f backend
 docker-compose logs -f frontend
 docker-compose logs -f postgres
 
-# Stop all services
+# Stop all services (data persists)
 docker-compose down
 
-# Stop and remove all data
+# Stop and remove all data (fresh start)
 docker-compose down -v
 
-# Rebuild containers
+# Rebuild containers (after changes to Dockerfile)
 docker-compose build --no-cache
 
-# Run Prisma commands
-docker-compose exec backend npx prisma studio
-docker-compose exec backend npx prisma migrate dev --name migration_name
+# Prisma utilities
+docker-compose exec backend npx prisma studio     # Open Prisma Studio
+docker-compose exec backend npx prisma db push    # Sync schema with DB
 
-# Seed test data
-docker-compose exec backend npm run seed:test-data
+# Seed additional test data (after initial setup)
+docker-compose exec backend npm run seed:test-data:prod
+docker-compose exec backend npm run seed:reception:prod
+
+# Troubleshooting
+docker-compose ps                                  # Check container status
+docker exec arha-postgres pg_dump -U postgres -d arha_hospital > backup.sql  # Backup DB
 ```
 
 ---
@@ -210,7 +222,7 @@ PostgreSQL is automatically set up when running `docker-compose up`.
    ```
 
 5. **Seed test data** (optional)
-   ```bash
+   ```bash 
    npm run seed:test-data
    ```
 
@@ -381,6 +393,12 @@ docker-compose up -d
 
 ### Database Issues
 
+**Seeds not running on startup**
+- Seeds run automatically when `docker-compose up` starts the backend
+- Check logs: `docker-compose logs backend`
+- Manually seed roles: `docker-compose exec backend npm run seed:roles:prod`
+- Manually seed test data: `docker-compose exec backend npm run seed:test-data:prod`
+
 **Migration errors**
 ```bash
 # Reset database (all data will be lost)
@@ -395,6 +413,7 @@ docker-compose exec postgres psql -U postgres -c "CREATE DATABASE arha_hospital;
 - Ensure PostgreSQL container is running: `docker-compose ps`
 - Check `DATABASE_URL` in `.env` file
 - Verify containers are on same network: `docker network ls`
+- Wait 30 seconds—PostgreSQL takes time to start; check health: `docker-compose ps`
 
 ### Frontend Issues
 

@@ -1,5 +1,5 @@
 # Backend Dockerfile - Multi-stage build
-FROM node:20-alpine AS builder
+FROM node:20-bookworm AS builder
 
 WORKDIR /app
 
@@ -15,12 +15,20 @@ COPY arha-backend/tsconfig.json ./
 COPY arha-backend/prisma ./prisma
 
 # Build TypeScript
-RUN npm run build
+RUN npx prisma generate && npm run build
+
+# Mark migrations as rolled back so they won't be checked at runtime
+# (Schema already exists in production DB via SQL migrations)
+RUN npx prisma migrate resolve --rolled-back 20260424071644_init || true
+RUN npx prisma migrate resolve --rolled-back 20260427150000_add_enterprise_reliability || true
 
 # Runtime stage
-FROM node:20-alpine
+FROM node:20-bookworm-slim
 
 WORKDIR /app
+
+# Install OpenSSL
+RUN apt-get update -y && apt-get install -y openssl && rm -rf /var/lib/apt/lists/*
 
 # Copy package files
 COPY arha-backend/package*.json ./
@@ -31,15 +39,32 @@ RUN npm ci --only=production
 # Copy built application
 COPY --from=builder /app/dist ./dist
 
-# Copy Prisma files
-COPY arha-backend/prisma ./prisma
+# Copy generated Prisma client (generated during build)
+COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
+
+# CRITICAL: Do NOT copy prisma/migrations to runtime
+# Prisma will search for migrations relative to the schema file location,
+# and since we created the schema via SQL seeding, migrations are not needed.
+# Only copy the schema file which Prisma client needs.
+COPY arha-backend/prisma/schema.prisma /app/prisma/schema.prisma
+
+# Copy entrypoint script
+COPY arha-backend/entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
 
 # Expose backend port
 EXPOSE 5000
+
+# Environment variables for production
+ENV NODE_ENV=production
+ENV SKIP_ENV_VALIDATION=true
+# Disable Prisma automatic migration check (DB schema created via SQL seed)
+ENV PRISMA_SCHEMA_DISABLE_AUTO_CHECK=1
+ENV SKIP_PRISMA_MIGRATION_CHECK=true
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
   CMD node -e "require('http').get('http://localhost:5000/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"
 
 # Start the application
-CMD ["npm", "start"]
+CMD ["/app/entrypoint.sh"]

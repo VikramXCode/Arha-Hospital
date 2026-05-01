@@ -42,11 +42,8 @@ const NAV: Record<Role, { section: string; items: NavItem[] }[]> = {
     items: [
       { to: "/reception", label: "Dashboard", icon: Home },
       { to: "/reception/patients", label: "Patients", icon: Contact },
-      { to: "/reception/queue", label: "Queue", icon: Users },
-      { to: "/reception/requests", label: "Requests", icon: BellRing },
+      { to: "/reception/live-board", label: "Live Board", icon: Activity },
       { to: "/reception/billing", label: "Billing", icon: Receipt },
-      { to: "/reception/profile", label: "Profile", icon: User2 },
-      { to: "/reception/settings", label: "Settings", icon: Settings },
     ],
   }],
   nurse: [{

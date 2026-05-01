@@ -23,8 +23,7 @@ import DoctorInsights from "./pages/doctor/DoctorInsights";
 
 import ReceptionDashboard from "./pages/reception/ReceptionDashboard";
 import ReceptionPatients from "./pages/reception/ReceptionPatients";
-import ReceptionQueue from "./pages/reception/ReceptionQueue";
-import ReceptionRequests from "./pages/reception/ReceptionRequests";
+import ReceptionLiveBoard from "./pages/reception/ReceptionLiveBoard";
 import ReceptionBilling from "./pages/reception/ReceptionBilling";
 
 import NurseDashboard from "./pages/nurse/NurseDashboard";
@@ -78,11 +77,8 @@ const App = () => (
               {/* Reception */}
               <Route path="/reception" element={<ReceptionDashboard />} />
               <Route path="/reception/patients" element={<ReceptionPatients />} />
-              <Route path="/reception/queue" element={<ReceptionQueue />} />
-              <Route path="/reception/requests" element={<ReceptionRequests />} />
+              <Route path="/reception/live-board" element={<ReceptionLiveBoard />} />
               <Route path="/reception/billing" element={<ReceptionBilling />} />
-              <Route path="/reception/profile" element={<StaffProfile role="Receptionist" />} />
-              <Route path="/reception/settings" element={<SettingsPage role="Receptionist" />} />
 
               {/* Nurse */}
               <Route path="/nurse" element={<NurseDashboard />} />

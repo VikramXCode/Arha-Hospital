@@ -1,249 +1,376 @@
 import { useState } from "react";
-import { PageHeader, SectionCard, StatusBadge } from "@/components/ui-kit";
+import { PageHeader, SectionCard } from "@/components/ui-kit";
 import { Input } from "@/components/ui/input";
-import { Search, CheckCircle2, CheckSquare, Eye, Receipt } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Search, Phone, Eye, Plus, Check, Clock } from "lucide-react";
 import { toast } from "sonner";
 import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetDescription,
-} from "@/components/ui/sheet";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-// Initial Mock data
-const initialPatients = [
-  { id: "A-1029", name: "John Doe", age: 45, gender: "M", phone: "+91 98765 43210", time: "10:30 AM", doctor: "Dr. Meera Iyer", status: "Requested" },
-  { id: "A-1030", name: "Sarah Smith", age: 32, gender: "F", phone: "+91 87654 32109", time: "11:00 AM", doctor: "Dr. Karthik N.", status: "Confirmed" },
-  { id: "A-1031", name: "Ravi Kumar", age: 50, gender: "M", phone: "+91 76543 21098", time: "09:00 AM", doctor: "Dr. Sneha P.", status: "Completed" },
-  { id: "A-1032", name: "Anita Desai", age: 28, gender: "F", phone: "+91 65432 10987", time: "12:15 PM", doctor: "Dr. Meera Iyer", status: "Upcoming" },
-  { id: "A-1033", name: "Vikram Singh", age: 60, gender: "M", phone: "+91 54321 09876", time: "10:00 AM", doctor: "Dr. Karthik N.", status: "Arrived" },
+interface Patient {
+  id: string;
+  initials: string;
+  name: string;
+  phone: string;
+  status: "Pending" | "Waiting" | "In Progress" | "Completed";
+  assignedDoctor?: string;
+  appointmentTime?: string;
+  duration?: "5m" | "10m" | "15m" | "20m";
+}
+
+const MOCK_PATIENTS = [
+  {
+    id: "1",
+    initials: "AK",
+    name: "Arjun Kapoor",
+    phone: "+91 88765 43210",
+    status: "Pending" as const,
+    assignedDoctor: undefined,
+    appointmentTime: undefined,
+  },
+  {
+    id: "2",
+    initials: "PS",
+    name: "Anil Sharma",
+    phone: "+91 88765 12345",
+    status: "Waiting" as const,
+    assignedDoctor: "Dr. Vikram Singh",
+    appointmentTime: "01:00 PM",
+  },
+  {
+    id: "3",
+    initials: "RV",
+    name: "Rahul Verma",
+    phone: "+91 88765 67890",
+    status: "In Progress" as const,
+    assignedDoctor: "Dr. Ravi Kumar",
+    appointmentTime: "02:30 PM",
+  },
 ];
 
+const DOCTORS = [
+  "Dr. Vikram Singh",
+  "Dr. Ravi Kumar",
+  "Dr. Meera Iyer",
+  "Dr. Sneha Patel",
+  "Dr. Karthik N.",
+];
+
+const StatusBadge = ({ status }: { status: string }) => {
+  const styles: Record<string, string> = {
+    Pending: "bg-red-100 text-red-700",
+    Waiting: "bg-blue-100 text-blue-700",
+    "In Progress": "bg-purple-100 text-purple-700",
+    Completed: "bg-green-100 text-green-700",
+  };
+
+  return (
+    <Badge className={styles[status] || "bg-gray-100 text-gray-700"} variant="outline">
+      {status}
+    </Badge>
+  );
+};
+
+const PatientAvatar = ({ initials, color }: { initials: string; color?: string }) => {
+  const colors = [
+    "bg-blue-200 text-blue-700",
+    "bg-purple-200 text-purple-700",
+    "bg-pink-200 text-pink-700",
+    "bg-cyan-200 text-cyan-700",
+  ];
+  const selectedColor = color || colors[Math.floor(Math.random() * colors.length)];
+
+  return (
+    <div className={`w-12 h-12 rounded-full flex items-center justify-center font-semibold text-sm ${selectedColor}`}>
+      {initials}
+    </div>
+  );
+};
+
 export default function ReceptionPatients() {
-  const [patients, setPatients] = useState(initialPatients);
-  const [activeTab, setActiveTab] = useState("All Patients");
+  const [patients, setPatients] = useState<Patient[]>(MOCK_PATIENTS);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedPatient, setSelectedPatient] = useState<any>(null);
+  const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
+  const [selectedDoctor, setSelectedDoctor] = useState("");
+  const [selectedDuration, setSelectedDuration] = useState("10m");
+  const [appointmentTime, setAppointmentTime] = useState("10:30 AM");
 
-  const tabs = ["All Patients", "Today (Arrived)", "Upcoming", "Completed"];
-
-  // Filter logic
-  const filteredPatients = patients.filter(p => {
-    const matchesSearch = 
+  const filteredPatients = patients.filter(
+    (p) =>
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.phone.includes(searchQuery) ||
-      p.id.toLowerCase().includes(searchQuery.toLowerCase());
-      
-    if (!matchesSearch) return false;
-    
-    if (activeTab === "Today (Arrived)") return p.status === "Arrived";
-    if (activeTab === "Upcoming") return p.status === "Upcoming" || p.status === "Confirmed" || p.status === "Requested";
-    if (activeTab === "Completed") return p.status === "Completed";
-    
-    return true;
-  });
+      p.phone.includes(searchQuery)
+  );
 
-  const updateStatus = (id: string, newStatus: string) => {
-    setPatients(prev => prev.map(p => p.id === id ? { ...p, status: newStatus } : p));
-  };
-
-  const handleConfirm = (id: string) => {
-    updateStatus(id, "Confirmed");
-    toast.success("Appointment confirmed!");
-  };
-
-  const handleArrived = (id: string) => {
-    updateStatus(id, "Arrived");
-    toast.success("Patient marked as arrived.");
-  };
-
-  const handleGenerateBill = () => {
-    if (selectedPatient) {
-      updateStatus(selectedPatient.id, "Completed");
-      toast.success("Bill generated successfully. Patient visit completed.");
-      setSelectedPatient(null);
+  const handleAssignDoctor = () => {
+    if (!selectedPatient || !selectedDoctor) {
+      toast.error("Please select a doctor");
+      return;
     }
+
+    setPatients((prev) =>
+      prev.map((p) =>
+        p.id === selectedPatient.id
+          ? {
+              ...p,
+              status: "Waiting",
+              assignedDoctor: selectedDoctor,
+              appointmentTime: appointmentTime,
+              duration: selectedDuration as any,
+            }
+          : p
+      )
+    );
+
+    setSelectedPatient(null);
+    setSelectedDoctor("");
+    setAppointmentTime("10:30 AM");
+    setSelectedDuration("10m");
+    toast.success("Doctor assigned successfully!");
+  };
+
+  const handleCreateToken = (patientId: string) => {
+    toast.success(`Token created for patient #${patientId}`);
+  };
+
+  const handleViewDetails = (patient: Patient) => {
+    setSelectedPatient(patient);
   };
 
   return (
     <div className="space-y-6">
-      <PageHeader 
-        title="Patients Management" 
-        subtitle="Manage hospital patient records and appointments." 
+      <PageHeader
+        title="Patients"
+        subtitle="Manage and assign doctors to patients"
       />
 
-      <SectionCard>
-        {/* Search Bar */}
-        <div className="mb-6 max-w-md relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input 
-            placeholder="Search by patient name, phone, or ID..." 
-            className="pl-9"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Left - Patient List */}
+        <div className="lg:col-span-2 space-y-4">
+          {/* Search */}
+          <SectionCard className="p-4">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Input
+                placeholder="Search by phone number..."
+                className="pl-9"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+          </SectionCard>
 
-        {/* Filter Tabs */}
-        <div className="flex overflow-x-auto gap-2 mb-6 pb-2">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
-                activeTab === tab 
-                  ? "bg-primary text-primary-foreground" 
-                  : "bg-muted/50 text-muted-foreground hover:bg-muted"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-
-        {/* Patient List (Table) */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="text-xs text-muted-foreground uppercase bg-muted/50 border-b">
-              <tr>
-                <th className="px-4 py-3 font-medium rounded-tl-lg">Patient Name</th>
-                <th className="px-4 py-3 font-medium">Age / Gender</th>
-                <th className="px-4 py-3 font-medium">Phone Number</th>
-                <th className="px-4 py-3 font-medium">Patient ID</th>
-                <th className="px-4 py-3 font-medium">Appointment Time</th>
-                <th className="px-4 py-3 font-medium">Assigned Doctor</th>
-                <th className="px-4 py-3 font-medium">Current Status</th>
-                <th className="px-4 py-3 font-medium text-right rounded-tr-lg">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {filteredPatients.length > 0 ? (
-                filteredPatients.map((p) => (
-                  <tr key={p.id} className="hover:bg-muted/30 transition-colors">
-                    <td className="px-4 py-3 font-medium">{p.name}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{p.age} Yrs / {p.gender}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{p.phone}</td>
-                    <td className="px-4 py-3 font-medium text-foreground">{p.id}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{p.time}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{p.doctor}</td>
-                    <td className="px-4 py-3">
-                      <StatusBadge status={p.status} />
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="flex justify-end gap-2">
-                        {p.status === "Requested" && (
-                          <Button size="sm" variant="outline" className="text-info border-info/50 hover:bg-info-soft" onClick={() => handleConfirm(p.id)}>
-                            <CheckSquare className="w-4 h-4 mr-1" /> Confirm
-                          </Button>
+          {/* Patient List */}
+          <div className="space-y-3">
+            {filteredPatients.length > 0 ? (
+              filteredPatients.map((patient) => (
+                <SectionCard
+                  key={patient.id}
+                  className="p-4 hover:bg-accent/50 cursor-pointer transition-colors"
+                  onClick={() => handleViewDetails(patient)}
+                >
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-start gap-4 flex-1">
+                      <PatientAvatar initials={patient.initials} />
+                      <div className="flex-1">
+                        <div className="font-semibold">{patient.name}</div>
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
+                          <Phone className="w-4 h-4" />
+                          {patient.phone}
+                        </div>
+                        {patient.assignedDoctor && (
+                          <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
+                            <Clock className="w-4 h-4" />
+                            {patient.assignedDoctor} • {patient.appointmentTime}
+                          </div>
                         )}
-                        {p.status === "Confirmed" && (
-                          <Button size="sm" variant="outline" className="text-success border-success/50 hover:bg-success-soft" onClick={() => handleArrived(p.id)}>
-                            <CheckCircle2 className="w-4 h-4 mr-1" /> Arrived
-                          </Button>
-                        )}
-                        <Button variant="ghost" size="sm" onClick={() => setSelectedPatient(p)}>
-                          <Eye className="w-4 h-4 mr-1" /> Details
-                        </Button>
                       </div>
-                    </td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
-                    No patients found matching your criteria.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                    </div>
+                    <div className="text-right">
+                      <StatusBadge status={patient.status} />
+                      <div className="flex gap-2 mt-3">
+                        {patient.status !== "Completed" && (
+                          <>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleViewDetails(patient);
+                              }}
+                            >
+                              <Eye className="w-4 h-4 mr-1" />
+                              View
+                            </Button>
+                            {patient.status === "Pending" && (
+                              <Button
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleCreateToken(patient.id);
+                                }}
+                              >
+                                <Plus className="w-4 h-4 mr-1" />
+                                Token
+                              </Button>
+                            )}
+                            {patient.status === "In Progress" && (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleCreateToken(patient.id);
+                                }}
+                              >
+                                <Check className="w-4 h-4 mr-1" />
+                                Complete
+                              </Button>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </SectionCard>
+              ))
+            ) : (
+              <SectionCard className="p-8 text-center">
+                <div className="text-muted-foreground mb-2">No patient found</div>
+                <div className="text-sm text-muted-foreground">
+                  The phone number +91 99999 00000 does not match any existing records.
+                </div>
+                <Button className="mt-4" variant="outline">
+                  Create New Patient
+                </Button>
+              </SectionCard>
+            )}
+          </div>
         </div>
-      </SectionCard>
 
-      {/* Patient Details Sheet */}
-      <Sheet open={!!selectedPatient} onOpenChange={(open) => !open && setSelectedPatient(null)}>
-        <SheetContent className="w-full sm:max-w-md overflow-y-auto">
-          {selectedPatient && (
-            <>
-              <SheetHeader className="mb-6">
-                <SheetTitle className="text-2xl">{selectedPatient.name}</SheetTitle>
-                <SheetDescription>Patient ID: {selectedPatient.id}</SheetDescription>
-              </SheetHeader>
-
-              <div className="space-y-6">
-                {/* Basic Info */}
-                <div className="p-4 bg-muted/30 rounded-xl space-y-2">
-                  <h3 className="font-medium text-sm text-foreground">Basic Information</h3>
-                  <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="text-muted-foreground">Age / Gender:</div>
-                    <div className="font-medium text-right">{selectedPatient.age} Yrs / {selectedPatient.gender}</div>
-                    <div className="text-muted-foreground">Phone:</div>
-                    <div className="font-medium text-right">{selectedPatient.phone}</div>
-                    <div className="text-muted-foreground">Appointment:</div>
-                    <div className="font-medium text-right">{selectedPatient.time}</div>
-                    <div className="text-muted-foreground">Doctor:</div>
-                    <div className="font-medium text-right">{selectedPatient.doctor}</div>
-                    <div className="text-muted-foreground">Status:</div>
-                    <div className="text-right"><StatusBadge status={selectedPatient.status} /></div>
-                  </div>
+        {/* Right - Assign Doctor Panel */}
+        <div>
+          {selectedPatient ? (
+            <SectionCard className="p-6 sticky top-6">
+              <div className="space-y-4">
+                {/* Patient Info */}
+                <div className="text-center">
+                  <PatientAvatar initials={selectedPatient.initials} />
+                  <div className="font-semibold mt-3">{selectedPatient.name}</div>
+                  <div className="text-sm text-muted-foreground">{selectedPatient.phone}</div>
+                  <StatusBadge status={selectedPatient.status} />
                 </div>
 
-                {/* Medical Details */}
-                <div className="space-y-4">
-                  <div className="border rounded-xl p-4">
-                    <h3 className="font-medium text-sm mb-2">Assigned Tests & Scans</h3>
-                    <ul className="text-sm space-y-1 text-muted-foreground">
-                      <li>• Complete Blood Count (CBC)</li>
-                      <li>• X-Ray Chest PA View</li>
-                    </ul>
-                  </div>
+                {selectedPatient.status === "Pending" && (
+                  <>
+                    <div className="border-t pt-4">
+                      <h3 className="font-semibold text-sm mb-3">Assign Doctor</h3>
+                      <div className="text-xs text-muted-foreground mb-2">Smart Suggestion</div>
+                      <div className="bg-blue-50 p-3 rounded-lg mb-3 flex items-center gap-2">
+                        <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white text-xs font-semibold">
+                          DR
+                        </div>
+                        <div className="text-sm">
+                          <div className="font-medium">Dr. Ravi Kumar</div>
+                          <div className="text-xs text-muted-foreground">Previous visit: 2 times</div>
+                        </div>
+                        <Check className="w-4 h-4 text-blue-600 ml-auto" />
+                      </div>
+                    </div>
 
-                  <div className="border rounded-xl p-4">
-                    <h3 className="font-medium text-sm mb-2">Prescriptions</h3>
-                    <ul className="text-sm space-y-1 text-muted-foreground">
-                      <li>• Paracetamol 500mg (1-0-1)</li>
-                      <li>• Amoxicillin 250mg (1-1-1)</li>
-                    </ul>
-                  </div>
-                </div>
+                    <div className="space-y-3">
+                      <div>
+                        <label className="text-xs font-semibold text-muted-foreground mb-2 block">
+                          Select Other Doctor
+                        </label>
+                        <Select value={selectedDoctor} onValueChange={setSelectedDoctor}>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Choose a specialist..." />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {DOCTORS.map((doctor) => (
+                              <SelectItem key={doctor} value={doctor}>
+                                {doctor}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
 
-                {/* Billing Section */}
-                <div className="bg-primary-soft/50 rounded-xl p-4 border border-primary/20">
-                  <h3 className="font-medium text-primary mb-3 flex items-center"><Receipt className="w-4 h-4 mr-2" /> Billing Summary</h3>
-                  <div className="space-y-2 text-sm mb-4">
-                    <div className="flex justify-between text-muted-foreground">
-                      <span>Consultation Fee</span>
-                      <span className="font-medium text-foreground">₹ 800</span>
+                      <div>
+                        <label className="text-xs font-semibold text-muted-foreground mb-2 block">
+                          Duration & Time
+                        </label>
+                        <div className="flex gap-2 mb-3">
+                          {["5m", "10m", "15m", "20m"].map((duration) => (
+                            <Button
+                              key={duration}
+                              size="sm"
+                              variant={selectedDuration === duration ? "default" : "outline"}
+                              onClick={() => setSelectedDuration(duration)}
+                              className="flex-1 text-xs"
+                            >
+                              {duration}
+                            </Button>
+                          ))}
+                        </div>
+                        <Input
+                          type="time"
+                          value={appointmentTime}
+                          onChange={(e) => setAppointmentTime(e.target.value)}
+                        />
+                      </div>
                     </div>
-                    <div className="flex justify-between text-muted-foreground">
-                      <span>Tests / Scans</span>
-                      <span className="font-medium text-foreground">₹ 1,200</span>
+
+                    <Button onClick={handleAssignDoctor} className="w-full">
+                      Assign Doctor & Book
+                    </Button>
+                  </>
+                )}
+
+                {selectedPatient.status === "Waiting" && (
+                  <div className="border-t pt-4">
+                    <div className="text-sm">
+                      <div className="text-muted-foreground">Assigned to:</div>
+                      <div className="font-semibold">{selectedPatient.assignedDoctor}</div>
+                      <div className="text-muted-foreground mt-2">Time:</div>
+                      <div className="font-semibold">{selectedPatient.appointmentTime}</div>
+                      <div className="text-muted-foreground mt-2">Duration:</div>
+                      <div className="font-semibold">{selectedPatient.duration}</div>
                     </div>
-                    <div className="flex justify-between text-muted-foreground">
-                      <span>Medicine Charges</span>
-                      <span className="font-medium text-foreground">₹ 450</span>
-                    </div>
-                    <div className="pt-2 border-t flex justify-between font-bold text-lg mt-2">
-                      <span>Total Amount</span>
-                      <span className="text-primary">₹ 2,450</span>
-                    </div>
+                    <Button variant="outline" className="w-full mt-4">
+                      Reschedule
+                    </Button>
                   </div>
-                  
-                  <Button 
-                    className="w-full" 
-                    onClick={handleGenerateBill}
-                    disabled={selectedPatient.status === "Completed"}
-                  >
-                    {selectedPatient.status === "Completed" ? "Bill Generated" : "Generate Bill & Complete"}
-                  </Button>
-                </div>
+                )}
+
+                <Button
+                  variant="ghost"
+                  className="w-full text-destructive"
+                  onClick={() => setSelectedPatient(null)}
+                >
+                  Close
+                </Button>
               </div>
-            </>
+            </SectionCard>
+          ) : (
+            <SectionCard className="p-6 text-center sticky top-6">
+              <div className="text-muted-foreground mb-2">No patient selected</div>
+              <div className="text-sm text-muted-foreground">
+                Click on a patient to assign a doctor or manage their appointment.
+              </div>
+              <Button className="w-full mt-4" variant="outline">
+                Create Patient
+              </Button>
+            </SectionCard>
           )}
-        </SheetContent>
-      </Sheet>
+        </div>
+      </div>
     </div>
   );
 }
